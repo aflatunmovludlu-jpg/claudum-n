@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canavar və Telefon</title>
+<!--
+  STİL: Paper Cut-out 2.5D (qat-qat kağız, real kölgə, parallaks kamera). Narıncı yoxdur.
+  SƏS: voice.mp3 (68.83 s)
+  BEAT LIST
+  #   start  səhnə
+  1   0.00   Hook: gecə, canavar; TÜFƏNG ✗, TƏLƏ ✗, BIÇAQLA! (bıçaq düşür)
+  2   4.30   Yaxın plan: canavar gözü + bıçaq; "CANAVAR ÖZÜ İŞLƏDİR"
+  3   6.00   Gündəlik səhifəsi: 1878 sayğac, Şvatka + bələdçi pop-up, "SİRR"
+  4  11.10   Bıçaq qana batır, −40° termometr, şaxta
+  5  13.70   Bizdə −5° məktəb BAĞLI / onlarda −40° "hava yaxşıdır" (gün eynəyi)
+  6  18.00   Qat-qat dondurma: QAT ×1..4 → QANLI ESKİMO
+  7  21.30   Bıçaq qara sancılır, ovçu iqluya gedir, armudu stəkanda çay
+  8  25.40   Gecə: qaranlıqda gözlər, iy xətləri, canavar gəlir
+  9  27.45   Yalama: DADLIDIR / YALAYIR / KƏSİR / KEYİYİB
+ 10  31.50   AĞRI YOX, QONAQLIQ DAVAM EDİR (konfetti, papaq), DAHA SÜRƏTLİ
+ 11  36.20   HUD: 1-2-5 SAAT, AĞRI 0% / DAD 100%
+ 12  38.90   Səhər: canavar uzanıb, BIÇAQ YERİNDƏ
+ 13  41.90   Bıçaq → telefon, 02:00, yorğan altında, "son bir video"
+ 14  46.90   SON VİDEO #43, ana qapıda, ZƏHRİMARI YERƏ QOY! + terlik
+ 15  50.95   Bildiriş yağışı: LAYK, MESAJ, REELS, XALA QRUPU, Sabahınız xeyir
+ 16  53.20   Hər biri bir damcı; YUXU / VAXT / ÖZÜN GEDİRSƏN
+ 17  58.80   Bıçaq qaçmır / CANAVAR ÖZÜ GƏLİR (split)
+ 18  62.40   Telefonu üzüstə qoyur
+ 19  64.90   Final: yorğan altında canavar qulaqları, "EH, CANAVAR..."
+-->
+<link rel="stylesheet" href="fonts.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0f22; color: #eee; font: 14px system-ui, sans-serif; }
+  #wrap { position: fixed; inset: 0 0 64px 0; display: flex; align-items: center; justify-content: center; }
+  #stage { background: #000; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; display: flex; gap: 10px; align-items: center; padding: 0 14px; background: #161a2e; box-sizing: border-box; }
+  #bar button { background: #2a3050; color: #fff; border: 0; border-radius: 8px; padding: 9px 14px; font-weight: 600; cursor: pointer; }
+  #bar button.go { background: #1f8a8a; }
+  #bar input[type=range] { flex: 1; }
+  #msg { min-width: 120px; opacity: .8; font-variant-numeric: tabular-nums; }
+  body.render #bar { display: none; }
+  body.render #wrap { inset: 0; display: block; }
+  body.render #stage { box-shadow: none; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="stage"></canvas></div>
+<div id="bar">
+  <button id="play">Play</button>
+  <input id="scrub" type="range" min="0" max="1000" value="0">
+  <span id="msg">0.00 s</span>
+  <button id="export" class="go">Export video</button>
+</div>
+<audio id="voice" src="voice.mp3" preload="auto"></audio>
+<script>
+/* ---------- 1. SETTINGS ---------- */
+const CONFIG = { width: 1080, height: 1920, fps: 30, duration: 68.83, background: "#0f1630" };
+
+/* ---------- 2. HELPERS ---------- */
+const W = CONFIG.width, H = CONFIG.height;
+const stage = document.getElementById("stage");
+stage.width = W; stage.height = H;
+const ctx = stage.getContext("2d");
+function rand(seed) { let t = (seed * 2654435761 + 0x6D2B79F5) >>> 0; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = {
+  inOut: k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2,
+  out: k => 1 - Math.pow(1 - k, 3),
+  in: k => k * k * k,
+  back: k => 1 + 2.7 * Math.pow(k - 1, 3) + 1.7 * Math.pow(k - 1, 2),
+  el: k => k <= 0 ? 0 : k >= 1 ? 1 : Math.pow(2, -10 * k) * Math.sin((k * 10 - .75) * 2.094) + 1,
+};
+function noise1(x, seed = 1) { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return lerp(rand(i * 13 + seed * 7919), rand((i + 1) * 13 + seed * 7919), u) * 2 - 1; }
+function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+/* ---------- PALETTE (narıncı yoxdur) ---------- */
+const C = {
+  n0: "#0b1027", n1: "#131b3d", n2: "#1c2858", n3: "#2a3a78", vio: "#4a3a8f", vio2: "#6d52c2",
+  aur: "#38e0b8", aur2: "#5ac8ff", snow: "#eef4f9", snow2: "#cfdeec", snow3: "#a5bad2",
+  wolf: "#8f9dba", wolfD: "#5a6686", wolfL: "#dbe3ee", eye: "#c6ff4d",
+  blood: "#d3123c", blood2: "#8c0b2b", pink: "#ff6f9e", ice: "#bff0ff", steel: "#e3ebf4", steel2: "#9fb0c6",
+  handle: "#3a2232", parka: "#1f8a8a", parka2: "#156668", fur: "#f6f2ea", skin: "#eab8a6",
+  tea: "#a3122e", gold: "#ffe45c", cream: "#f1ead9", ink: "#141a33", white: "#ffffff",
+  dawn1: "#f6b3cf", dawn2: "#c58ae0", dawn3: "#7e63c8", room: "#231c4a", room2: "#2f2766", lime: "#b6ff3b",
+  teal: "#16b3a6", sky: "#5a7bff", mag: "#e2337a",
+};
+
+/* ---------- PAPER SHAPES ---------- */
+function torn(pts, seed, amp = 5, step = 14) {
+  const o = [];
+  for (let i = 0; i < pts.length; i++) {
+    const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length], n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / step));
+    for (let k = 0; k < n; k++) { const f = k / n; o.push([lerp(x0, x1, f) + (rand(seed + i * 31 + k) - .5) * amp, lerp(y0, y1, f) + (rand(seed + i * 17 + k * 3 + 5) - .5) * amp]); }
+  }
+  return o;
+}
+function toPath(pts) { const p = new Path2D(); pts.forEach(([x, y], i) => i ? p.lineTo(x, y) : p.moveTo(x, y)); p.closePath(); return p; }
+const PC = new Map();
+function shp(key, ptsFn, amp = 4) { let p = PC.get(key); if (!p) { p = toPath(torn(ptsFn(), hash(key), amp)); PC.set(key, p); } return p; }
+const circ = (cx, cy, rx, ry = rx, n = 40, a0 = 0, a1 = Math.PI * 2) => Array.from({ length: n }, (_, i) => { const a = a0 + (a1 - a0) * i / (n - (a1 - a0 >= 6.28 ? 0 : 1)); return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
+const rect = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+const rrect = (x, y, w, h, r) => { const o = []; const c = [[x + w - r, y + r, -Math.PI / 2], [x + w - r, y + h - r, 0], [x + r, y + h - r, Math.PI / 2], [x + r, y + r, Math.PI]]; c.forEach(([cx, cy, a]) => { for (let i = 0; i <= 6; i++) { const b = a + i / 6 * Math.PI / 2; o.push([cx + Math.cos(b) * r, cy + Math.sin(b) * r]); } }); return o; };
+
+let SH = 1; // global shadow strength
+function P(path, col, d = 1, alpha = 1) {
+  ctx.save(); ctx.globalAlpha *= alpha;
+  if (d > 0) { ctx.shadowColor = `rgba(4,6,22,${.5 * SH})`; ctx.shadowBlur = 14 * d; ctx.shadowOffsetX = 5 * d; ctx.shadowOffsetY = 9 * d; }
+  ctx.fillStyle = col; ctx.fill(path); ctx.restore();
+}
+function N(path, col, alpha = 1) { ctx.save(); ctx.globalAlpha *= alpha; ctx.fillStyle = col; ctx.fill(path); ctx.restore(); }
+function at(x, y, s, r, fn) { ctx.save(); ctx.translate(x, y); if (r) ctx.rotate(r); if (s !== 1) ctx.scale(s, s); fn(); ctx.restore(); }
+
+/* ---------- GLOBAL TEXTURE ---------- */
+let grain, fiber;
+function makeTextures() {
+  grain = document.createElement("canvas"); grain.width = grain.height = 512;
+  const g = grain.getContext("2d"); const id = g.createImageData(512, 512);
+  for (let i = 0; i < 512 * 512; i++) { const v = 128 + (rand(i * 7 + 3) - .5) * 70; id.data[i * 4] = id.data[i * 4 + 1] = id.data[i * 4 + 2] = v; id.data[i * 4 + 3] = 255; }
+  g.putImageData(id, 0, 0);
+  g.globalAlpha = .25; g.strokeStyle = "#fff"; g.lineWidth = 1;
+  for (let i = 0; i < 260; i++) { const x = rand(i + 1) * 512, y = rand(i + 2) * 512, a = rand(i + 3) * 6.28, l = 6 + rand(i + 4) * 22; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a + 1) * l * .5, y + Math.sin(a + 1) * l * .5, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+}
+function finish(t) {
+  ctx.save(); ctx.globalCompositeOperation = "overlay"; ctx.globalAlpha = .32;
+  for (let x = 0; x < W; x += 512) for (let y = 0; y < H; y += 512) ctx.drawImage(grain, x, y);
+  ctx.restore();
+  const v = ctx.createRadialGradient(W / 2, H * .48, H * .28, W / 2, H * .5, H * .75);
+  v.addColorStop(0, "rgba(5,6,20,0)"); v.addColorStop(1, "rgba(5,6,20,.55)");
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
+
+/* ---------- TEXT ---------- */
+const FONT = { U: '"Unb"', M: '"Mon"', B: '"Bun"', C: '"Cav"' };
+function setF(f, size) { ctx.font = `${size}px ${FONT[f]}`; }
+// extruded 2.5D text
+function ext(str, x, y, size, o = {}) {
+  const f = o.f || "U", face = o.face || C.white, side = o.side || C.ink, depth = o.depth ?? Math.round(size / 11);
+  setF(f, size); ctx.textAlign = o.align || "center"; ctx.textBaseline = "middle";
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,10,.45)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 12;
+  ctx.fillStyle = side;
+  for (let d = depth; d >= 1; d--) { ctx.fillText(str, x + d * .55, y + d); if (d === depth) { ctx.shadowColor = "transparent"; } }
+  ctx.restore();
+  if (o.stroke) { ctx.lineWidth = o.stroke; ctx.strokeStyle = side; ctx.lineJoin = "round"; ctx.strokeText(str, x, y); }
+  ctx.fillStyle = face; ctx.fillText(str, x, y);
+}
+// letters on paper tiles, popping in
+function tiles(str, x, y, size, t, t0, o = {}) {
+  if (t < t0) return;
+  const pal = o.pal || [C.blood, C.n3, C.teal, C.vio2];
+  const f = o.f || "U"; setF(f, size);
+  const L = [...str], ws = L.map(c => c === " " ? size * .35 : ctx.measureText(c).width + size * .34);
+  const gap = size * .06, tot = ws.reduce((a, b) => a + b, 0) + gap * (L.length - 1);
+  let cx = x - tot / 2;
+  const out = o.out != null ? ease.in(seg(t, o.out, o.out + .25)) : 0;
+  const seed = hash(str) % 1000;
+  L.forEach((c, i) => {
+    const w = ws[i], k = ease.back(seg(t, t0 + i * (o.st ?? .03), t0 + i * (o.st ?? .03) + .3));
+    if (c !== " " && k > 0) {
+      const r = (rand(seed + i) - .5) * .22 + Math.sin(t * 3 + i) * .02, s = k * (1 - out);
+      const bob = Math.sin(t * 4 + i * .7) * 3;
+      at(cx + w / 2, y + bob - (1 - k) * 40, s, r, () => {
+        const th = size * 1.28;
+        P(shp(`tile${w | 0}x${th | 0}s${(seed + i) % 9}`, () => rect(-w / 2, -th / 2, w, th), 5), pal[(i + (o.off || 0)) % pal.length], 1.2);
+        setF(f, size); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = o.col || C.white; ctx.fillText(c, 0, size * .04);
+      });
+    }
+    cx += w + gap;
+  });
+}
+// slam in from big
+function slam(str, x, y, size, t, t0, o = {}) {
+  if (t < t0) return;
+  const k = seg(t, t0, t0 + .2), out = o.out != null ? ease.in(seg(t, o.out, o.out + .2)) : 0;
+  const s = lerp(2.8, 1, ease.out(k)) * (1 + Math.max(0, Math.sin(seg(t, t0 + .2, t0 + .45) * Math.PI)) * .06) * (1 - out);
+  if (s <= .01) return;
+  at(x, y, s, (o.r || 0) + (1 - k) * .1, () => { ctx.globalAlpha = clamp(k * 3); ext(str, 0, 0, size, o); });
+}
+// slide/skew kinetic
+function kin(str, x, y, size, t, t0, o = {}) {
+  if (t < t0) return;
+  const k = ease.out(seg(t, t0, t0 + .3)), dir = o.dir || 1, out = o.out != null ? ease.in(seg(t, o.out, o.out + .25)) : 0;
+  ctx.save(); ctx.translate(x + (1 - k) * 700 * dir + out * -900 * dir, y);
+  ctx.transform(1, 0, -.18 * (1 - k) * dir, 1, 0, 0);
+  ctx.globalAlpha = k * (1 - out);
+  // motion streaks
+  if (k < .98) { ctx.fillStyle = o.face || C.white; for (let i = 0; i < 5; i++) { const yy = (rand(i + hash(str)) - .5) * size, l = 300 * (1 - k); ctx.globalAlpha = .4 * (1 - k); ctx.fillRect(dir * 120, yy, dir * l, 5); } ctx.globalAlpha = k * (1 - out); }
+  ext(str, 0, 0, size, { f: "M", ...o });
+  ctx.restore();
+}
+// stamp
+function stamp(str, x, y, size, t, t0, o = {}) {
+  if (t < t0) return;
+  const k = seg(t, t0, t0 + .16), s = lerp(2.2, 1, ease.out(k)), col = o.col || C.blood;
+  at(x, y, s, o.r ?? -.12, () => {
+    ctx.globalAlpha = clamp(k * 2);
+    setF("B", size); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const w = ctx.measureText(str).width + size * .8, h = size * 1.5;
+    P(shp(`stampbg${w | 0}`, () => rect(-w / 2, -h / 2, w, h), 6), o.bg || C.snow, 1.4);
+    ctx.lineWidth = size * .1; ctx.strokeStyle = col; ctx.strokeRect(-w / 2 + size * .2, -h / 2 + size * .2, w - size * .4, h - size * .4);
+    ctx.fillStyle = col; ctx.fillText(str, 0, size * .05);
+  });
+}
+// handwriting reveal
+function hand(str, x, y, size, t, t0, o = {}) {
+  if (t < t0) return;
+  if (o.out != null && t > o.out + .25) return;
+  const fo = o.out != null ? 1 - seg(t, o.out, o.out + .25) : 1;
+  const n = Math.floor(clamp((t - t0) / (o.dur || .45)) * str.length + .999);
+  setF("C", size); ctx.textAlign = o.align || "center"; ctx.textBaseline = "middle";
+  const s = str.slice(0, n);
+  const fullW = ctx.measureText(str).width, xx = (o.align === "left") ? x : x - fullW / 2;
+  ctx.textAlign = "left";
+  ctx.save(); ctx.globalAlpha *= fo; ctx.translate(xx, y); ctx.rotate(o.r || -.03);
+  ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.fillText(s, 4, 6);
+  ctx.fillStyle = o.col || C.white; ctx.fillText(s, 0, 0); ctx.restore();
+}
+
+/* ---------- WORLD ---------- */
+let STARS = [], FLAKES = [];
+function skyBands(cols, key) {
+  const n = cols.length;
+  cols.forEach((c, i) => { const y = H * (i / n) - 40; N(shp(`band${key}${i}`, () => [[-400, y], [W + 400, y], [W + 400, H + 40], [-400, H + 40]], 18), c); });
+}
+function stars(t, a = 1) {
+  ctx.save(); ctx.fillStyle = "#fff";
+  for (const s of STARS) { const tw = .5 + .5 * Math.sin(t * s.sp + s.ph); ctx.globalAlpha = a * (.25 + .75 * tw) * s.b; const r = s.r * (.7 + .3 * tw); ctx.beginPath(); ctx.moveTo(s.x, s.y - r * 2); ctx.lineTo(s.x + r * .5, s.y); ctx.lineTo(s.x, s.y + r * 2); ctx.lineTo(s.x - r * .5, s.y); ctx.closePath(); ctx.fill(); ctx.fillRect(s.x - r * 1.6, s.y - r * .25, r * 3.2, r * .5); }
+  ctx.restore();
+}
+function aurora(t, y = 380, a = .55) {
+  for (let b = 0; b < 3; b++) {
+    const pts = [], pts2 = [];
+    for (let i = 0; i <= 24; i++) { const x = -100 + i * 55, yy = y + b * 90 + Math.sin(i * .45 + t * .6 + b) * 60 + noise1(i * .3 + t * .2, b + 3) * 40; pts.push([x, yy]); pts2.unshift([x, yy + 70 + Math.sin(i * .7 + t + b) * 25]); }
+    N(toPath(pts.concat(pts2)), b === 1 ? C.aur2 : b === 2 ? C.vio2 : C.aur, a * (b === 0 ? .45 : .28));
+  }
+}
+function moon(x, y, r) { at(x, y, 1, 0, () => { P(shp(`moon${r}`, () => circ(0, 0, r, r, 48), 3), "#f7f3df", 1.2); N(shp(`moonc1${r}`, () => circ(-r * .3, -r * .2, r * .22), 2), "#e3dcc0"); N(shp(`moonc2${r}`, () => circ(r * .35, r * .25, r * .15), 2), "#e3dcc0"); }); }
+function mountains(key, y, h, col, n = 6, amp = 12) {
+  N(shp(`mt${key}`, () => { const p = [[-80, H + 50], [-80, y]]; for (let i = 0; i <= n; i++) { const x = -80 + i * (W + 160) / n; p.push([x, y - (i % 2 ? h * (0.6 + rand(i + hash(key)) * .5) : h * .15)]); } p.push([W + 80, H + 50]); return p; }, amp), col);
+}
+function ground(key, y, col, d = 1.2) {
+  P(shp(`gr${key}`, () => { const p = [[-80, H + 80]]; for (let i = 0; i <= 12; i++) p.push([-80 + i * (W + 160) / 12, y + Math.sin(i * 1.3 + hash(key) % 7) * 22]); p.push([W + 80, H + 80]); return p; }, 8), col, d);
+}
+function flakes(t, a = 1, wind = 0) {
+  ctx.save(); ctx.fillStyle = "#fff";
+  for (const f of FLAKES) { const y = (f.y + t * f.v) % (H + 40) - 20, x = (f.x + Math.sin(t * f.w + f.p) * 30 + t * wind * f.v * .5) % (W + 40); ctx.globalAlpha = a * f.a; ctx.beginPath(); ctx.arc(x < 0 ? x + W : x, y, f.r, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+function nightScene(t, o = {}) {
+  skyBands(o.sky || [C.n0, C.n1, C.n2, C.n3], o.key || "n");
+  stars(t, o.starA ?? 1);
+  if (o.aurora !== false) aurora(t, o.auY || 360);
+  if (o.moon) moon(o.moon[0], o.moon[1], o.moon[2]);
+}
+
+/* ---------- CHARACTERS ---------- */
+// WOLF: origin at ground, facing right. o: head(rad), tail, tongue 0..1, jaw 0..1, blink, lie, hat
+function wolf(x, y, s, o = {}, flip = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * flip, s);
+  const lie = o.lie || 0;
+  if (lie) { ctx.translate(0, 200 * lie); }
+  // back legs
+  if (!lie) {
+    [[-250, 0], [110, 0]].forEach(([lx], i) => at(lx + 30, -230, 1, (o.walk ? Math.sin(o.walk + i * 3) * .25 : 0), () => P(shp(`wleg${i}`, () => [[-40, -20], [34, -20], [18, 200], [42, 230], [-28, 230], [-22, 200]], 3), C.wolfD, .8)));
+  }
+  // tail
+  at(-330, -320, 1, (o.tail || 0) + Math.sin((o.t || 0) * 3) * .06, () => P(shp("wtail", () => [[10, -10], [-60, -10], [-150, 40], [-250, 130], [-205, 150], [-160, 120], [-120, 128], [-60, 80], [10, 40]], 6), C.wolfD, 1));
+  // body
+  P(shp("wbody", () => [[-340, -330], [-260, -405], [-80, -420], [110, -410], [205, -360], [215, -250], [150, -195], [-60, -210], [-260, -200], [-345, -250]], 6), C.wolf, 1.2);
+  N(shp("wback", () => { const p = [[-300, -370]]; for (let i = 0; i <= 14; i++) p.push([-300 + i * 34, -400 - (i % 2 ? 28 : 6)]); p.push([190, -370], [0, -385], [-200, -380]); return p; }, 4), C.wolfD);
+  N(shp("wbelly", () => [[-220, -222], [110, -214], [150, -250], [60, -265], [-150, -260]], 4), C.wolfL);
+  // front legs
+  if (!lie) {
+    [[-200, 0], [160, 0]].forEach(([lx], i) => at(lx, -230, 1, (o.walk ? Math.sin(o.walk + i * 3 + 1.5) * .25 : 0), () => P(shp(`wlegf${i}`, () => [[-42, -20], [36, -20], [20, 205], [46, 232], [-30, 232], [-24, 205]], 3), C.wolf, 1)));
+  }
+  // head group
+  at(180, -360, 1, (o.head || 0), () => {
+    P(shp("wear2", () => [[30, -60], [40, -150], [85, -70]], 3), C.wolfD, .6);
+    P(shp("whead", () => [[-50, -30], [20, -85], [110, -78], [160, -30], [250, 25], [285, 58], [262, 88], [170, 95], [90, 100], [20, 118], [-60, 90]], 5), C.wolf, 1.2);
+    P(shp("wear", () => [[60, -75], [85, -165], [130, -68]], 3), C.wolfD, .8);
+    N(shp("wearin", () => [[78, -82], [90, -135], [112, -80]], 2), C.wolfL);
+    N(shp("wmuz", () => [[130, 35], [250, 32], [283, 60], [262, 86], [150, 88]], 3), C.wolfL);
+    N(shp("wcheek", () => [[-40, 60], [40, 40], [100, 70], [40, 112], [-30, 95]], 4), C.wolfL);
+    // jaw
+    at(160, 86, 1, (o.jaw || 0) * .35, () => P(shp("wjaw", () => [[-20, 0], [90, -4], [100, 18], [-10, 30]], 3), C.wolfD, .5));
+    // tongue
+    const tg = o.tongue || 0;
+    if (tg > .01) at(225, 92, 1, 0, () => { ctx.save(); ctx.scale(1, .4 + tg * 1.3); P(shp("wtongue", () => [[-24, 0], [22, 0], [26, 60], [4, 86], [-22, 64]], 3), C.pink, .6); N(shp("wtline", () => [[-2, 6], [3, 6], [4, 55], [-1, 55]], 1), "#d94c7c"); ctx.restore(); });
+    N(shp("wnose", () => circ(270, 60, 16, 13, 16), 2), C.ink);
+    // eye
+    const bl = o.blink || 0;
+    at(118, -12, 1, -.15, () => {
+      if (bl > .9 || o.closed) { ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-26, 4); ctx.quadraticCurveTo(0, 14, 26, 4); ctx.stroke(); return; }
+      ctx.save(); ctx.scale(1, 1 - bl);
+      N(shp("weye", () => [[-30, 0], [-6, -18], [28, -8], [34, 4], [0, 16]], 2), o.eyeCol || C.eye);
+      N(shp("wpup", () => [[2, -14], [10, 0], [2, 13], [-5, 0]], 1), C.ink);
+      ctx.restore();
+    });
+    if (o.hat) at(40, -120, o.hat, -.35, () => { P(shp("phat", () => [[-55, 0], [55, 0], [0, -150]], 4), C.mag, 1); N(shp("phats", () => [[-30, -40], [30, -40], [20, -70], [-20, -70]], 3), C.gold); N(shp("phatb", () => circ(0, -152, 20), 3), C.aur); });
+  });
+  ctx.restore();
+}
+// KNIFE: origin at guard; blade up. o: coat 0..1, melt 0..1, pop (popsicle) 0..1, glint
+function knife(x, y, s, o = {}, r = 0) {
+  at(x, y, s, r, () => {
+    P(shp("khandle", () => [[-22, 12], [22, 12], [26, 160], [-26, 160]], 3), C.handle, 1);
+    N(shp("khs", () => rect(-24, 60, 48, 12), 1), "#5b3a4c");
+    P(shp("kblade", () => [[-30, -8], [30, -8], [30, -300], [0, -400], [-30, -300]], 2), C.steel, 1.2);
+    N(shp("kedge", () => [[4, -8], [30, -8], [30, -300], [2, -392]], 1), C.steel2);
+    const coat = o.coat || 0, melt = o.melt || 0, pop = o.pop || 0;
+    if (coat > 0) {
+      ctx.save();
+      ctx.beginPath(); ctx.rect(-80, -470 + melt * 330, 160, 480); ctx.clip();
+      const layers = Math.ceil(coat * 4);
+      for (let i = 0; i < layers; i++) {
+        const g = 8 + i * 7, a = i === layers - 1 ? (coat * 4 - i) : 1;
+        if (pop > 0) {
+          N(shp(`kpop${i}`, () => rrect(-48 - i * 4, -430 - i * 6, 96 + i * 8, 440 + i * 6, 46 + i * 2), 3), i % 2 ? C.blood : C.blood2, .5 * a * pop);
+        }
+        N(shp(`kcoat${i}`, () => [[-30 - g, -6], [30 + g, -6], [30 + g, -300 - g], [0, -400 - g * 1.6], [-30 - g, -300 - g]], 4), i % 2 ? "#e2234c" : C.blood, .55 * a * (1 - pop));
+      }
+      // ice shine
+      ctx.globalAlpha = .7; ctx.fillStyle = C.ice; ctx.fillRect(-20, -340, 8, 280); ctx.fillRect(-6, -360, 4, 120);
+      ctx.restore();
+      if (pop > 0) {
+        at(0, -200, pop, -.08, () => { setF("B", 46); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.save(); ctx.rotate(-Math.PI / 2); ctx.fillStyle = C.white; ctx.fillText("ESKİMO", 0, 0); ctx.restore(); });
+        // bite mark
+        N(shp("kbite", () => circ(48, -400, 26), 3), C.n2, pop);
+      }
+    }
+    if (o.glint) { const g = o.glint; ctx.save(); ctx.globalAlpha = g; ctx.fillStyle = "#fff"; ctx.translate(-10, -330); ctx.rotate(.785); ctx.fillRect(-40, -4, 80, 8); ctx.fillRect(-4, -40, 8, 80); ctx.restore(); }
+  });
+}
+// HUMAN (parka). o: col, walk, hat(explorer), glasses, arm, hood
+function human(x, y, s, o = {}, flip = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * flip, s);
+  const w = o.walk;
+  [-1, 1].forEach((sd, i) => at(sd * 34, -90, 1, w != null ? Math.sin(w + i * Math.PI) * .35 : 0, () => P(shp(`hleg${i}`, () => [[-24, 0], [24, 0], [26, 90], [40, 92], [40, 108], [-26, 108]], 3), C.n1, .6)));
+  P(shp("hbody", () => [[-95, -70], [95, -70], [70, -300], [0, -330], [-70, -300]], 5), o.col || C.parka, 1.2);
+  N(shp("htrim", () => rect(-98, -95, 196, 30), 4), C.fur);
+  N(shp("hzip", () => rect(-6, -300, 12, 210), 2), o.col2 || C.parka2);
+  at(-70, -280, 1, (o.armL ?? .25), () => P(shp("harm", () => [[-22, 0], [22, 0], [18, 170], [-18, 170]], 3), o.col2 || C.parka2, .7));
+  at(70, -280, 1, -(o.armR ?? .25), () => P(shp("harm2", () => [[-22, 0], [22, 0], [18, 170], [-18, 170]], 3), o.col2 || C.parka2, .7));
+  P(shp("hhood", () => circ(0, -380, 92, 96, 36), 9), C.fur, 1);
+  N(shp("hface", () => circ(0, -375, 58, 62, 28), 3), C.skin);
+  ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(-20, -382, 6, 0, 7); ctx.arc(22, -382, 6, 0, 7); ctx.fill();
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(0, -362, 14, .3, Math.PI - .3); ctx.stroke();
+  N(shp("hcheek", () => circ(-34, -360, 10, 7, 12), 1), "#f08aa0", .6); N(shp("hcheek2", () => circ(36, -360, 10, 7, 12), 1), "#f08aa0", .6);
+  if (o.glasses) { const g = o.glasses; at(0, -384 - (1 - g) * 200, 1, 0, () => { ctx.globalAlpha = clamp(g * 2); N(shp("gl1", () => rrect(-52, -14, 46, 30, 10), 1), C.ink); N(shp("gl2", () => rrect(6, -14, 46, 30, 10), 1), C.ink); ctx.fillStyle = C.ink; ctx.fillRect(-8, -8, 16, 6); ctx.fillStyle = "rgba(120,200,255,.6)"; ctx.fillRect(-46, -10, 12, 6); ctx.fillRect(12, -10, 12, 6); }); }
+  if (o.hat) { P(shp("ehat", () => [[-80, -455], [80, -455], [60, -470], [45, -560], [-45, -560], [-60, -470]], 4), C.n1, 1); N(shp("ehatb", () => rect(-48, -490, 96, 18), 2), C.blood); }
+  ctx.restore();
+}
+function igloo(x, y, s) {
+  at(x, y, s, 0, () => {
+    P(shp("igl", () => circ(0, 0, 220, 170, 40, Math.PI, Math.PI * 2).concat([[220, 0], [-220, 0]]), 5), C.snow, 1.4);
+    ctx.strokeStyle = C.snow3; ctx.lineWidth = 4;
+    for (let r = 1; r < 4; r++) { const yy = -r * 42; const half = Math.sqrt(Math.max(0, 1 - (yy / 170) ** 2)) * 220; ctx.beginPath(); ctx.moveTo(-half, yy); ctx.lineTo(half, yy); ctx.stroke(); for (let k = -3; k <= 3; k++) { const xx = k * 60 + (r % 2) * 30; if (Math.abs(xx) < half - 10) { ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx, yy + 42); ctx.stroke(); } } }
+    P(shp("igld", () => circ(120, 0, 70, 80, 20, Math.PI, Math.PI * 2).concat([[190, 0], [50, 0]]), 3), C.snow2, 1);
+    N(shp("igldd", () => circ(130, 0, 42, 52, 16, Math.PI, Math.PI * 2).concat([[172, 0], [88, 0]]), 2), C.n1);
+    ctx.save(); ctx.globalAlpha = .55; ctx.fillStyle = C.gold; ctx.beginPath(); ctx.ellipse(130, -15, 30, 30, 0, Math.PI, Math.PI * 2); ctx.fill(); ctx.restore();
+  });
+}
+function teaGlass(x, y, s, steam = 0, t = 0) {
+  at(x, y, s, 0, () => {
+    P(shp("saucer", () => circ(0, 0, 150, 34, 30), 4), C.snow, 1.2);
+    N(shp("saucer2", () => circ(0, -4, 110, 22, 24), 3), C.snow2);
+    // armudu glass silhouette
+    const g = () => [[-50, -10], [50, -10], [64, -60], [42, -130], [52, -200], [80, -250], [-80, -250], [-52, -200], [-42, -130], [-64, -60]];
+    P(shp("glass", g, 2), "rgba(220,240,255,.55)", 1);
+    N(shp("tea", () => [[-48, -16], [48, -16], [60, -60], [38, -130], [47, -195], [62, -225], [-62, -225], [-47, -195], [-38, -130], [-60, -60]], 2), C.tea);
+    N(shp("teah", () => [[-30, -40], [-18, -40], [-24, -190], [-36, -190]], 1), "#ff8fa8", .5);
+    N(shp("glassrim", () => rect(-82, -256, 164, 10), 1), "#e9f5ff");
+    // lemon? no - a sugar cube
+    P(shp("sugar", () => rect(90, -40, 40, 36), 2), C.white, .6);
+    if (steam > 0) { ctx.save(); ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = 10; ctx.lineCap = "round"; ctx.globalAlpha = steam;
+      for (let i = 0; i < 3; i++) { ctx.beginPath(); for (let k = 0; k <= 12; k++) { const yy = -270 - k * 18, xx = (i - 1) * 40 + Math.sin(k * .6 - t * 4 + i) * 16; k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); } ctx.restore(); }
+  });
+}
+function phone(x, y, s, o = {}, r = 0) {
+  at(x, y, s, r, () => {
+    P(shp("ph", () => rrect(-150, -300, 300, 600, 46), 2), C.ink, 1.4);
+    if (o.screen !== false) { const sc = o.glow ?? 1; N(shp("phs", () => rrect(-132, -280, 264, 560, 32), 2), `rgba(127,214,255,${.25 + .75 * sc})`); }
+    N(shp("phn", () => rrect(-40, -272, 80, 18, 9), 1), C.ink);
+  });
+}
+function heart(x, y, s, col = C.pink) { at(x, y, s, 0, () => { const p = new Path2D(); p.moveTo(0, 30); p.bezierCurveTo(-60, -10, -40, -60, 0, -30); p.bezierCurveTo(40, -60, 60, -10, 0, 30); P(p, col, .8); }); }
+function drop(x, y, s, col = C.blood) { at(x, y, s, 0, () => { const p = new Path2D(); p.moveTo(0, -40); p.bezierCurveTo(22, -8, 28, 10, 0, 28); p.bezierCurveTo(-28, 10, -22, -8, 0, -40); P(p, col, .7); N(shp("dropsh", () => circ(-8, 6, 5, 9, 10), 1), "rgba(255,255,255,.6)"); }); }
+function xMark(x, y, s, k) { if (k <= 0) return; at(x, y, s, 0, () => { ctx.lineCap = "round"; ctx.strokeStyle = C.blood; ctx.lineWidth = 34; ctx.shadowColor = "rgba(0,0,0,.4)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 8; const a = clamp(k * 2), b = clamp(k * 2 - 1); ctx.beginPath(); ctx.moveTo(-110, -110); ctx.lineTo(-110 + 220 * a, -110 + 220 * a); ctx.stroke(); if (b > 0) { ctx.beginPath(); ctx.moveTo(110, -110); ctx.lineTo(110 - 220 * b, -110 + 220 * b); ctx.stroke(); } }); }
+function bubble(x, y, w, h, col, tail = [0, 1], shout = false, key = "b") {
+  const pts = shout ? (() => { const p = []; for (let i = 0; i < 28; i++) { const a = i / 28 * 6.283, rr = i % 2 ? 1 : 1.16; p.push([Math.cos(a) * w / 2 * rr, Math.sin(a) * h / 2 * rr]); } return p; })() : rrect(-w / 2, -h / 2, w, h, 40);
+  at(x, y, 1, 0, () => { P(shp(`bub${key}`, () => pts, 5), col, 1.3); P(shp(`bubt${key}`, () => [[tail[0] * w * .2 - 30, h / 2 - 10], [tail[0] * w * .2 + 30, h / 2 - 10], [tail[0] * w * .45, h / 2 + 90 * tail[1]]], 3), col, 0); });
+}
+function snowflakeIcon(x, y, s, r = 0) { at(x, y, s, r, () => { ctx.strokeStyle = C.ice; ctx.lineWidth = 12; ctx.lineCap = "round"; for (let i = 0; i < 6; i++) { ctx.save(); ctx.rotate(i * Math.PI / 3); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -80); ctx.moveTo(0, -50); ctx.lineTo(-20, -68); ctx.moveTo(0, -50); ctx.lineTo(20, -68); ctx.stroke(); ctx.restore(); } }); }
+function clockIcon(x, y, s, a) { at(x, y, s, 0, () => { P(shp("clk", () => circ(0, 0, 80), 3), C.snow, 1); ctx.strokeStyle = C.ink; ctx.lineWidth = 10; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(a) * 55, -Math.cos(a) * 55); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(a / 12) * 35, -Math.cos(a / 12) * 35); ctx.stroke(); }); }
+function moonIcon(x, y, s) { at(x, y, s, 0, () => { const p = new Path2D(); p.arc(0, 0, 70, .6, Math.PI * 2 - .6 + 1.2 + 3.4, false); P(shp("micon", () => circ(0, 0, 70, 70, 30, 1.0, 5.3).concat(circ(25, -5, 52, 52, 20, 4.6, 1.7 + 0).reverse()), 2), C.gold, 1); }); }
+function rifle(x, y, s) { at(x, y, s, -.2, () => { P(shp("rif", () => [[-180, -12], [120, -12], [120, -24], [170, -24], [170, -8], [120, 6], [-60, 6], [-90, 50], [-150, 60], [-180, 20]], 3), C.snow2, 1); N(shp("rif2", () => rect(-60, 6, 16, 28), 1), C.snow3); }); }
+function trap(x, y, s) { at(x, y, s, 0, () => { P(shp("trap", () => circ(0, 0, 130, 60, 30), 4), C.snow3, 1); ctx.fillStyle = C.n1; for (let i = -4; i <= 4; i++) { ctx.beginPath(); ctx.moveTo(i * 26 - 12, -10); ctx.lineTo(i * 26, -50); ctx.lineTo(i * 26 + 12, -10); ctx.fill(); } N(shp("trapc", () => rect(-140, -8, 280, 18), 2), C.n2); }); }
+function school(x, y, s, lockK) {
+  at(x, y, s, 0, () => {
+    P(shp("sch", () => rect(-230, -260, 460, 260), 5), C.vio2, 1.3);
+    P(shp("schr", () => [[-260, -250], [0, -400], [260, -250]], 5), C.blood2, 1.2);
+    for (let i = 0; i < 3; i++) N(shp(`schw${i}`, () => rect(-180 + i * 130, -210, 90, 80), 3), C.gold, .85);
+    P(shp("schd", () => rect(-50, -110, 100, 110), 3), C.n2, .8);
+    setF("B", 36); ctx.fillStyle = C.white; ctx.textAlign = "center"; ctx.fillText("MƏKTƏB", 0, -300);
+    if (lockK > 0) at(0, -60, ease.back(lockK), 0, () => { ctx.strokeStyle = C.steel2; ctx.lineWidth = 16; ctx.beginPath(); ctx.arc(0, -20, 30, Math.PI, 0); ctx.stroke(); P(shp("lock", () => rrect(-45, -20, 90, 70, 12), 2), C.gold, 1); N(shp("lockh", () => circ(0, 12, 9), 1), C.ink); });
+  });
+}
+function slipper(x, y, s, r) { at(x, y, s, r, () => { P(shp("slp", () => circ(0, 0, 110, 46, 30), 4), C.teal, 1.3); P(shp("slps", () => circ(30, -6, 60, 40, 20, Math.PI * .9, Math.PI * 2.1), 3), C.mag, .8); }); }
+function buta(x, y, s, col) { at(x, y, s, 0, () => { const p = new Path2D(); p.moveTo(0, 40); p.bezierCurveTo(-40, 40, -40, -10, 0, -20); p.bezierCurveTo(30, -26, 30, -50, 10, -60); p.bezierCurveTo(60, -50, 50, 40, 0, 40); ctx.fillStyle = col; ctx.fill(p); }); }
+function bedroom(t, o = {}) {
+  // wall
+  skyBands([C.room, C.room, C.room2], "room");
+  // window
+  at(760, 520, 1, 0, () => { P(shp("win", () => rect(-170, -200, 340, 380), 5), C.n0, 1.2); stars0(t); N(shp("winm", () => circ(70, -90, 44), 3), "#f7f3df"); ctx.fillStyle = C.room2; ctx.fillRect(-8, -200, 16, 380); ctx.fillRect(-170, -16, 340, 16); });
+  // nightstand + clock
+  // floor
+  N(shp("floor", () => rect(-400, 1400, W + 800, 700), 8), "#1a1440");
+  P(shp("rug", () => circ(560, 1500, 420, 60, 30), 8), C.vio, .6);
+  P(shp("stand", () => rect(900, 1120, 170, 300), 5), C.n2, 1.2);
+  P(shp("clockb", () => rrect(905, 1040, 160, 80, 14), 2), C.ink, 1);
+  setF("B", 44); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = C.blood; ctx.fillText(o.clock || "02:00", 985, 1082);
+}
+function stars0(t) { ctx.save(); ctx.fillStyle = "#fff"; for (let i = 0; i < 18; i++) { ctx.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + i)); ctx.fillRect(-150 + rand(i * 3) * 300, -180 + rand(i * 3 + 1) * 340, 4, 4); } ctx.restore(); }
+function sleeper(t, o = {}) {
+  // side-view bed: headboard, mattress, pillow, lying person, buta blanket, footboard
+  P(shp("hb", () => rrect(40, 860, 120, 560, 40), 5), C.n3, 1.3);
+  N(shp("hbin", () => rrect(62, 900, 76, 300, 30), 3), C.vio);
+  P(shp("legL", () => rect(80, 1350, 46, 90), 2), "#2a2160", .8);
+  P(shp("legR", () => rect(800, 1350, 46, 90), 2), "#2a2160", .8);
+  P(shp("rail", () => rect(60, 1250, 820, 110), 5), "#3a2f6e", 1.3);
+  P(shp("matt", () => rrect(150, 1150, 700, 110, 26), 4), C.snow2, 1);
+  N(shp("mattl", () => rect(160, 1200, 680, 8), 1), C.snow3);
+  // pillow
+  P(shp("pillow", () => circ(265, 1125, 150, 52, 32), 6), C.snow, 1.2);
+  N(shp("pillowf", () => circ(265, 1112, 110, 22, 20), 4), "#e2ecf6");
+  // head on pillow, tilted toward phone
+  const hs = o.blanketShake ? Math.sin(t * 40) * o.blanketShake * 6 : 0;
+  at(285 + hs, 1050 + (o.headY || 0), 1, -.55, () => {
+    if (o.wolfEars) { const e = o.wolfEars * 1.45; at(-45, -70, e, -.35 + Math.sin(t * 8) * .06 * e, () => { P(shp("hwe1", () => [[-32, 0], [0, -95], [32, 0]], 3), C.wolfD, 1); N(shp("hwe1i", () => [[-14, -6], [0, -60], [14, -6]], 2), C.pink); }); at(40, -78, e, .3 - Math.sin(t * 8 + 1) * .06 * e, () => { P(shp("hwe2", () => [[-32, 0], [0, -95], [32, 0]], 3), C.wolfD, 1); N(shp("hwe2i", () => [[-14, -6], [0, -60], [14, -6]], 2), C.pink); }); }
+    P(shp("shead", () => circ(0, 0, 86, 90, 32), 3), C.skin, 1);
+    N(shp("shair", () => circ(0, 0, 94, 96, 26, 2.5, 5.3).concat(circ(10, -8, 60, 70, 14, 5.0, 2.7).reverse().slice(0, 1)), 5), C.ink);
+    N(shp("shair2", () => [[-80, -50], [-20, -98], [50, -90], [20, -60], [-40, -40]], 4), C.ink);
+    N(shp("sear", () => circ(-84, 12, 16, 24, 12), 2), "#d99f8c");
+    const ec = o.eyeCol || C.white;
+    [-6, 46].forEach((dx, i) => { N(shp(`seye${i}`, () => circ(dx, 0, 22, 19, 16), 1), ec); ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(dx + 7, -6, 10, 0, 7); ctx.fill(); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(dx + 10, -9, 3, 0, 7); ctx.fill(); });
+    if (o.bags) { ctx.strokeStyle = "#8a5aa8"; ctx.lineWidth = 5; [-6, 46].forEach(dx => { ctx.beginPath(); ctx.arc(dx, 8, 22, .5, Math.PI - .5); ctx.stroke(); }); }
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(10, 46); ctx.quadraticCurveTo(24, o.smile ? 58 : 50, 38, 46); ctx.stroke();
+  });
+  // arm out of the blanket holding the phone above the face
+  if (o.phone !== false) {
+    at(455, 1060, 1, -.12, () => { P(shp("sleeve", () => [[-34, 0], [34, 0], [26, -150], [-26, -150]], 3), C.mag, 1); });
+  }
+  // blanket with body shape and buta pattern
+  at(0, hs * .5, 1, 0, () => {
+    const bpts = () => [[300, 1150], [360, 1060], [430, 1030], [520, 1052], [600, 1085], [690, 1072], [760, 1098], [820, 1092], [860, 1140], [870, 1320], [300, 1325]];
+    P(shp("blanket", bpts, 9), C.teal, 1.5);
+    ctx.save(); ctx.clip(shp("blanket", bpts, 9));
+    for (let i = 0; i < 14; i++) buta(360 + (i % 5) * 110 + (Math.floor(i / 5) % 2) * 55, 1110 + Math.floor(i / 5) * 80, .75, i % 2 ? C.mag : C.gold);
+    ctx.fillStyle = C.parka2; ctx.fillRect(300, 1236, 580, 14);
+    ctx.restore();
+    // fringe along the hanging edge
+    ctx.fillStyle = C.gold; for (let i = 0; i < 22; i++) ctx.fillRect(310 + i * 26, 1318, 8, 26);
+    // sheet fold near the chest
+    P(shp("fold", () => [[300, 1152], [362, 1058], [432, 1030], [470, 1040], [400, 1080], [330, 1160]], 4), C.snow, .8);
+  });
+  P(shp("fbd", () => rrect(840, 1030, 80, 400, 26), 5), C.n3, 1.3);
+  if (o.phone !== false) {
+    at(470, 890, 1, 0, () => P(shp("hand1", () => circ(0, 0, 36, 32, 16), 3), C.skin, 1));
+    phoneGlow(400, 960, 460, o.glow ?? 1);
+    phone(500, 820, .4, {}, -.45);
+    at(462, 888, 1, 0, () => N(shp("thumb", () => circ(0, 0, 18, 14, 10), 2), C.skin));
+  }
+}
+function phoneGlow(x, y, r, a) { ctx.save(); ctx.globalCompositeOperation = "screen"; const g = ctx.createRadialGradient(x, y, 10, x, y, r); g.addColorStop(0, `rgba(127,214,255,${.55 * a})`); g.addColorStop(1, "rgba(127,214,255,0)"); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.restore(); }
+
+/* ---------- CAMERA / FX ---------- */
+const IMPACTS = [3.66, 5.52, 12.44, 14.82, 22.98, 27.52, 29.96, 35.24, 41.33, 42.43, 47.95, 50.1, 50.85, 51.05, 51.16, 51.4, 51.63, 61.12, 63.98, 67.49];
+function shakeOff(t) { let x = 0, y = 0; for (const ti of IMPACTS) { const d = t - ti; if (d >= 0 && d < .5) { const a = 22 * Math.exp(-d * 10); x += noise1(t * 40, ti * 10) * a; y += noise1(t * 40, ti * 10 + 3) * a; } } return [x, y]; }
+function camP(s, px, py, sx = 540, sy = 960) { cam(s, sx - 540 - s * (px - 540), sy - 960 - s * (py - 960)); }
+function cam(s, x = 0, y = 0, r = 0) { ctx.translate(W / 2 + x, H / 2 + y); ctx.rotate(r); ctx.scale(s, s); ctx.translate(-W / 2, -H / 2); }
+// parallax layer: z<1 far, z>1 near
+function layer(z, px, py, fn) { ctx.save(); ctx.translate(px * (z - 1), py * (z - 1)); fn(); ctx.restore(); }
+function speedLines(t, a, cx = W / 2, cy = H / 2) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = "#fff"; for (let i = 0; i < 40; i++) { const ang = rand(i * 5) * 6.283 + Math.floor(t * 15) * .1, r0 = 420 + rand(i * 5 + 1) * 300, l = 200 + rand(i * 5 + 2) * 500; ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang); ctx.beginPath(); ctx.moveTo(r0, -3); ctx.lineTo(r0 + l, -10); ctx.lineTo(r0 + l, 10); ctx.lineTo(r0, 3); ctx.fill(); ctx.restore(); } ctx.restore(); }
+function confetti(t, t0, n = 70) { if (t < t0) return; const d = t - t0; for (let i = 0; i < n; i++) { const x0 = W / 2 + (rand(i) - .5) * 300, vx = (rand(i + 1) - .5) * 1600, vy = -900 - rand(i + 2) * 900; const x = x0 + vx * d * (1 / (1 + d)), y = 900 + vy * d + 1400 * d * d; if (y > H + 50) continue; at(x, y, 1, d * (rand(i + 3) * 12 - 6), () => { ctx.fillStyle = [C.blood, C.aur, C.gold, C.vio2, C.ice, C.mag][i % 6]; ctx.fillRect(-14, -8, 28, 16 * Math.abs(Math.cos(d * 9 + i))); }); } }
+function frost(k) { if (k <= 0) return; [[0, 0, 0], [W, 0, Math.PI / 2], [W, H, Math.PI], [0, H, -Math.PI / 2]].forEach(([x, y, r], j) => at(x, y, 1, r, () => { for (let i = 0; i < 7; i++) { const d = 60 + i * 50 * k, a = (i / 6) * Math.PI / 2; ctx.globalAlpha = .7 * k; snowflakeIcon(Math.cos(a) * d * 1.4, Math.sin(a) * d * 1.4, .5 + rand(i + j * 9) * .5 * k, i); } ctx.globalAlpha = 1; })); }
+function flash(a, col = "#fff") { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+function glitch(a, t) { if (a <= 0) return; const f = Math.floor(t * 20); for (let i = 0; i < 6; i++) { const y = rand(f * 9 + i) * H, h = 20 + rand(f * 9 + i + 1) * 80, dx = (rand(f * 9 + i + 2) - .5) * 80 * a; ctx.drawImage(stage, 0, y, W, h, dx, y, W, h); } ctx.save(); ctx.globalCompositeOperation = "screen"; ctx.globalAlpha = .25 * a; ctx.fillStyle = C.mag; ctx.fillRect(0, rand(f) * H, W, 6); ctx.fillStyle = C.aur2; ctx.fillRect(0, rand(f + 1) * H, W, 4); ctx.restore(); }
+
+/* ---------- SCENES ---------- */
+function s1(t, lt) {
+  ctx.save(); cam(1.04 + lt * .03, 0, -lt * 6);
+  layer(.4, -lt * 30, 0, () => nightScene(t, { moon: [820, 420, 90] }));
+  layer(.6, -lt * 30, 0, () => mountains("a", 1240, 330, C.n3, 7));
+  layer(.8, -lt * 30, 0, () => mountains("b", 1330, 220, C.vio, 5));
+  ground("s1", 1420, C.snow2, 1); ground("s1b", 1500, C.snow, 1.5);
+  const head = Math.sin(t * 2) * .05 + (lt > 3.4 ? ease.out(seg(lt, 3.4, 3.8)) * .25 : 0);
+  layer(1.15, -lt * 30, 0, () => wolf(380, 1560, .95, { head: head - .05, t, blink: Math.max(0, 1 - Math.abs(lt - 1.2) * 12), tongue: 0 }));
+  // knife falls at 3.66
+  const kd = seg(t, 3.46, 3.66);
+  if (t > 3.46) knife(840, lerp(300, 1500, ease.in(kd)), .9, { glint: t > 3.66 ? clamp(1 - (t - 3.66) * 2) : 0 }, kd < 1 ? (1 - kd) * 4 : 0);
+  flakes(t, .8);
+  ctx.restore();
+  tiles("CANAVAR", W / 2, 430, 96, t, .05, { out: 3.45 });
+  kin("NECƏ OVLANIR?", W / 2, 590, 78, t, .5, { face: C.ice, side: C.n0, out: 3.45 });
+  // icons
+  const r1 = ease.back(seg(t, 1.87, 2.1)) * (1 - seg(t, 3.4, 3.6));
+  if (r1 > 0) at(300, 850, r1, 0, () => { rifle(0, 0, 1); xMark(0, 0, .8, seg(t, 2.25, 2.45)); hand("tüfəng", 0, 130, 64, t, 1.9, { col: C.snow }); });
+  const r2 = ease.back(seg(t, 2.49, 2.7)) * (1 - seg(t, 3.4, 3.6));
+  if (r2 > 0) at(780, 850, r2, 0, () => { trap(0, 0, 1); xMark(0, 0, .8, seg(t, 3.0, 3.2)); hand("tələ", 0, 130, 64, t, 2.5, { col: C.snow }); });
+  slam("BIÇAQLA!", W / 2, 760, 128, t, 3.66, { face: C.white, side: C.blood, depth: 16 });
+}
+function s2(t, lt) {
+  ctx.save(); cam(1 + lt * .06, 0, 0, -.04 + lt * .04);
+  nightScene(t, { aurora: true, auY: 300, key: "n2", sky: [C.n0, C.n1, C.n2] });
+  ground("s2", 1560, C.snow2, 1);
+  wolf(-40, 2000, 2.3, { head: .2, blink: 0, t });
+  knife(800, 1540, 2.2, { glint: .5 + .5 * Math.sin(t * 6) });
+  ctx.restore();
+  hand("bıçağı", W / 2 - 120, 360, 84, t, 4.55, { col: C.ice });
+  tiles("CANAVAR ÖZÜ", W / 2, 500, 68, t, 4.95, { pal: [C.vio2, C.blood, C.teal] });
+  stamp("İŞLƏDİR", W / 2 + 60, 680, 86, t, 5.52, { col: C.blood });
+}
+function s3(t, lt) {
+  ctx.save(); cam(1 + lt * .02, 0, 0);
+  skyBands([C.n1, C.n2, C.n1], "desk");
+  // diary page (tilted, 2.5D pop)
+  const pk = ease.back(seg(lt, 0, .5));
+  at(W / 2, 900, .86, -.04 + (1 - pk) * .5, () => {
+    ctx.save(); ctx.scale(1, pk);
+    P(shp("page", () => rect(-440, -640, 880, 1220), 7), C.cream, 2);
+    ctx.strokeStyle = "rgba(90,120,200,.35)"; ctx.lineWidth = 3; for (let i = 0; i < 22; i++) { ctx.beginPath(); ctx.moveTo(-400, -520 + i * 52); ctx.lineTo(400, -520 + i * 52); ctx.stroke(); }
+    ctx.strokeStyle = "rgba(211,18,60,.5)"; ctx.beginPath(); ctx.moveTo(-340, -640); ctx.lineTo(-340, 580); ctx.stroke();
+    // year counter
+    const yk = ease.out(seg(t, 6.02, 7.7)), yr = Math.round(lerp(1000, 1878, yk));
+    ext(String(yr), 0, -470, 150, { face: C.blood, side: C.blood2, depth: 10 });
+    // polaroid with Arctic scene popping up
+    const ph = ease.back(seg(t, 7.3, 7.75));
+    if (ph > 0) at(0, 120, 1, .03, () => {
+      ctx.save(); ctx.scale(1, ph);
+      P(shp("polar", () => rect(-360, -330, 720, 640), 4), C.white, 1.6);
+      ctx.save(); ctx.beginPath(); ctx.rect(-320, -290, 640, 520); ctx.clip();
+      ctx.fillStyle = C.n1; ctx.fillRect(-320, -290, 640, 520);
+      ctx.save(); ctx.translate(-540, -1100); aurora(t, 860, .7); ctx.restore();
+      P(shp("polg", () => [[-340, 120], [-100, 90], [340, 110], [340, 240], [-340, 240]], 6), C.snow, 1);
+      human(-130, 190, .62, { col: "#5a4a7a", col2: "#3f3360", hat: true });
+      human(150, 190, .58, { col: C.parka, armR: lt > 4.2 ? 1.2 + Math.sin(t * 10) * .2 : .25 });
+      flakes(t * .5, .5);
+      ctx.restore();
+      ctx.restore();
+    });
+    hand("Lt. Şvatka", -150, 520, 70, t, 7.99, { col: C.n2, r: -.05 });
+    ctx.restore();
+  });
+  ctx.restore();
+  stamp("ARKTİKA", 800, 330, 60, t, 8.55, { col: C.sky, r: .14 });
+  if (t > 10.2) { bubble(780, 640, 330, 160, C.white, [-1, 1], false, "sirr"); hand("Şşş... sirr!", 780, 640, 66, t, 10.26, { col: C.n1 }); }
+  tiles("KÖHNƏ SİRR", W / 2, 1500, 76, t, 10.26, { pal: [C.n3, C.vio2] });
+}
+function s4(t, lt) {
+  ctx.save(); const [sx] = [Math.sin(t * 60) * (t > 12.44 ? 4 : 0)]; cam(1.05 + lt * .03, sx, 0);
+  nightScene(t, { key: "n4", aurora: false, sky: [C.n0, C.n1, C.n2, C.n2] });
+  // bowl of blood
+  P(shp("bowlb", () => circ(360, 1430, 300, 70, 30), 5), C.blood2, 1);
+  P(shp("bowl", () => circ(360, 1430, 330, 230, 40, 0, Math.PI).concat([[30, 1430]]), 6), C.snow3, 1.6);
+  const dip = Math.sin(seg(lt, 0, 1.2) * Math.PI);
+  knife(360, lerp(980, 1420, ease.inOut(dip)), 1.25, { coat: seg(lt, .7, 1.2) });
+  ctx.restore();
+  // thermometer
+  const th = ease.back(seg(t, 12.3, 12.6));
+  if (th > 0) at(lerp(1300, 880, th), 760, 1, .08, () => {
+    P(shp("therm", () => rrect(-50, -330, 100, 600, 50), 3), C.snow, 1.4);
+    P(shp("thermb", () => circ(0, 300, 85), 3), C.snow, 1.4);
+    N(shp("thermbr", () => circ(0, 300, 62), 2), C.aur2);
+    const lv = lerp(0, 380, 1 - seg(t, 12.5, 13));
+    N(toPath(rect(-20, 260 - 140 - lv * .0, 40, 140)), C.aur2);
+  });
+  hand("ovçu", 300, 300, 80, t, 11.24, { col: C.ice });
+  kin("QANA", 640, 420, 100, t, 11.78, { face: C.blood, side: C.n0 });
+  slam("−40°", 560, 700, 170, t, 12.44, { face: C.ice, side: C.sky, depth: 18 });
+  kin("DONDURUR", W / 2, 1000, 88, t, 13.28, { face: C.white, side: C.aur2 });
+  frost(seg(t, 12.44, 13.5));
+}
+function s5(t, lt) {
+  // top: BİZDƏ
+  const tk = ease.out(seg(t, 15.95, 16.3));
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, lerp(H, H / 2 + 20, tk)); ctx.clip();
+  ctx.save(); cam(1 + lt * .02);
+  skyBands(["#3b3f9a", "#5a6bd8", "#8fb4ff"], "warm");
+  ground("s5t", 820, C.snow, 1);
+  school(540, 880, 1, seg(t, 14.82, 15.05));
+  flakes(t * .3, .4);
+  // kid jumping with joy
+  const j = t > 14.9 ? Math.abs(Math.sin((t - 14.9) * 9)) * 60 : 0;
+  human(860, 900 - j, .55, { col: C.mag, col2: "#a3245a", armL: t > 14.9 ? 2.6 : .25, armR: t > 14.9 ? 2.6 : .25 });
+  ctx.restore();
+  tiles("BİZDƏ", 260, 300, 70, t, 13.77, { pal: [C.vio2, C.blood] });
+  slam("−5°", 820, 320, 110, t, 14.04, { face: C.white, side: C.sky });
+  stamp("BAĞLI!", 540, 560, 76, t, 14.82, { col: C.blood, r: -.18 });
+  ctx.restore();
+  // tear line
+  ctx.save(); ctx.translate(0, (1 - tk) * H * .55);
+  P(shp("tearline", () => { const p = []; for (let i = 0; i <= 30; i++) p.push([i * 38 - 20, H / 2 + (i % 2 ? -14 : 14)]); p.push([W + 30, H / 2 + 40], [-30, H / 2 + 40]); return p; }, 6), C.snow, 1.4); ctx.restore();
+  // bottom: ONLARDA
+  if (tk <= 0) return;
+  ctx.save(); ctx.beginPath(); ctx.rect(0, H / 2 + 30, W, H / 2); ctx.clip();
+  ctx.translate(0, (1 - tk) * H);
+  ctx.save();
+  skyBands([C.n0, C.n1, C.n2, C.n3], "cold");
+  aurora(t, 1080, .6);
+  ground("s5b", 1500, C.snow, 1);
+  // deck chair
+  P(shp("chair", () => [[300, 1530], [700, 1530], [760, 1380], [620, 1380], [560, 1470], [360, 1470]], 4), C.blood, 1.3);
+  human(560, 1520, .62, { col: C.parka, glasses: ease.out(seg(t, 16.6, 17)), armR: 2.2, armL: .3 }, 1);
+  teaGlass(800, 1520, .45, 1, t);
+  flakes(t, 1, 3);
+  ctx.restore();
+  tiles("ONLARDA", 300, 1060, 62, t, 16.07, { pal: [C.teal, C.n3] });
+  slam("−40°", 840, 1065, 100, t, 16.2, { face: C.ice, side: C.sky });
+  hand("“Hava yaxşıdır!”", W / 2, 1175, 92, t, 16.88, { col: C.gold, dur: .6 });
+  ctx.restore();
+}
+function s6(t, lt) {
+  ctx.save(); cam(1 + lt * .04, 0, 0, Math.sin(lt * 2) * .02);
+  nightScene(t, { key: "n6", sky: [C.n1, C.n2, C.n3], auY: 260 });
+  const dips = [18.29, 18.96, 19.43, 19.97];
+  let n = 0; dips.forEach(d => { if (t > d + .15) n++; });
+  let dy = 0; dips.forEach(d => { const k = seg(t, d - .1, d + .3); dy += Math.sin(k * Math.PI) * 160; });
+  const pop = ease.back(seg(t, 20.47, 20.8));
+  knife(540, 1300 + dy, 1.7, { coat: Math.max(.25, n / 4), pop, glint: pop * (.5 + .5 * Math.sin(t * 8)) }, pop * -.12);
+  P(shp("bowl6", () => circ(540, 1640, 380, 120, 30, 0, Math.PI).concat([[160, 1640]]), 6), C.snow3, 1.5);
+  ctx.restore();
+  if (n > 0 && t < 20.4) { ctx.save(); const k = ease.back(seg(t, dips[n - 1] + .15, dips[n - 1] + .35)); at(830, 520, k, .1, () => ext(`×${n}`, 0, 0, 170, { face: C.gold, side: C.blood2 })); ctx.restore(); tiles("QAT-QAT", 340, 400, 66, t, 18.29, { pal: [C.blood, C.blood2], out: 20.35 }); }
+  tiles("QANLI", W / 2, 360, 104, t, 20.27, { pal: [C.blood, C.blood2] });
+  slam("ESKİMO", W / 2, 540, 130, t, 20.47, { face: C.white, side: C.aur2, depth: 16 });
+}
+function s7(t, lt) {
+  const pan = ease.inOut(seg(t, 23.5, 24.7)) * 560;
+  ctx.save(); cam(1.02, 0, 0);
+  nightScene(t, { key: "n7", moon: [300, 420, 70], auY: 330 });
+  layer(.55, -pan, 0, () => { ctx.save(); ctx.translate(-pan * .55, 0); mountains("c", 1260, 260, C.n3, 8); ctx.translate(W, 0); mountains("c", 1260, 260, C.n3, 8); ctx.restore(); });
+  ctx.save(); ctx.translate(-pan, 0);
+  ground("s7", 1360, C.snow2, 1); ground("s7b", 1450, C.snow, 1.4);
+  ctx.save(); ctx.translate(W, 0); ground("s7", 1360, C.snow2, 1); ground("s7b", 1450, C.snow, 1.4); ctx.restore();
+  igloo(1300, 1400, 1);
+  const kd = seg(t, 22.78, 22.98);
+  knife(520, lerp(200, 1470, ease.in(kd)), .95, {}, (1 - kd) * 6);
+  if (t > 22.98) { ctx.fillStyle = C.snow; for (let i = 0; i < 10; i++) { const d = t - 22.98, a = rand(i) * Math.PI; ctx.globalAlpha = clamp(1 - d * 2); ctx.beginPath(); ctx.arc(520 + Math.cos(a) * d * 500 * (rand(i + 1) + .5), 1480 - Math.sin(a) * d * 400 + d * d * 900, 10, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
+  const hx = lerp(700, 1250, ease.inOut(seg(t, 23.6, 24.8)));
+  if (t < 24.85) human(hx, 1520, .6, { walk: t * 10, col: C.parka });
+  ctx.restore();
+  flakes(t, .7);
+  ctx.restore();
+  // arrow + texts
+  if (t > 21.9 && t < 23.6) { const a = ease.back(seg(t, 21.98, 22.2)); at(240, 700, a, 0, () => { P(shp("arrow", () => [[-30, 120], [30, 120], [30, 0], [70, 0], [0, -90], [-70, 0], [-30, 0]], 3), C.aur, 1.2); }); hand("tiyəsi yuxarı!", 360, 880, 70, t, 21.98, { col: C.aur }); }
+  slam("SANCIR", W / 2, 520, 120, t, 22.98, { face: C.white, side: C.n3, out: 23.75 });
+  const tg = ease.back(seg(t, 24.85, 25.15));
+  if (tg > 0) { flash(clamp(1 - (t - 24.85) * 6) * .5); at(W / 2, 1300, tg, 0, () => teaGlass(0, 0, 1.6, 1, t)); }
+  kin("RAHATCA", W / 2, 420, 86, t, 24.58, { face: C.gold, side: C.n0 });
+  tiles("ÇAYINI İÇİR", W / 2, 580, 78, t, 24.92, { pal: [C.tea, C.n3] });
+}
+function s8(t, lt) {
+  ctx.save(); cam(1.08 - lt * .02);
+  nightScene(t, { key: "n8", sky: [C.n0, C.n0, C.n1, C.n1], starA: .6, aurora: true, auY: 300 });
+  ground("s8", 1400, C.snow3, 1); ground("s8b", 1500, C.snow2, 1.3);
+  knife(720, 1560, 1, { coat: 1, glint: .5 + .5 * Math.sin(t * 5) });
+  // eyes in dark then wolf walks in
+  const wx = lerp(-500, 150, ease.out(seg(t, 26.55, 27.35)));
+  if (t < 26.6) { const bl = Math.abs(Math.sin(t * 1.3)) < .08 ? 1 : 0; ctx.save(); ctx.globalAlpha = ease.out(seg(t, 25.5, 25.9)); ctx.fillStyle = C.eye; [[90, 900], [190, 890]].forEach(([x, y]) => { ctx.beginPath(); ctx.ellipse(x, y, 30, 14 * (1 - bl), -.15, 0, 7); ctx.fill(); }); ctx.restore(); }
+  else wolf(wx, 1640, .95, { walk: t * 11, t, head: .15 });
+  // sniff lines
+  ctx.save(); ctx.strokeStyle = "rgba(255,111,158,.8)"; ctx.lineWidth = 8; ctx.lineCap = "round";
+  for (let i = 0; i < 3; i++) { const ph = (t * 1.2 + i / 3) % 1; ctx.globalAlpha = Math.sin(ph * Math.PI) * seg(t, 25.7, 26); ctx.beginPath(); for (let k = 0; k <= 20; k++) { const x = lerp(700, 200, k / 20 * ph + 0), y = 1200 - i * 60 + Math.sin(k * .8 + t * 6) * 18; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
+  ctx.restore();
+  ctx.restore();
+  hand("Gecə...", 300, 420, 110, t, 25.49, { col: C.ice });
+  kin("İYİ ALIR", W / 2 + 80, 600, 80, t, 26.05, { face: C.pink, side: C.n0 });
+  tiles("GƏLİR", W / 2, 780, 110, t, 26.81, { pal: [C.blood2, C.n3] });
+}
+function lickPhase(t, speed) { return Math.max(0, Math.sin(t * speed)); }
+function s9(t, lt) {
+  const sp = 15;
+  const lk = lickPhase(t, sp);
+  ctx.save(); cam(1.0 + lt * .03, 0, 0, .02);
+  nightScene(t, { key: "n9", sky: [C.n0, C.n1, C.n2], auY: 280 });
+  ground("s9", 1650, C.snow2, 1);
+  const melt = ease.inOut(seg(t, 28.57, 29.9));
+  knife(700, 1760, 1.6, { coat: 1, melt });
+  wolf(-120, 1700, 1.75, { head: .55 + lk * .08, tongue: .3 + lk * .7, jaw: .4 + lk * .6, t });
+  // blood drips after cut
+  if (t > 29.96) for (let i = 0; i < 4; i++) { const ph = ((t - 29.96) * 1.4 + i / 4) % 1; drop(660 + i * 20, lerp(1180, 1700, ph), .7); }
+  // red slash
+  if (t > 29.96 && t < 30.6) { const k = ease.out(seg(t, 29.96, 30.1)); ctx.save(); ctx.strokeStyle = C.blood; ctx.lineCap = "round"; ctx.lineWidth = 40 * (1 - seg(t, 30.3, 30.6)); ctx.beginPath(); ctx.moveTo(200, 1300); ctx.lineTo(lerp(200, 1000, k), lerp(1300, 700, k)); ctx.stroke(); ctx.restore(); }
+  ctx.restore();
+  flash(t > 29.96 ? clamp(1 - (t - 29.96) * 5) * .45 : 0, C.blood);
+  slam("DADLIDIR!", W / 2, 360, 104, t, 27.52, { face: C.pink, side: C.blood2, out: 28.5 });
+  slam("YALAYIR", W / 2 - 160, 500, 76, t, 27.87, { face: C.white, side: C.vio, r: -.08, out: 28.5 });
+  slam("YALAYIR", W / 2 + 100, 680, 112, t, 28.22, { face: C.white, side: C.vio, r: .06, out: 28.5 });
+  hand("buz əriyir...", W / 2, 460, 90, t, 28.57, { col: C.ice, out: 29.9 });
+  if (t < 29.96) {} else tiles("KƏSİR", W / 2, 640, 120, t, 29.96, { pal: [C.blood, C.ink], out: 30.9 });
+  if (t > 30.4) { snowflakeIcon(820, 900, ease.back(seg(t, 30.43, 30.7)) * .9, t); }
+  stamp("KEYİYİB", W / 2, 400, 80, t, 31.01, { col: C.sky });
+}
+function s10(t, lt) {
+  const fast = t > 35.24;
+  const lk = lickPhase(t, fast ? 30 : 16);
+  ctx.save(); const sh = fast ? noise1(t * 30) * 6 : 0; cam(1.02 + lt * .02, sh, 0);
+  nightScene(t, { key: "n10", sky: [C.n0, C.n1, C.n2, C.n3], auY: 300 });
+  mountains("d", 1250, 250, C.vio, 6);
+  ground("s10", 1380, C.snow2, 1); ground("s10b", 1470, C.snow, 1.3);
+  const pool = 1 + lt * .25;
+  at(700, 1560, 1, 0, () => { ctx.save(); ctx.scale(pool, pool); P(shp("pool", () => circ(0, 0, 160, 46, 30), 10), C.blood, .5); N(shp("pool2", () => circ(-30, -6, 90, 22, 20), 6), "#e8395f"); ctx.restore(); });
+  knife(700, 1560, .95, { coat: .3 });
+  wolf(270, 1580, 1.05, { head: .55 + lk * .07, tongue: .3 + lk * .7, jaw: .4 + lk * .5, t, hat: ease.back(seg(t, 34.1, 34.4)) });
+  if (fast) speedLines(t, .5);
+  ctx.restore();
+  confetti(t, 34.1);
+  // HUD pain
+  const hk = ease.back(seg(t, 31.6, 31.85));
+  if (hk > 0) at(820, 340, hk, .05, () => { P(shp("hudp", () => rrect(-170, -70, 340, 140, 24), 3), C.ink, 1.3); setF("B", 44); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = C.white; ctx.fillText("AĞRI", -40, 0); xMark(100, 0, .25, seg(t, 31.9, 32.1)); });
+  hand("öz qanı...", 300, 520, 84, t, 32.31, { col: C.pink });
+  tiles("QONAQLIQ", W / 2, 700, 92, t, 34.1, { pal: [C.vio2, C.mag, C.teal, C.blood] , out: 35.2});
+  kin("DAVAM EDİR!", W / 2, 840, 84, t, 34.46, { face: C.gold, side: C.n0, out: 35.2 });
+  slam("DAHA SÜRƏTLİ!", W / 2, 760, 98, t, 35.24, { face: C.white, side: C.blood, r: -.05 });
+}
+function s11(t, lt) {
+  ctx.save(); cam(1.0 + lt * .03);
+  nightScene(t, { key: "n11", sky: [C.n0, C.n0, C.n1], auY: 1500, starA: .5 });
+  ctx.save(); ctx.globalAlpha = .45; wolf(330, 1650, .8, { head: .55, tongue: .3 + lickPhase(t, 30) * .7, jaw: .7, t }); knife(760, 1640, .75, { coat: .3 }); ctx.restore();
+  ctx.restore();
+  // hours flip
+  const hrs = t < 36.64 ? 1 : t < 37.04 ? 2 : 5, tf = t < 36.64 ? 36.34 : t < 37.04 ? 36.64 : 37.04;
+  const fk = ease.back(seg(t, tf, tf + .2));
+  at(W / 2, 560, 1, 0, () => {
+    P(shp("hudh", () => rrect(-300, -200, 600, 400, 40), 4), C.ink, 1.6);
+    ctx.save(); ctx.scale(1, fk); ext(String(hrs), -60, -10, 260, { f: "B", face: C.lime, side: "#3c6b10", depth: 14 }); ctx.restore();
+    setF("B", 62); ctx.textAlign = "center"; ctx.fillStyle = C.white; ctx.fillText("SAAT", 150, 20);
+    clockIcon(-210, -120, .5, t * 20);
+  });
+  // meters
+  const bars = [["AĞRI", 0, 37.53, C.aur2], ["DAD", 1, 38.03, C.blood]];
+  bars.forEach(([lb, v, t0, col], i) => {
+    const k = ease.out(seg(t, t0, t0 + .35)); if (t < t0 - .05) return;
+    const y = 960 + i * 200;
+    at(W / 2, y, ease.back(seg(t, t0 - .05, t0 + .15)), 0, () => {
+      P(shp(`bar${i}`, () => rrect(-430, -70, 860, 140, 30), 3), C.ink, 1.3);
+      setF("B", 52); ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillStyle = C.white; ctx.fillText(lb, -400, 4);
+      N(shp(`bart${i}`, () => rrect(-150, -32, 540, 64, 30), 2), C.n2);
+      const w = 540 * (v ? k : .02);
+      ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(-150, -32, Math.max(20, w), 64, 30); ctx.fill();
+      setF("B", 48); ctx.textAlign = "right"; ctx.fillStyle = C.white; ctx.fillText(`${Math.round((v ? k : 0) * 100)}%`, 380, 4);
+    });
+  });
+  if (t > 38.03) slam("MAKSİMUM!", W / 2, 1420, 90, t, 38.13, { face: C.pink, side: C.blood2, r: -.06 });
+}
+function s12(t, lt) {
+  ctx.save(); cam(1.08 - lt * .03, 0, 0);
+  skyBands([C.dawn3, C.dawn2, C.dawn1, "#ffd6e6"], "dawn");
+  at(540, 1150, 1, 0, () => { P(shp("sun", () => circ(0, 0, 140), 4), "#fff3b8", 1); });
+  mountains("e", 1250, 300, "#9a78d6", 7); mountains("f", 1330, 200, "#b99ae6", 5);
+  ground("s12", 1400, "#f3eaf6", 1); ground("s12b", 1480, C.snow, 1.4);
+  at(640, 1600, 1, 0, () => { ctx.save(); ctx.scale(2, 2); P(shp("pool", () => circ(0, 0, 160, 46, 30), 10), C.blood, .5); ctx.restore(); });
+  knife(700, 1600, .9, { coat: .2, glint: seg(t, 41.2, 41.4) * (1 - seg(t, 41.6, 41.9)) });
+  wolf(200, 1520, .9, { lie: 1, head: .35, closed: true, t: 0 });
+  const hx = lerp(1250, 900, ease.out(seg(t, 39.2, 40.2)));
+  human(hx, 1640, .7, { walk: t < 40.2 ? t * 10 : null, col: C.parka }, -1);
+  ctx.restore();
+  hand("Səhər...", 300, 380, 110, t, 39.02, { col: C.n1 });
+  stamp("BIÇAQ YERİNDƏ", W / 2, 640, 66, t, 41.33, { col: C.blood, r: -.08 });
+}
+function s13(t, lt) {
+  // knife → phone morph then bedroom zoom out
+  const zo = ease.inOut(seg(t, 42.25, 43.3));
+  ctx.save(); camP(lerp(2.6, 1.15, zo), lerp(500, 560, zo), lerp(820, 1080, zo), 540, lerp(960, 1000, zo));
+  bedroom(t, { clock: "02:00" });
+  sleeper(t, { lookUp: true, bags: true });
+  ctx.restore();
+  if (t < 42.35) { const m = ease.inOut(seg(t, 41.9, 42.3)); flash((1 - m) * .2); }
+  slam("02:00", W / 2, 400, 150, t, 42.43, { f: "B", face: C.blood, side: C.n0, depth: 12, out: 43.3 });
+  hand("yorğan altında...", W / 2, 400, 90, t, 43.44, { col: C.ice });
+  if (t > 45.2) { bubble(720, 620, 560, 200, C.white, [-1, 1], false, "son"); hand("Son bir video...", 720, 590, 72, t, 45.33, { col: C.n1 }); hand("sonra yatıram!", 720, 660, 60, t, 46.11, { col: C.blood }); }
+}
+function s14(t, lt) {
+  const door = ease.out(seg(t, 48.38, 48.8));
+  ctx.save(); camP(1.15 + lt * .02, 560, 1080, 540, 1000);
+  bedroom(t, { clock: "02:47" });
+  // door at left with light wedge
+  P(shp("doorframe", () => rect(-20, 520, 300, 720), 4), C.n1, 1);
+  if (door > 0) { ctx.save(); ctx.globalAlpha = .55 * door; ctx.fillStyle = "#fff6c9"; ctx.beginPath(); ctx.moveTo(0, 540); ctx.lineTo(260 * door, 540); ctx.lineTo(1000 * door, 1500); ctx.lineTo(0, 1500); ctx.fill(); ctx.restore();
+    // mother silhouette
+    const mk = ease.out(seg(t, 48.93, 49.3)); at(lerp(-150, 120, mk), 1240, 1, 0, () => { P(shp("mom", () => [[-90, 0], [90, 0], [70, -380], [0, -420], [-70, -380]], 5), C.n0, 1); P(shp("momh", () => circ(0, -480, 70), 4), C.n0, 1); P(shp("momb", () => circ(0, -560, 40), 3), C.n0, 1); at(70, -330, 1, -.9 - Math.sin(t * 14) * .2 * seg(t, 50, 50.1), () => P(shp("moma", () => [[-18, 0], [18, 0], [14, 180], [-14, 180]], 2), C.n0, .6)); });
+    P(shp("door", () => [[0, 0], [1, 0], [1, 720], [0, 720]].map(([x, y]) => [x * 280 * (1 - door * .8), 520 + y]), 3), C.n3, 1.2);
+  } else P(shp("doorc", () => rect(0, 520, 280, 720), 4), C.n3, 1.2);
+  const hit = t > 50.85;
+  sleeper(t, { lookUp: true, bags: true, blanketShake: hit ? clamp(1 - (t - 50.85) * 3) : 0, headY: hit ? -20 * clamp(1 - (t - 50.85) * 3) : 0 });
+  // slipper flight
+  if (t > 50.45) { const k = seg(t, 50.45, 50.85); const x = lerp(160, 300, k), y = lerp(760, 980, k) - Math.sin(k * Math.PI) * 260; if (k < 1) slipper(x, y, .7, k * 12); else { const d = t - 50.85; slipper(300 + d * 260, 980 - d * 500 + d * d * 1600, .7, 1.2 + d * 8); } }
+  ctx.restore();
+  // counter
+  if (t > 47.08 && t < 48.5) { const n = Math.min(43, Math.max(1, Math.round(ease.out(seg(t, 47.1, 47.95)) * 43))); at(W / 2, 400, ease.back(seg(t, 47.08, 47.3)), -.04, () => { P(shp("cnt", () => rrect(-380, -110, 760, 220, 30), 4), C.ink, 1.4); setF("B", 58); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = C.white; ctx.fillText("SON VİDEO", -90, 0); ext(`#${n}`, 250, 0, 96, { f: "B", face: C.lime, side: "#3c6b10", depth: 6 }); }); }
+  hand("ana gəlir...", W / 2, 380, 90, t, 48.93, { col: C.gold });
+  if (t > 50.05) { bubble(620, 520, 820, 330, C.gold, [-1, 1], true, "mom"); slam("O ZƏHRİMARI", 620, 470, 78, t, 50.1, { face: C.blood, side: C.n0, depth: 6 }); slam("YERƏ QOY!", 620, 580, 90, t, 50.69, { face: C.ink, side: C.blood, depth: 6 }); }
+  if (t > 50.85) slam("ŞAP!", 560, 760, 120, t, 50.85, { f: "B", face: C.white, side: C.mag, r: -.2 });
+}
+function s15(t, lt) {
+  ctx.save(); cam(1.0 + lt * .04, 0, 0, Math.sin(lt * 3) * .015);
+  skyBands([C.n0, C.n1, C.n0], "s15");
+  phoneGlow(W / 2, 1000, 900, 1);
+  phone(W / 2, 1000, 2.6, { glow: .25 });
+  ctx.restore();
+  const items = [["LAYK", 51.05, C.pink, "heart"], ["MESAJ", 51.16, C.aur2, "mail"], ["REELS", 51.4, C.vio2, "play"], ["XALA QRUPU", 51.63, C.teal, "group"]];
+  items.forEach(([lb, t0, col, ic], i) => {
+    const k = ease.back(seg(t, t0, t0 + .22)); if (k <= 0) return;
+    const y = 360 + i * 175;
+    at(lerp(1400, W / 2, k), y, 1, (i % 2 ? .03 : -.03), () => {
+      P(shp(`notif${i}`, () => rrect(-400, -72, 800, 144, 36), 4), C.white, 1.4);
+      N(shp(`nic${i}`, () => circ(-320, 0, 52), 3), col);
+      if (ic === "heart") heart(-320, 4, .55, C.white);
+      if (ic === "mail") { ctx.strokeStyle = C.white; ctx.lineWidth = 7; ctx.strokeRect(-350, -20, 60, 42); ctx.beginPath(); ctx.moveTo(-350, -20); ctx.lineTo(-320, 6); ctx.lineTo(-290, -20); ctx.stroke(); }
+      if (ic === "play") { ctx.fillStyle = C.white; ctx.beginPath(); ctx.moveTo(-335, -26); ctx.lineTo(-295, 0); ctx.lineTo(-335, 26); ctx.fill(); }
+      if (ic === "group") { ctx.fillStyle = C.white; [[-340, 6], [-300, 6], [-320, -10]].forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y - 8, 12, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(x, y + 22, 18, Math.PI, 0); ctx.fill(); }); }
+      setF("B", 54); ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillStyle = C.ink; ctx.fillText(lb, -240, 4);
+      setF("B", 30); ctx.fillStyle = C.blood; ctx.textAlign = "right"; ctx.fillText(`+${[99, 12, 7, 348][i]}`, 370, 4);
+    });
+  });
+  // rose card
+  const rk = ease.back(seg(t, 52.2, 52.5));
+  if (rk > 0) at(W / 2, 1280, rk, -.05, () => {
+    P(shp("card", () => rect(-380, -240, 760, 480), 5), "#ffe9f2", 1.8);
+    // paper rose
+    at(-200, 0, 1, 0, () => { P(shp("stem", () => [[-8, 40], [8, 40], [10, 200], [-10, 200]], 2), "#2f9a5c", .6); P(shp("leaf", () => [[0, 120], [90, 80], [20, 150]], 2), "#2f9a5c", .6); for (let i = 0; i < 6; i++) at(0, 0, 1 - i * .13, i * .9 + t * .5, () => P(shp(`pet${i}`, () => circ(0, 0, 90, 70, 18), 6), i % 2 ? C.blood : C.mag, .6)); });
+    for (let i = 0; i < 12; i++) { const a = t * 3 + i; ctx.fillStyle = C.gold; ctx.globalAlpha = .5 + .5 * Math.sin(a * 2); ctx.fillRect(-360 + rand(i) * 720, -220 + rand(i + 4) * 440, 8, 8); } ctx.globalAlpha = 1;
+    hand("Sabahınız", 110, -60, 92, t, 52.22, { col: C.blood });
+    hand("xeyir!", 120, 60, 110, t, 52.69, { col: C.mag });
+  });
+  glitch(t > 51 ? .6 * Math.max(0, Math.sin(t * 7)) : 0, t);
+}
+function s16(t, lt) {
+  ctx.save(); cam(1.02 + lt * .015);
+  skyBands([C.n0, C.n1, C.n2, C.n1], "s16");
+  stars(t, .5);
+  // phone at top dripping
+  phoneGlow(W / 2, 520, 500, 1);
+  phone(W / 2, 560, .85, {}, 0);
+  ctx.restore();
+  if (t < 55.7) {
+    // drops into a tongue/mouth (person) below
+    for (let i = 0; i < 5; i++) { const t0 = 53.4 + i * .35; if (t < t0) continue; const k = ((t - t0) * 1.2) % 1; drop(W / 2 + (i - 2) * 30, lerp(820, 1350, ease.in(k)), .9); }
+    at(W / 2, 1450, 1, 0, () => { P(shp("mouthface", () => circ(0, 0, 240, 150, 32), 4), C.skin, 1.2); P(shp("mouth", () => circ(0, 10, 120, 60, 24), 3), C.blood2, .5); N(shp("tng", () => circ(0, 40, 70, 30, 20), 2), C.pink); ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(-110, -70, 16, 0, 7); ctx.arc(110, -70, 16, 0, 7); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-150, -110); ctx.lineTo(-80, -100); ctx.moveTo(150, -110); ctx.lineTo(80, -100); ctx.stroke(); });
+    tiles("HƏR BİRİ", W / 2, 940 - 600 + 0, 80, t, 53.28, { pal: [C.vio2, C.n3], out: 55.6 });
+    kin("= 1 DAMCI DAD", W / 2, 470 + 0, 76, t, 53.76, { face: C.pink, side: C.n0, out: 55.6 });
+    stamp("AĞRI YOXDUR", W / 2, 1150, 66, t, 54.9, { col: C.aur2 });
+    ctx.save(); ctx.globalAlpha = 0; ctx.restore();
+  } else {
+    const rows = [["YUXU GEDİR", 56.23, "moon"], ["VAXT GEDİR", 57.09, "clock"], ["ÖZÜN GEDİRSƏN", 57.87, "me"]];
+    rows.forEach(([lb, t0, ic], i) => {
+      const k = ease.back(seg(t, t0, t0 + .25)); if (k <= 0) return;
+      const y = 1000 + i * 210, fly = ease.in(seg(t, t0 + .5, t0 + 1.1));
+      at(lerp(-300, 220, k) + fly * 1400, y - fly * 200, 1, fly * 1.2, () => {
+        ctx.globalAlpha = 1 - fly * .6;
+        if (ic === "moon") moonIcon(0, 0, .8);
+        if (ic === "clock") clockIcon(0, 0, .8, t * 30);
+        if (ic === "me") human(0, 110, .32, { col: C.mag, col2: "#a3245a" });
+      });
+      kin(lb, 640, y, 70, t, t0 + .02, { face: i === 2 ? C.blood : C.white, side: C.n0 });
+    });
+    // tearing paper bits for "özün gedirsən"
+    if (t > 58.1) for (let i = 0; i < 24; i++) { const d = t - 58.1; at(220 + rand(i) * 120 + d * (400 + rand(i + 1) * 900), 1420 + (rand(i + 2) - .5) * 200 - d * 300, 1, d * 8 * rand(i + 3), () => { ctx.fillStyle = [C.mag, C.skin, C.ink][i % 3]; ctx.fillRect(-12, -9, 24, 18); }); }
+  }
+  hand("yavaş-yavaş...", W / 2, 360, 80, t, 55.79, { col: C.ice });
+}
+function s17(t, lt) {
+  // diagonal split
+  ctx.save(); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, 860); ctx.lineTo(0, 1060); ctx.closePath(); ctx.clip();
+  ctx.save(); cam(1.05, 0, -120);
+  nightScene(t, { key: "n17", auY: 380 });
+  ground("s17", 1100, C.snow2, 1); ground("s17b", 1180, C.snow, 1.2);
+  const wob = t > 60.68 && t < 61.0 ? Math.sin((t - 60.68) * 60) * .12 : 0;
+  knife(700, 1240, .8, { coat: 1 }, wob);
+  if (t > 61.0) wolf(lerp(-300, 330, ease.out(seg(t, 61.0, 61.9))), 1330, .7, { walk: t * 11, t, head: .2 });
+  ctx.restore(); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.moveTo(0, 1060); ctx.lineTo(W, 860); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.clip();
+  skyBands([C.room, C.room2], "s17r");
+  P(shp("s17stand", () => rect(200, 1450, 700, 300), 5), C.n2, 1.3);
+  phoneGlow(540, 1400, 400, 1);
+  phone(540, 1410, .45, {}, 1.4);
+  if (t > 61.0) { const hx = lerp(1300, 700, ease.out(seg(t, 61.0, 61.8))); P(shp("arm17", () => [[0, -40], [700, -60], [700, 60], [0, 40]], 4), C.skin, 1.3); at(hx, 1400, 1, 0, () => { P(shp("arm17b", () => [[0, -45], [600, -60], [600, 60], [0, 45]], 4), C.skin, 1.3); P(shp("hand17", () => circ(0, 0, 60, 52, 20), 4), C.skin, 1.3); }); }
+  ctx.restore();
+  P(shp("s17line", () => [[-20, 1050], [W + 20, 850], [W + 20, 880], [-20, 1080]], 6), C.snow, 1.4);
+  tiles("BIÇAQ QAÇMIR", W / 2, 330, 74, t, 59.14, { pal: [C.n3, C.blood2], out: 61.0 });
+  slam("CANAVAR", W / 2, 360, 120, t, 61.12, { face: C.white, side: C.blood });
+  slam("ÖZÜ GƏLİR", W / 2, 520, 100, t, 61.53, { face: C.lime, side: C.n0 });
+}
+function s18(t, lt) {
+  const put = ease.inOut(seg(t, 63.4, 64.0));
+  ctx.save(); cam(1.05 + lt * .02);
+  skyBands([C.room, C.room2, C.room2], "s18");
+  at(760, 520, 1, 0, () => { P(shp("win18", () => rect(-170, -200, 340, 380), 5), C.n0, 1.2); stars0(t); N(shp("winm18", () => circ(70, -90, 44), 3), "#f7f3df"); });
+  // moonlight beam appears after
+  if (put > .9) { ctx.save(); ctx.globalAlpha = .18 * seg(t, 64.0, 64.6); ctx.fillStyle = "#e8f0ff"; ctx.beginPath(); ctx.moveTo(600, 330); ctx.lineTo(920, 330); ctx.lineTo(900, 1500); ctx.lineTo(200, 1500); ctx.fill(); ctx.restore(); }
+  P(shp("s18stand", () => rect(140, 1380, 800, 400), 5), C.n2, 1.4);
+  const glow = 1 - seg(t, 64.0, 64.2);
+  if (glow > 0) phoneGlow(540, lerp(1000, 1330, put), 500, glow);
+  // flip phone face down: scaleX through 0
+  at(540, lerp(1000, 1330, put), 1, lerp(-.3, 1.57, put), () => { ctx.save(); ctx.scale(.55, .55 * Math.abs(Math.cos(put * Math.PI)) + .05); phone(0, 0, 1, { glow: put > .5 ? 0 : 1, screen: put < .5 }); if (put >= .5) N(shp("phback", () => rrect(-130, -280, 260, 560, 32), 2), C.n3); ctx.restore(); });
+  // hand
+  at(lerp(900, 700, put), lerp(1100, 1330, put) - 60, 1, 0, () => { P(shp("h18", () => [[0, -50], [600, -70], [600, 70], [0, 50]], 4), C.skin, 1.3); P(shp("h18b", () => circ(0, 0, 70, 56, 20), 4), C.skin, 1.3); });
+  ctx.restore();
+  hand("Bəlkə bu gecə...", W / 2, 360, 92, t, 62.47, { col: C.ice });
+  kin("DİLİNİ YOX,", W / 2, 520, 76, t, 63.05, { face: C.pink, side: C.n0 });
+  tiles("TELEFONU", W / 2, 700, 96, t, 63.51, { pal: [C.teal, C.n3] });
+  tiles("YERƏ QOY", W / 2, 860, 96, t, 63.98, { pal: [C.aur, C.parka2], col: C.ink });
+}
+function s19(t, lt) {
+  const zo = ease.out(seg(lt, 0, 1.2));
+  ctx.save(); camP(lerp(1.8, 1.15, zo) + lt * .025, lerp(330, 560, zo), lerp(1000, 1080, zo), 540, lerp(1100, 1000, zo));
+  bedroom(t, { clock: "04:13" });
+  const ears = ease.el(seg(t, 67.49, 68.1));
+  sleeper(t, { lookUp: true, bags: true, wolfEars: ears, eyeCol: t > 67.49 ? C.eye : C.white, smile: t > 67.6 });
+  ctx.restore();
+  hand("Bu videonu da", W / 2, 360, 84, t, 65.12, { col: C.ice });
+  hand("axıra qədər izlədin...", W / 2, 470, 80, t, 65.85, { col: C.ice, dur: .7 });
+  tiles("EH,", 300, 660, 100, t, 67.49, { pal: [C.vio2] });
+  slam("CANAVAR...", W / 2 + 80, 800, 116, t, 67.75, { face: C.lime, side: C.n0, depth: 14 });
+}
+
+const SC = [
+  [0, s1], [4.30, s2, "zoom"], [6.0, s3, "tear"], [11.1, s4, "whip"], [13.7, s5, "slide"], [18.0, s6, "tear"],
+  [21.3, s7, "whip"], [25.4, s8, "iris"], [27.45, s9, "zoom"], [31.5, s10, "flash"], [36.2, s11, "slide"], [38.9, s12, "tear"],
+  [41.9, s13, "iris"], [46.9, s14, "whip"], [50.95, s15, "zoom"], [53.2, s16, "slide"], [58.8, s17, "tear"], [62.4, s18, "iris"], [64.9, s19, "zoom"],
+];
+const TW = .32;
+function drawScene(i, t) { ctx.save(); SC[i][1](t, t - SC[i][0]); ctx.restore(); }
+function tearEdge(x) { const p = [[x, -20]]; for (let i = 0; i <= 40; i++) p.push([x + (rand(i * 7 + 1) - .5) * 40 + Math.sin(i * 1.7) * 14, i * 50]); return p; }
+
+/* ---------- 3. THE ANIMATION ---------- */
+async function setup() {
+  for (const f of ["Unb", "Mon", "Bun", "Cav"]) await document.fonts.load(`40px "${f}"`, "AƏəıİşğçöü");
+  await document.fonts.ready;
+  makeTextures();
+  STARS = Array.from({ length: 90 }, (_, i) => ({ x: rand(i * 4) * W, y: rand(i * 4 + 1) * H * .6, r: 2 + rand(i * 4 + 2) * 4, sp: 1 + rand(i * 4 + 3) * 3, ph: rand(i) * 6, b: .5 + rand(i + 99) * .5 }));
+  FLAKES = Array.from({ length: 80 }, (_, i) => ({ x: rand(i * 5 + 500) * W, y: rand(i * 5 + 501) * H, v: 40 + rand(i * 5 + 502) * 110, w: .5 + rand(i * 5 + 503), p: rand(i * 5 + 504) * 6, r: 2 + rand(i * 5 + 505) * 5, a: .4 + rand(i) * .6 }));
+}
+
+function draw(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = CONFIG.background; ctx.fillRect(0, 0, W, H);
+  let i = 0; for (let k = 0; k < SC.length; k++) if (t >= SC[k][0]) i = k;
+  const lt = t - SC[i][0], tr = SC[i][2];
+  const [sx, sy] = shakeOff(t);
+  ctx.save(); ctx.translate(sx, sy);
+  if (i > 0 && lt < TW && tr) {
+    const k = ease.inOut(lt / TW), tp = t; // previous scene frozen slightly
+    if (tr === "tear") {
+      drawScene(i - 1, tp);
+      const x = lerp(W + 80, -80, k);
+      ctx.save(); const edge = tearEdge(x); const p = toPath(edge.concat([[W + 200, H + 50], [W + 200, -50]])); ctx.clip(p); drawScene(i, t); ctx.restore();
+      ctx.save(); ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 20; ctx.shadowOffsetX = -10; ctx.strokeStyle = C.snow; ctx.lineWidth = 16; ctx.beginPath(); edge.forEach(([a, b], j) => j ? ctx.lineTo(a, b) : ctx.moveTo(a, b)); ctx.stroke(); ctx.restore();
+    } else if (tr === "whip") {
+      ctx.save(); ctx.translate(-k * W * 1.1, 0); drawScene(i - 1, tp); ctx.restore();
+      ctx.save(); ctx.translate((1 - k) * W * 1.1, 0); drawScene(i, t); ctx.restore();
+      ctx.save(); ctx.globalAlpha = Math.sin(k * Math.PI) * .6; ctx.fillStyle = "#fff"; for (let j = 0; j < 30; j++) ctx.fillRect(0, rand(j) * H, W, 3 + rand(j + 1) * 6); ctx.restore();
+    } else if (tr === "slide") {
+      ctx.save(); ctx.translate(0, -k * H); drawScene(i - 1, tp); ctx.restore();
+      ctx.save(); ctx.translate(0, (1 - k) * H); drawScene(i, t); ctx.restore();
+      ctx.save(); ctx.translate(0, (1 - k) * H); ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 30; ctx.fillStyle = C.snow; ctx.fillRect(0, -10, W, 14); ctx.restore();
+    } else if (tr === "zoom") {
+      ctx.save(); cam(1 + k * 1.5); ctx.globalAlpha = 1; drawScene(i - 1, tp); ctx.restore();
+      ctx.save(); ctx.globalAlpha = k; cam(lerp(.7, 1, k)); drawScene(i, t); ctx.restore();
+      flash(Math.sin(k * Math.PI) * .35);
+    } else if (tr === "iris") {
+      drawScene(i - 1, tp);
+      ctx.save(); ctx.beginPath(); ctx.arc(W / 2, H / 2, k * 1200, 0, 7); ctx.clip(); drawScene(i, t); ctx.restore();
+      ctx.save(); ctx.strokeStyle = C.snow; ctx.lineWidth = 18; ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 20; ctx.beginPath(); ctx.arc(W / 2, H / 2, k * 1200, 0, 7); ctx.stroke(); ctx.restore();
+    } else if (tr === "flash") {
+      drawScene(i, t); flash(1 - k);
+    }
+  } else drawScene(i, t);
+  ctx.restore();
+  finish(t);
+}
+
+/* ---------- 4. PLAYER + EXPORT (keep as is) ---------- */
+const NFR = Math.round(CONFIG.duration * CONFIG.fps);
+window.renderAt = t => draw(clamp(t, 0, CONFIG.duration));
+window.renderFrame = f => draw(clamp(f, 0, NFR - 1) / CONFIG.fps);
+window.CONFIG = CONFIG;
+
+const RENDER = /[?&]render=1/.test(location.search);
+if (RENDER) document.body.classList.add("render");
+function fit() { if (RENDER) { stage.style.width = W + "px"; stage.style.height = H + "px"; return; } const s = Math.min(innerWidth / W, (innerHeight - 64) / H) * .94; stage.style.width = W * s + "px"; stage.style.height = H * s + "px"; }
+addEventListener("resize", fit); fit();
+
+const voice = document.getElementById("voice");
+let playing = false, t0 = 0, tNow = 0;
+const scrub = document.getElementById("scrub"), msg = document.getElementById("msg"), playBtn = document.getElementById("play");
+function show(t) { tNow = t; draw(t); scrub.value = Math.round(t / CONFIG.duration * 1000); msg.textContent = t.toFixed(2) + " s"; }
+function loop() { if (!playing) return; let t = (performance.now() - t0) / 1000; if (t >= CONFIG.duration) { t = 0; t0 = performance.now(); voice.currentTime = 0; } show(t); requestAnimationFrame(loop); }
+playBtn.onclick = () => { playing = !playing; playBtn.textContent = playing ? "Pause" : "Play"; if (playing) { t0 = performance.now() - tNow * 1000; voice.currentTime = tNow; voice.play().catch(() => {}); loop(); } else voice.pause(); };
+scrub.oninput = () => { playing = false; voice.pause(); playBtn.textContent = "Play"; show(scrub.value / 1000 * CONFIG.duration); };
+
+document.getElementById("export").onclick = async () => {
+  const types = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm"];
+  const type = types.find(x => window.MediaRecorder && MediaRecorder.isTypeSupported(x));
+  if (!type) { msg.textContent = "This browser can't record. Open the file in Chrome."; return; }
+  playing = false; playBtn.textContent = "Play";
+  const stream = stage.captureStream(CONFIG.fps);
+  const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 16e6 });
+  const parts = []; rec.ondataavailable = e => e.data.size && parts.push(e.data);
+  const done = new Promise(r => rec.onstop = r);
+  show(0); rec.start();
+  const start = performance.now();
+  await new Promise(res => { (function step() { const t = (performance.now() - start) / 1000; if (t >= CONFIG.duration) return res(); show(t); msg.textContent = "Recording " + Math.round(t / CONFIG.duration * 100) + "% (keep this tab open)"; setTimeout(step, 1000 / CONFIG.fps); })(); });
+  show(CONFIG.duration - 1e-3); rec.stop(); await done;
+  const blob = new Blob(parts, { type }); const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "animation." + (type.includes("mp4") ? "mp4" : "webm");
+  document.body.appendChild(a); a.click(); a.remove();
+  msg.textContent = "Saved " + a.download;
+};
+
+setup().then(() => { show(0); window.ready = true; });
+</script>
+</body>
+</html>
