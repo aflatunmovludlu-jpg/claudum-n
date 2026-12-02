@@ -24,7 +24,10 @@ Hər gecə avtomatik hazırlanan 9:16 qısa videolar (Reels/TikTok/Shorts) üç�
 1. Mövzu seç (`../output/topics.md`-də əvvəlkilərə bax, təkrarlama), ssenari yaz.
 2. ElevenLabs TTS → mp3 + söz zamanlamaları (TTS cavabında `words` gəlməsə, `creative_attach_reference_file` + `creative_transcribe_audio` ilə al).
 3. `python3 prep_audio.py voice.mp3 words.json 0.35 1.0 vo.wav words_out.json [fixes.json]`
-4. Səhnə faylı yaz (nümunə: `examples/mehbus_dilemmasi_p1.js`) — `window.PART = {scenes, KW, duration}`.
+4. Səhnə faylı yaz (nümunə: `examples/mehbus_dilemmasi_p1.js`) — `window.PART_FN = (at, words) => ({scenes, KW, duration})`.
+   Zamanlamanı rəqəmlə yox, sözə bağla: `at('məhbus')` həmin sözün başlama anını, `at('bu', 3)` 3-cü təkrarını qaytarır
+   (kiçik hərf, durğu işarələri nəzərə alınmır). Belə olduqda səs yenidən yaradılanda səhnələr özü uyğunlaşır.
+   Nümunə söz/SFX faylları: `examples/data/`.
    Primitivlər `engine.js`-dədir: `person`, `tag`, `bubble`, `thought`, `heart`, `bars`, `portrait`, `wolf`, `monitor`, `trophy`, `bat`, `check`, `cross`, `txt` və s.
 5. Yoxlama kadrları: `node render.js scenes.js words_out.json stills /tmp/x 1 5 10 ...`
 6. Video: `node render.js scenes.js words_out.json video silent.mp4`

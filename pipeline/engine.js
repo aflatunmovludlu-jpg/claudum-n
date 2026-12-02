@@ -169,7 +169,16 @@ function captionHTML(t, words, chunks, KW) {
   return html + '</div>';
 }
 
+const normW = w => w.toLocaleLowerCase('az').replace(/[“”"'.,:;?!…—]/g, '');
+window.makeAt = function (words) {
+  return (w, n = 1) => {
+    let c = 0; const k = normW(w);
+    for (const x of words) if (normW(x.t) === k && ++c === n) return x.s;
+    throw new Error('word not found: ' + w + ' #' + n);
+  };
+};
 window.setupVideo = function (cfg) {
+  if (window.PART_FN) Object.assign(cfg, window.PART_FN(makeAt(cfg.words), cfg.words));
   window.__cfg = cfg;
   cfg.chunks = buildChunks(cfg.words);
 };

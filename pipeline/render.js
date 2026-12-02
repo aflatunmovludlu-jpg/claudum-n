@@ -12,7 +12,7 @@ const P = __dirname;
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await page.goto('file://' + pagePath);
-  await page.evaluate(w => { setupVideo(Object.assign({ words: w }, window.PART)); }, words);
+  await page.evaluate(w => { setupVideo(Object.assign({ words: w }, window.PART || {})); window.PART = window.__cfg; }, words);
   await page.evaluate(() => document.fonts.ready);
   if (mode === 'stills') {
     for (const t of times) { await page.evaluate(t => renderAt(t), +t); await page.screenshot({ path: `${out}_${t}.jpg`, type: 'jpeg', quality: 80 }); }
