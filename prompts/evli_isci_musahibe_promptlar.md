@@ -36,9 +36,9 @@ Soft studio lighting, smooth stylized skin, high detail. No text, no labels, no 
 ## 4. Video 1 — 10 saniyə
 
 ```
-3D cute Pixar-style animated short, vertical 9:16, cinematic lighting, 10 seconds. Use the office and both characters exactly as in the reference images. All dialogue is spoken in the Azerbaijani language, with natural lip-sync, short clear lines and expressive emotional voice acting.
+3D cute Pixar-style animated short, vertical 9:16, cinematic lighting, 10 seconds. Use the office and both characters exactly as in the reference images. All dialogue is spoken in the Azerbaijani language, with natural lip-sync, short clear lines and expressive emotional voice acting. Staging rule for the whole video: the young man always stands on the opposite side of the desk, in front of the desk, with the wide mahogany desk between him and the seated boss; they are never standing face to face or close to each other, and he never walks around the desk.
 
-The scene opens with a wide shot of the Baku office: the slightly chubby Black boss sits relaxed in his leather chair behind the mahogany desk, the young fair-skinned Azerbaijani man with wavy chestnut hair stands in front of the desk holding a blue CV folder, smiling hopefully.
+The scene opens with a wide shot of the Baku office: the slightly chubby Black boss sits relaxed in his leather chair behind the mahogany desk, the young fair-skinned Azerbaijani man with wavy chestnut hair stands upright in front of the desk, on the other side of it, about a meter away from the desk edge, holding a blue CV folder with both hands, smiling hopefully.
 The boss looks up and asks in a calm, casual, almost bored tone, one eyebrow raised: "Evlisən?"
 Cut to a close-up of the young man, he nods politely with a shy, slightly nervous smile and answers softly: "Bəli, müəllim."
 Cut to a close-up of the boss, he leans back with a satisfied little smile and waves his hand lazily, speaking in a short, confident, decisive tone: "Sabahdan işə başla."
@@ -51,10 +51,10 @@ Soft office ambience, subtle comedic timing, smooth camera cuts. Absolutely no s
 ## 5. Video 2 — 14 saniyə (davamı)
 
 ```
-3D cute Pixar-style animated short, vertical 9:16, cinematic lighting, 14 seconds. Direct continuation of the previous scene, same Baku office, same two characters exactly as in the reference images. All dialogue is spoken in the Azerbaijani language, with natural lip-sync, short clear lines and expressive emotional voice acting.
+3D cute Pixar-style animated short, vertical 9:16, cinematic lighting, 14 seconds. Direct continuation of the previous scene, same Baku office, same two characters exactly as in the reference images. All dialogue is spoken in the Azerbaijani language, with natural lip-sync, short clear lines and expressive emotional voice acting. Staging rule for the whole video: the young man always stands on the opposite side of the desk, in front of the desk, with the wide mahogany desk between him and the seated boss; they are never standing face to face or close to each other, and he never walks around the desk.
 
 Close-up of the slightly chubby Black boss at his desk, he calmly raises one hand and shakes his head slowly, speaking in a relaxed, dismissive tone with a faint smirk: "O da lazım deyil."
-Cut to a close-up of the young fair-skinned Azerbaijani man with wavy chestnut hair, he frowns, puzzled and curious, tilting his head, holding the blue folder, and asks in a cautious, confused voice: "Bəs niyə ancaq evliləri işə götürürsünüz?"
+Cut to a close-up of the young fair-skinned Azerbaijani man with wavy chestnut hair, still standing in front of the desk, he frowns, puzzled and curious, tilting his head, holding the blue folder, and asks in a cautious, confused voice: "Bəs niyə ancaq evliləri işə götürürsünüz?"
 Cut to the boss, he leans back in his leather chair, takes a slow sip from the armudu tea glass, puts it down, then explains with a sly, knowing smile in a slow, wise, slightly ironic tone, raising one finger. He says "Birincisi..." and pauses for a short beat, then continues: "evlilər onsuz da hörmətsizliyə öyrəşiblər."
 He raises a second finger, leans forward a little and, with a playful, teasing tone and a small chuckle, says "İkincisi..." with a short pause, then: "evə getməyə də heç vaxt tələsmirlər."
 Cut to a close-up of the young man, he freezes with a blank stare, his eyes slowly widen, his mouth opens slightly, then he gives a tiny, defeated nod with a sad, awkward half-smile as he silently realizes it is true.
