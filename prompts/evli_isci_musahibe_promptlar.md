@@ -37,7 +37,7 @@ Cut to a close-up of the boss, he leans back with a satisfied little smile and w
 Cut to a close-up of the young man, he blinks in surprise, lifts his blue folder slightly and says, confused: "Müəllim, axı siz heç mənim CV-mə baxmadınız?"
 The shot holds on his puzzled, wide-eyed face. The video ends here.
 
-Soft office ambience, subtle comedic timing, smooth camera cuts. No subtitles, no on-screen text, no logos, no watermark.
+Soft office ambience, subtle comedic timing, smooth camera cuts. Absolutely no subtitles, no captions, no burned-in text, no on-screen text of any kind, no logos, no watermark.
 ```
 
 ## 5. Video 2 — 14 saniyə (davamı)
@@ -52,7 +52,7 @@ He raises a second finger: "İkincisi, evə getməyə də heç vaxt tələsmirl�
 Cut to a close-up of the young man, he freezes with a blank stare, his eyes slowly widen, then he gives a tiny, defeated nod as he silently realizes it is true.
 The shot holds on his face for a beat. End.
 
-Soft office ambience, subtle comedic timing, smooth camera cuts. No subtitles, no on-screen text, no logos, no watermark.
+Soft office ambience, subtle comedic timing, smooth camera cuts. Absolutely no subtitles, no captions, no burned-in text, no on-screen text of any kind, no logos, no watermark.
 ```
 
 ---
