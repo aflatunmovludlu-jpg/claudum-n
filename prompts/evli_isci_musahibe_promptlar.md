@@ -1,7 +1,7 @@
 # Evli işçi müsahibəsi — 3D Pixar tərzi promptlar
 
 Format: 9:16 şaquli, 3D cute Pixar animasiya tərzi. Dialoqlar Azərbaycan dilindədir.
-Video 1 — 10 saniyə, Video 2 — 14 saniyə (Video 1-in davamı).
+Video 1 — 10 saniyə, Video 2 — 10 saniyə (Video 1-in davamı).
 
 ---
 
@@ -48,19 +48,18 @@ The shot holds on his puzzled, wide-eyed face. The video ends here.
 Soft office ambience, subtle comedic timing, smooth camera cuts. Absolutely no subtitles, no captions, no burned-in text, no on-screen text of any kind, no logos, no watermark.
 ```
 
-## 5. Video 2 — 14 saniyə (davamı)
+## 5. Video 2 — 10 saniyə (davamı)
 
 ```
-3D cute Pixar-style animated short, vertical 9:16, cinematic lighting, 14 seconds. Direct continuation of the previous scene, same Baku office, same two characters exactly as in the reference images. All dialogue is spoken in the Azerbaijani language, with natural lip-sync, short clear lines and expressive emotional voice acting. Staging rule for the whole video: the young man stands directly opposite the seated boss, facing him across the wide mahogany desk, a little distance back from the desk edge, so they look at each other face to face with the desk and some space between them; he never comes close and never walks around the desk.
+3D cute Pixar-style animated short, vertical 9:16, cinematic lighting, 10 seconds. Direct continuation of the previous scene, same Baku office, same two characters exactly as in the reference images. All dialogue is spoken in the Azerbaijani language, with natural lip-sync, short clear lines, brisk pacing and expressive emotional voice acting. Staging rule for the whole video: the young man stands directly opposite the seated boss, facing him across the wide mahogany desk, a little distance back from the desk edge, so they look at each other face to face with the desk and some space between them; he never comes close and never walks around the desk.
 
-Close-up of the slightly chubby Black boss at his desk, he calmly raises one hand and shakes his head slowly, speaking in a relaxed, dismissive tone with a faint smirk: "O da lazım deyil."
-Cut to a close-up of the young fair-skinned Azerbaijani man with wavy chestnut hair, still standing opposite the boss across the desk, he frowns, puzzled and curious, tilting his head, holding the blue folder, and asks in a cautious, confused voice: "Bəs niyə ancaq evliləri işə götürürsünüz?"
-Cut to the boss, he leans back in his leather chair, takes a slow sip from the armudu tea glass, puts it down, then explains with a sly, knowing smile in a slow, wise, slightly ironic tone, raising one finger. He says "Birincisi..." and pauses for a short beat, then continues: "evlilər onsuz da hörmətsizliyə öyrəşiblər."
-He raises a second finger, leans forward a little and, with a playful, teasing tone and a small chuckle, says "İkincisi..." with a short pause, then: "evə getməyə də heç vaxt tələsmirlər."
-Cut to a close-up of the young man, he freezes with a blank stare, his eyes slowly widen, his mouth opens slightly, then he gives a tiny, defeated nod with a sad, awkward half-smile as he silently realizes it is true.
-The shot holds on his face for a beat. End.
+Close-up of the slightly chubby Black boss at his desk, he waves his hand and shakes his head, speaking in a relaxed, dismissive tone with a faint smirk: "CV lazım deyil."
+Cut to a close-up of the young fair-skinned Azerbaijani man with wavy chestnut hair, still standing opposite the boss across the desk, he frowns, puzzled, tilting his head, and asks in a confused voice: "Bəs niyə ancaq evliləri götürürsünüz?"
+Cut to the boss, he leans back in his leather chair with a sly, knowing smile, raises one finger and says in a slow, ironic tone: "Birincisi... evlilər onsuz da hörmətsizliyə öyrəşiblər."
+He raises a second finger and adds in a playful, teasing tone with a small chuckle: "İkincisi... evə getməyə də heç vaxt tələsmirlər."
+Quick cut to a close-up of the young man, he freezes with a blank stare, eyes widening, then gives a tiny, defeated nod as he silently realizes it is true. End.
 
-Soft office ambience, subtle comedic timing, smooth camera cuts. Absolutely no subtitles, no captions, no burned-in text, no on-screen text of any kind, no logos, no watermark.
+Soft office ambience, subtle comedic timing, quick smooth camera cuts. Absolutely no subtitles, no captions, no burned-in text, no on-screen text of any kind, no logos, no watermark.
 ```
 
 ---
@@ -74,7 +73,7 @@ Soft office ambience, subtle comedic timing, smooth camera cuts. Absolutely no s
 - Oğlan: Müəllim, axı siz heç mənim CV-mə baxmadınız?
 
 **Video 2:**
-- Müdir: O da lazım deyil.
-- Oğlan: Bəs niyə ancaq evliləri işə götürürsünüz?
+- Müdir: CV lazım deyil.
+- Oğlan: Bəs niyə ancaq evliləri götürürsünüz?
 - Müdir: Birincisi, evlilər onsuz da hörmətsizliyə öyrəşiblər.
 - Müdir: İkincisi, evə getməyə də heç vaxt tələsmirlər.
