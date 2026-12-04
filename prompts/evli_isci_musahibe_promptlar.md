@@ -14,13 +14,21 @@ Video 1 — 10 saniyə, Video 2 — 14 saniyə (Video 1-in davamı).
 ## 2. Müdir obrazı üçün foto prompt
 
 ```
-3D Pixar-style animated character, cute and expressive, full body and close-up character sheet, vertical 9:16. A confident Black company boss, dark brown skin, around 45 years old, short black hair slightly receding with grey at the temples, a neatly trimmed short black-and-grey beard, big expressive Pixar eyes, slightly rounded friendly face with a calm, sly little smile. Wearing a perfectly fitted dark navy suit, crisp white shirt, burgundy tie with a subtle pattern, white pocket square, gold wristwatch. Relaxed, self-assured body language. Soft studio lighting, smooth stylized skin, high detail, plain neutral background. No text, no watermark.
+3D Pixar-style animated character sheet, horizontal 3:2 image, three panels side by side on a plain light grey background, same character in all three panels, consistent design. The character: a confident Black company boss, dark brown skin, around 45 years old, slightly chubby with a round belly, full cheeks and a soft double chin, short black hair slightly receding with grey at the temples, a neatly trimmed short black-and-grey beard, big expressive Pixar eyes, a calm, sly little smile. Wearing a fitted dark navy suit stretched a little over his belly, crisp white shirt, burgundy tie with a subtle pattern, white pocket square, gold wristwatch.
+Panel 1 (left): front close-up portrait of his face, head and top of the shoulders.
+Panel 2 (middle): full body front view from the neck down to the shoes, the face is not shown, cropped at the chin, showing the suit, round belly, hands and shoes.
+Panel 3 (right): side profile view showing his face and shoulder, looking to the side.
+Soft studio lighting, smooth stylized skin, high detail. No text, no labels, no watermark.
 ```
 
 ## 3. İşə gələn oğlan obrazı üçün foto prompt
 
 ```
-3D Pixar-style animated character, cute and expressive, full body and close-up character sheet, vertical 9:16. A young Azerbaijani man, about 28 years old, fair light skin, wavy chestnut-brown (kumral) hair with soft volume, light stubble, big warm brown Pixar eyes, slightly rounded friendly face with an innocent, hopeful expression. Wearing a dark charcoal suit, white shirt, burgundy tie, polished black shoes, holding a thin blue folder with his CV in his hands. Polite, slightly nervous posture. Soft studio lighting, smooth stylized skin, high detail, plain neutral background. No text, no watermark.
+3D Pixar-style animated character sheet, horizontal 3:2 image, three panels side by side on a plain light grey background, same character in all three panels, consistent design. The character: a young Azerbaijani man, about 28 years old, fair light skin, slim build, wavy chestnut-brown (kumral) hair with soft volume, light stubble, big warm brown Pixar eyes, an innocent, hopeful expression. Wearing a dark charcoal suit, white shirt, burgundy tie, polished black shoes, holding a thin blue CV folder.
+Panel 1 (left): front close-up portrait of his face, head and top of the shoulders.
+Panel 2 (middle): full body front view from the neck down to the shoes, the face is not shown, cropped at the chin, showing the suit, hands holding the blue folder, and shoes.
+Panel 3 (right): side profile view showing his face and shoulder, looking to the side.
+Soft studio lighting, smooth stylized skin, high detail. No text, no labels, no watermark.
 ```
 
 ---
@@ -30,7 +38,7 @@ Video 1 — 10 saniyə, Video 2 — 14 saniyə (Video 1-in davamı).
 ```
 3D cute Pixar-style animated short, vertical 9:16, cinematic lighting, 10 seconds. Use the office and both characters exactly as in the reference images. All dialogue is spoken in the Azerbaijani language, with natural lip-sync, short clear lines.
 
-The scene opens with a wide shot of the Baku office: the Black boss sits relaxed in his leather chair behind the mahogany desk, the young fair-skinned Azerbaijani man with wavy chestnut hair stands in front of the desk holding a blue CV folder.
+The scene opens with a wide shot of the Baku office: the slightly chubby Black boss sits relaxed in his leather chair behind the mahogany desk, the young fair-skinned Azerbaijani man with wavy chestnut hair stands in front of the desk holding a blue CV folder.
 The boss looks up and asks casually: "Evlisən?"
 Cut to a close-up of the young man, he nods politely: "Bəli, müəllim."
 Cut to a close-up of the boss, he leans back with a satisfied little smile and waves his hand: "Sabahdan işə başla."
@@ -45,7 +53,7 @@ Soft office ambience, subtle comedic timing, smooth camera cuts. Absolutely no s
 ```
 3D cute Pixar-style animated short, vertical 9:16, cinematic lighting, 14 seconds. Direct continuation of the previous scene, same Baku office, same two characters exactly as in the reference images. All dialogue is spoken in the Azerbaijani language, with natural lip-sync, short clear lines.
 
-Close-up of the Black boss at his desk, he calmly raises one hand and shakes his head: "O da lazım deyil."
+Close-up of the slightly chubby Black boss at his desk, he calmly raises one hand and shakes his head: "O da lazım deyil."
 Cut to a close-up of the young fair-skinned Azerbaijani man with wavy chestnut hair, he frowns, puzzled, holding the blue folder: "Bəs niyə ancaq evliləri işə götürürsünüz?"
 Cut to the boss, he leans back in his leather chair, takes a sip from the armudu tea glass, and explains with a sly smile, counting on his fingers: "Birincisi, evlilər onsuz da hörmətsizliyə öyrəşiblər."
 He raises a second finger: "İkincisi, evə getməyə də heç vaxt tələsmirlər."
