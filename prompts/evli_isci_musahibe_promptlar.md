@@ -36,13 +36,13 @@ Soft studio lighting, smooth stylized skin, high detail. No text, no labels, no 
 ## 4. Video 1 — 10 saniyə
 
 ```
-3D cute Pixar-style animated short, vertical 9:16, cinematic lighting, 10 seconds. Use the office and both characters exactly as in the reference images. All dialogue is spoken in the Azerbaijani language, with natural lip-sync, short clear lines.
+3D cute Pixar-style animated short, vertical 9:16, cinematic lighting, 10 seconds. Use the office and both characters exactly as in the reference images. All dialogue is spoken in the Azerbaijani language, with natural lip-sync, short clear lines and expressive emotional voice acting.
 
-The scene opens with a wide shot of the Baku office: the slightly chubby Black boss sits relaxed in his leather chair behind the mahogany desk, the young fair-skinned Azerbaijani man with wavy chestnut hair stands in front of the desk holding a blue CV folder.
-The boss looks up and asks casually: "Evlisən?"
-Cut to a close-up of the young man, he nods politely: "Bəli, müəllim."
-Cut to a close-up of the boss, he leans back with a satisfied little smile and waves his hand: "Sabahdan işə başla."
-Cut to a close-up of the young man, he blinks in surprise, lifts his blue folder slightly and says, confused: "Müəllim, axı siz heç mənim CV-mə baxmadınız?"
+The scene opens with a wide shot of the Baku office: the slightly chubby Black boss sits relaxed in his leather chair behind the mahogany desk, the young fair-skinned Azerbaijani man with wavy chestnut hair stands in front of the desk holding a blue CV folder, smiling hopefully.
+The boss looks up and asks in a calm, casual, almost bored tone, one eyebrow raised: "Evlisən?"
+Cut to a close-up of the young man, he nods politely with a shy, slightly nervous smile and answers softly: "Bəli, müəllim."
+Cut to a close-up of the boss, he leans back with a satisfied little smile and waves his hand lazily, speaking in a short, confident, decisive tone: "Sabahdan işə başla."
+Cut to a close-up of the young man, his smile fades, he blinks in surprise, lifts his blue folder slightly and speaks in a confused, hesitant voice. He says "Müəllim..." then pauses briefly, says "axı..." and pauses again for a short beat, then finishes with puzzled disbelief: "siz heç mənim CV-mə baxmadınız?"
 The shot holds on his puzzled, wide-eyed face. The video ends here.
 
 Soft office ambience, subtle comedic timing, smooth camera cuts. Absolutely no subtitles, no captions, no burned-in text, no on-screen text of any kind, no logos, no watermark.
@@ -51,13 +51,13 @@ Soft office ambience, subtle comedic timing, smooth camera cuts. Absolutely no s
 ## 5. Video 2 — 14 saniyə (davamı)
 
 ```
-3D cute Pixar-style animated short, vertical 9:16, cinematic lighting, 14 seconds. Direct continuation of the previous scene, same Baku office, same two characters exactly as in the reference images. All dialogue is spoken in the Azerbaijani language, with natural lip-sync, short clear lines.
+3D cute Pixar-style animated short, vertical 9:16, cinematic lighting, 14 seconds. Direct continuation of the previous scene, same Baku office, same two characters exactly as in the reference images. All dialogue is spoken in the Azerbaijani language, with natural lip-sync, short clear lines and expressive emotional voice acting.
 
-Close-up of the slightly chubby Black boss at his desk, he calmly raises one hand and shakes his head: "O da lazım deyil."
-Cut to a close-up of the young fair-skinned Azerbaijani man with wavy chestnut hair, he frowns, puzzled, holding the blue folder: "Bəs niyə ancaq evliləri işə götürürsünüz?"
-Cut to the boss, he leans back in his leather chair, takes a sip from the armudu tea glass, and explains with a sly smile, counting on his fingers: "Birincisi, evlilər onsuz da hörmətsizliyə öyrəşiblər."
-He raises a second finger: "İkincisi, evə getməyə də heç vaxt tələsmirlər."
-Cut to a close-up of the young man, he freezes with a blank stare, his eyes slowly widen, then he gives a tiny, defeated nod as he silently realizes it is true.
+Close-up of the slightly chubby Black boss at his desk, he calmly raises one hand and shakes his head slowly, speaking in a relaxed, dismissive tone with a faint smirk: "O da lazım deyil."
+Cut to a close-up of the young fair-skinned Azerbaijani man with wavy chestnut hair, he frowns, puzzled and curious, tilting his head, holding the blue folder, and asks in a cautious, confused voice: "Bəs niyə ancaq evliləri işə götürürsünüz?"
+Cut to the boss, he leans back in his leather chair, takes a slow sip from the armudu tea glass, puts it down, then explains with a sly, knowing smile in a slow, wise, slightly ironic tone, raising one finger. He says "Birincisi..." and pauses for a short beat, then continues: "evlilər onsuz da hörmətsizliyə öyrəşiblər."
+He raises a second finger, leans forward a little and, with a playful, teasing tone and a small chuckle, says "İkincisi..." with a short pause, then: "evə getməyə də heç vaxt tələsmirlər."
+Cut to a close-up of the young man, he freezes with a blank stare, his eyes slowly widen, his mouth opens slightly, then he gives a tiny, defeated nod with a sad, awkward half-smile as he silently realizes it is true.
 The shot holds on his face for a beat. End.
 
 Soft office ambience, subtle comedic timing, smooth camera cuts. Absolutely no subtitles, no captions, no burned-in text, no on-screen text of any kind, no logos, no watermark.
