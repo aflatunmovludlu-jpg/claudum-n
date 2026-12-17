@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRAVO yarış videosu — promptlar</title>
+<meta name="claude:search" content="A working reference page holding every photo and video prompt for a sixteen-by-nine live-action race commercial, in order from the four rival drivers' mornings to the team finale. Each prompt sits in its own block with a copy button, with reference image lists, clip durations and a coloured timeline bar at the top. Also known as a shot list, prompt book or production bible.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1412);--ink:light-dark(#141a17,#e9efe9);--mut:light-dark(#5b665f,#9fb0a5);--gr:light-dark(#3c8a1e,#8fd16a);--card:light-dark(#f2f6f1,#18201c);--line:light-dark(#dde5dc,#26302b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:#5aa832;color:#fff;padding:40px 0 32px}
+header h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800}
+header p{margin:0 0 22px;max-width:70ch;font-size:17px}
+.bar{display:flex;gap:3px;border-radius:10px;overflow:hidden;height:74px}
+.bar span{display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;padding:2px}
+.bar b{font-size:14px}.bar small{font-size:11px;opacity:.85}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+nav{border-bottom:1px solid var(--line);background:var(--bg)}
+nav .scroll{display:flex;gap:6px;padding:10px 20px;max-width:1240px;margin:0 auto}
+nav a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;background:var(--card);font-weight:600;font-size:14px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--gr);color:#fff;outline:none}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+section{padding:28px 0 12px;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:8px 0 14px;color:var(--gr)}
+h3{font-size:21px;margin:30px 0 8px}h4{font-size:17px;margin:22px 0 6px}
+p{max-width:75ch}.note{color:var(--mut);border-left:3px solid var(--gr);padding-left:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}th{color:var(--mut);font-weight:600}
+code{background:var(--card);padding:1px 5px;border-radius:4px;font-size:.92em}
+.pr{position:relative;margin:10px 0 18px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;padding-top:52px;white-space:pre-wrap;font:13.5px/1.55 ui-monospace,Menlo,monospace;margin:0}
+.cp{position:absolute;top:8px;right:8px;min-height:40px;padding:0 16px;border:0;border-radius:8px;background:var(--gr);color:#fff;font:600 14px Manrope,sans-serif;cursor:pointer}
+.cp:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+footer{padding:28px 0 48px;color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bar{height:60px}.bar small{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header><div class="wrap"><h1>BRAVO yarış videosu: bütün promptlar</h1>
+<p>16:9, canlı çəkiliş görünüşü. Video modeli MAGI-2, foto modeli Image 2. Kliplər çəkiliş ardıcıllığı ilə düzülüb, hər promptun yanında Kopyala düyməsi var. Cəmi ~238 s.</p>
+<div class="bar"><span style="flex:15;background:#1d1d1b" title="1 B · 15 s"><b>1 B</b><small>15s</small></span><span style="flex:15;background:#0a66e0" title="2 T · 15 s"><b>2 T</b><small>15s</small></span><span style="flex:12;background:#e31e26" title="3 R · 12 s"><b>3 R</b><small>12s</small></span><span style="flex:15;background:#f7941d" title="4 A · 15 s"><b>4 A</b><small>15s</small></span><span style="flex:16;background:#6b7a73" title="5 · 16 s"><b>5</b><small>16s</small></span><span style="flex:15;background:#6b7a73" title="6 · 15 s"><b>6</b><small>15s</small></span><span style="flex:30;background:#5aa832" title="7A · 30 s"><b>7A</b><small>30s</small></span><span style="flex:15;background:#5aa832" title="7B · 15 s"><b>7B</b><small>15s</small></span><span style="flex:12;background:#5aa832" title="8A · 12 s"><b>8A</b><small>12s</small></span><span style="flex:12;background:#5aa832" title="8B · 12 s"><b>8B</b><small>12s</small></span><span style="flex:10;background:#5aa832" title="9 · 10 s"><b>9</b><small>10s</small></span><span style="flex:15;background:#5aa832" title="10 · 15 s"><b>10</b><small>15s</small></span><span style="flex:14;background:#5aa832" title="11 · 14 s"><b>11</b><small>14s</small></span><span style="flex:15;background:#5aa832" title="12A · 15 s"><b>12A</b><small>15s</small></span><span style="flex:12;background:#6b7a73" title="12B · 12 s"><b>12B</b><small>12s</small></span><span style="flex:15;background:#3c8a1e" title="12C · 15 s"><b>12C</b><small>15s</small></span></div>
+<div class="leg"><span><i style="background:#1d1d1b"></i>B Store</span><span><i style="background:#0a66e0"></i>T Store</span><span><i style="background:#e31e26"></i>R Market</span><span><i style="background:#f7941d"></i>A Market</span><span><i style="background:#6b7a73"></i>Rəqiblər birlikdə</span><span><i style="background:#5aa832"></i>Bravo</span></div>
+</div></header>
+<nav><div class="scroll"><a href="#umumi">Ümumi ssenari</a><a href="#b-store">1 · B Store</a><a href="#t-store">2 · T Store</a><a href="#r-market">3 · R Market</a><a href="#a-market">4 · A Market</a><a href="#fotolar">Bravo fotoları</a><a href="#yaris">5–12 · Yarış və final</a></div></nav>
+<section id="umumi"><div class="wrap"><h2>BRAVO — "Sürətin və qələbənin adı" · Ümumi ssenari (v4)</h2>
+<p><b>Format:</b> 16:9 · canlı çəkiliş görünüşü · təbii, parlaq günəşli Bakı · Canon kino kamerası (35mm ümumi, 85mm yaxın)<br><b>Video modeli:</b> yalnız MAGI-2 (<code>magi_2</code>): 1080p, 10-a qədər referans şəkil (<code>image_references</code>), <code>generate_audio</code> açıq, <code>enhance_prompt</code> bağlı, start frame yoxdur.<br><b>Foto modeli:</b> Image 2.<br><b>Prompt qaydası:</b> adi mətn (JSON yox). Əvvəlində "Multi-shot video with different camera angles" yazılır. Sonra hər referans ayrıca sətirdə gəlir (<code>@image1 — …</code>), teqlər hər kadrın içində təkrar olunur. Otaqların fotosu verilmir, sözlə təsvir olunur.<br><b>Səs:</b> musiqi yoxdur, yalnız SFX. Yarış səhnələrində izdiham səsi var.</p>
+<h3>Kliplərin ardıcıllığı</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Klip</th><th>Müddət</th><th>Fayl</th></tr></thead><tbody><tr><td>1</td><td>B Store səhəri: saat → qırxma → küçə → kaska</td><td>15 s</td><td><code>S01_B-Store_seher.md</code></td></tr><tr><td>2</td><td>T Store səhəri: top view → diş → kofe + kruassan → fermuar → küçə → maşın çöldən</td><td>15 s</td><td><code>S02_T-Store_seher.md</code></td></tr><tr><td>3</td><td>R Market: yandan qalxır, tərlik → üz yuyur → maşın alçaqdan → start xəttinə gəlir</td><td>12 s</td><td><code>S03_R-Market_seher.md</code></td></tr><tr><td>4</td><td>A Market: gümrah oyanır → idman → A su butulkası → trek → yandan yola düşür</td><td>15 s</td><td><code>S04_A-Market_seher.md</code></td></tr><tr><td>5</td><td>Start xəttində söhbət ("Biz çoxuq!", "Bravo niyə gəlmədi?", "Yatıb qalıblar", "Onsuz da bilirlər")</td><td>16 s</td><td><code>V05-V12_Yaris_Bravo_Final.md</code></td></tr><tr><td>6</td><td>START: işıqlar sönür, 13 maşın, A 280 KM/H</td><td>15 s</td><td>〃</td></tr><tr><td>7A</td><td>Bravo market qarşısında: 3 dayanmış maşın (OPERATIONS, loqo detalları, yavaş orbit) → Ewan və 2 rəhbər çıxır → əvvəl Ewan, sonra digərləri minir</td><td>30 s</td><td>〃</td></tr><tr><td>7B</td><td>Bravo konvoyu yola düşür: marketdən çıxış, digər maşınlar qoşulur, hündür binalı prospekt</td><td>15 s</td><td>〃</td></tr><tr><td>8A/8B</td><td>Rəhbərlər sükanda, maşının içindən (4 + 4)</td><td>12 + 12 s</td><td>〃</td></tr><tr><td>9</td><td>Bravo start xəttində: "Are you ready to leave them in the dust?"</td><td>10 s</td><td>〃</td></tr><tr><td>10</td><td>Yuxarıdan trek xəritəsi → qala divarları, aşağı sabit kamera</td><td>15 s</td><td>〃</td></tr><tr><td>11</td><td>Bulvarda ötmələr: B → R → T</td><td>14 s</td><td>〃</td></tr><tr><td>12A</td><td>Finişə qaçış: A öndədir, Bravo sürətlənir, OPERATIONS, finiş, toz</td><td>15 s</td><td>〃</td></tr><tr><td>12B</td><td>Rəqiblərin şoku + diktor</td><td>12 s</td><td>〃</td></tr><tr><td>12C</td><td>Bravo qeyd edir + "THE WINNER IS BRAVO!" (yaşıl, parlayan)</td><td>15 s</td><td>〃</td></tr></tbody></table></div>
+<p>Cəmi ~3 dəq 58 s.</p>
+<h3>Qəbul olunmuş qərarlar</h3>
+<ul><li>Bütün Bravo maşınları <code>bravo car main (operation).png</code> dizaynındadır, yalnız arxasında öz şöbəsinin adı yazılır.</li><li>Sükanda 8 rəhbər var: CEO, Commercial, Finance, HR, IT, Logistics, Marketing, Property. Ewan Operations maşınındadır. Bravo market qarşısında Ewan tək deyil: yanında 2 rəhbər və onların maşınları var, amma fokus Ewan-dadır. Denis və Lucian üçün ayrıca maşın yoxdur.</li><li>Bravo sürücülərinin kaskası ağdır, vizoru tam şəffafdır və yuxarı qaldırılıb, üzlər aydın görünür.</li><li>Rəqiblərin səhər kliplərində danışıq yoxdur, 5-ci və 12-ci kliplərdə var.</li></ul>
+<h3>Foto fayllarının yeri</h3>
+<ul><li>Rəqiblərin pijama, küçə və rekvizit fotoları öz <code>S0x</code> fayllarındadır.</li><li>Bravo maşın şablonu, rəhbər kombinezonu şablonu, prospekt, qala divarları və 2027 finiş xətti: <code>F_Foto_promptlari_yaris_ve_Bravo.md</code>.</li><li>Hazır fayllar: <code>t car.png</code>, <code>r car.png</code>, <code>a car.png</code>, <code>bravo car main (operation).png</code>, sürücü vərəqələri, start xətti fotosu.</li><li>Bravo market fotosu marketinqdən gələcək.</li></ul></div></section>
+<section id="b-store"><div class="wrap"><h2>SƏHNƏ 1 — B STORE: SƏHƏR HAZIRLIĞI · tək video promptu · 15 san · 16:9 · v11</h2>
+<p><b>Format:</b> bütün B Store hazırlığı <b>bir video promptundadır</b>. Kadrlar ardıcıl yazılıb, saniyə bölgüsü yoxdur, start frame yoxdur, <b>danışıq yoxdur</b>.<br><b>Model:</b> MAGI-2 (<code>magi_2</code>), 16:9, <b>15 s</b>, 1080p, şəkillər <code>image_references</code> kimi (10-a qədər), <code>generate_audio</code> açıq, <code>enhance_prompt</code> bağlı. Start frame yoxdur.<br><b>Axın (daha kinematik, action):</b></p>
+<ol><li>07:00, zəngli saat çalır, əl onu söndürür;</li><li>oyanır, pərdəni açır;</li><li>üzünü qırxır;</li><li>kombinezonda binadan çıxıb maşına doğru addımlayır;</li><li>kaskanı taxır;</li><li>kaskanın içindən çəkilən kadrla video bitir.</li></ol>
+<p>Kepka, qəhvə və qaraj yoxdur.</p>
+<h3>Referanslar (videoya əlavə olunur)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tag</th><th>Fayl</th><th>Rolu</th></tr></thead><tbody><tr><td>@image1</td><td>B Store loqosu <code>logos/…160359….png</code></td><td>pijama və maşın emblemi</td></tr><tr><td>@image2</td><td>P1 pijamalı vərəqə</td><td>üz + evdə geyim</td></tr><tr><td>@image3</td><td><code>bazarstore bravo driver.png</code></td><td>son kadrdakı yarış kombinezonu</td></tr><tr><td>@image4</td><td>R1 yataq otağı</td><td>evin üslubu, yataq otağı</td></tr><tr><td>@image5</td><td>R2 binalı şəhər küçəsi</td><td>son kadrların məkanı</td></tr><tr><td>@image6</td><td>C1 B Store maşın vərəqəsi</td><td><b>B Store-un öz yarış maşını</b></td></tr></tbody></table></div>
+<h3>Foto promptları</h3>
+<h4>P1 — B Store pijamalı vərəqə · Image 2 · 16:9</h4>
+<p>@image1 = B Store loqosu · @image2 = <code>bazarstore bravo driver.png</code></p>
+<div class="pr"><button class="cp" data-t="c1">Kopyala</button><pre id="c1">Edit @image2. Change only the outfit: the man now wears black cotton pyjamas instead of the racing suit. A long-sleeved button-up pyjama shirt with a notch collar, lime-green (#8DC63F) piping along the collar, placket, chest pocket and cuffs, and the lime-green B emblem from @image1 embroidered on the left chest pocket and large on the centre of the back. Long black pyjama trousers with lime-green piping on the side seams and a small lime-green B emblem on the left thigh. The cotton is soft and slightly creased from sleep. Barefoot.
+Reproduce the B emblem from @image1 exactly, in lime green on black.
+Keep the same three-panel layout: a chest-up close-up on the left, a full-body front view in the middle and a full-body back view on the right, on the same plain light-grey background with neutral soft light.
+Keep unchanged: face, hair, beard, eye colour, skin texture with visible pores and fine lines, body proportions, pose, camera angle and framing. No beauty smoothing, no other logos, no text.</pre></div>
+<h4>R1 — Müasir minimalist yataq otağı · Image 2 · 16:9</h4>
+<div class="pr"><button class="cp" data-t="c2">Kopyala</button><pre id="c2">An empty bedroom in a modern minimalist house in Baku at 7 a.m. Smooth white plaster walls and one wall of raw grey concrete, a pale oak floor with a few faint scratches. A floor-to-ceiling window on camera left with half-drawn sheer white curtains; the low morning sun leaks through in thin golden lines. Foreground: a low matte black nightstand with a small matte black digital desk alarm clock, its display dark. Midground: a low platform bed with rumpled charcoal linen sheets and two dented pillows. Background, near the window: a simple black wooden chair. No decoration, no art, no plants, no people.
+Camera: 35mm lens, camera at mattress height, eye level, wide framing.
+One dominant key light, the low morning sun from camera left; the right side of the room falls into soft natural shadow and dark areas stay dark. Fine 35mm film grain, natural colour, restrained highlights, Canon cinema camera look. No logos, no text.</pre></div>
+<h4>R2 — Binalı şəhər küçəsi (boş məkan) · Image 2 · 16:9</h4>
+<p>Referans yoxdur. Qaraj yoxdur.</p>
+<div class="pr"><button class="cp" data-t="c3">Kopyala</button><pre id="c3">An empty modern city street in central Baku on a bright sunny morning.
+
+SPACE:
+Both sides of the street are lined with tall contemporary residential buildings of pale concrete, dark glass and slim black metal balconies. On the right, the building&#x27;s glass entrance with a black steel canopy and two shallow stone steps down to a wide pavement of light grey granite slabs. Along the kerb on the right, an empty parking lane of smooth dark asphalt with crisp white road markings. Young trees in square planters line the pavement. Far down the street, the buildings frame a strip of clear blue sky.
+
+COMPOSITION:
+Camera standing in the road at the kerb, 35mm, eye level, looking along the street with the building entrance on the right; strong perspective lines leading into depth.
+
+LIGHT:
+One dominant key light, the low morning sun from camera left, slicing between the buildings; long sharp shadows fall to the right and stay dark, while the glass facades catch bright reflections.
+
+LOOK:
+Real photograph, fine 35mm film grain, natural colour, restrained highlights, Canon cinema camera look.
+No people, no cars, no logos, no signs, no text.</pre></div>
+<h4>C1 — B Store maşın vərəqəsi · Image 2 · 16:9 · v2</h4>
+<p><b>Yalnız @image1 = B Store loqosu.</b> Livreya T Store maşınının üslubundadır: parlaq gövdə, burundan yan panelə axan nazik xətt, orta ölçülü emblemlər, burunda kiçik emblem.</p>
+<div class="pr"><button class="cp" data-t="c4">Kopyala</button><pre id="c4">Create a professional six-view studio reference sheet of a B Store Formula 1 race car, using @image1 (the B Store logo) as the only brand and colour reference.
+
+MAIN GOAL:
+A modern, realistic Formula 1 car in a clean, elegant B Store team livery, presented as a motorsport design reference sheet.
+
+LAYOUT — SIX VIEWS ON ONE SHEET:
+Top row: front three-quarter view, side view, front view.
+Bottom row: rear view, top-down view, rear three-quarter view.
+The same car in every view, the same scale, evenly spaced on a seamless neutral light-grey studio background.
+
+COLOUR — TAKEN FROM @image1:
+The main bodywork — nose, sidepods, engine cover and halo — is glossy deep black, the colour of the logo background.
+Front wing, rear wing, floor and suspension are exposed black carbon fibre.
+One thin lime-green (#8DC63F) pinstripe, the exact green of the logo, sweeps in a smooth curve from the tip of the nose along the top of the sidepod and up over the engine cover, with a second, even thinner parallel line beside it. Thin lime-green accents on the front wing tips and the rear wing endplates.
+No other colours on the car except black, lime green and the natural grey of carbon, metal and rubber.
+
+BRANDING — LOGO SIZE AND PLACEMENT:
+Reproduce the B emblem from @image1 exactly — the letter B built from a vase, plants, fruit, vegetables, a cup, a sunflower and grocery items — in lime green, same shape and proportions, without the square frame.
+Keep the emblems medium-sized and tasteful, never oversized:
+- one medium B emblem on each sidepod, roughly the height of the sidepod opening;
+- one medium B emblem on the engine cover just behind the halo;
+- one small B emblem on the narrow front tip of the nose;
+- one small B emblem on the rear wing endplates.
+Plenty of clean black bodywork remains visible around each emblem.
+
+CAR DESIGN:
+Current-generation Formula 1 proportions: low wide body, halo, detailed multi-element front and rear wings, sculpted sidepods, exposed suspension arms. Black racing tyres with completely plain sidewalls and a thin lime-green line on the wheel rims.
+
+LIGHTING AND FINISH:
+Professional studio lighting with soft overhead softboxes, glossy reflections along the black bodywork, soft contact shadows under each tyre. Photorealistic materials: carbon fibre weave on the wings and floor, brushed metal on the suspension, rubber on the tyres.
+
+STRICT REQUIREMENTS:
+Do not distort or redraw the B emblem.
+Do not make the emblems large or cover the bodywork with them.
+Do not add any other logos, sponsors, numbers, tyre brand lettering or text.
+Do not change the car between views.
+Keep the sheet clean: no labels, captions or panel titles.
+
+FINAL LOOK:
+A sleek, realistic glossy-black Formula 1 car with a thin flowing lime-green pinstripe and neat, medium-sized B emblems, shown identically from six angles and ready to be used as a consistent reference for video.</pre></div>
+<h3>VİDEO PROMPTU — B Store səhər hazırlığı · MAGI-2 · 16:9 · 15 s</h3>
+<div class="pr"><button class="cp" data-t="c5">Kopyala</button><pre id="c5">Use @image1 only as the B emblem on the pyjamas and the car, reproduced exactly in lime green (#8DC63F) on black. Use @image2 for the man&#x27;s face and his black B Store pyjamas. Use @image3 for the same man&#x27;s black and lime-green racing suit in the street shots. Use @image4 for the bedroom and the style of his home. Use @image5 for the city street and the building entrance. Use @image6 for his own B Store race car, identical in shape and livery. Ignore the grey backgrounds and panel layouts of @image2, @image3 and @image6.
+
+A realistic, cinematic, action-driven 15-second sequence of the B Store racing driver on race morning, cut fast and tight like a sports film trailer. He is in his early forties, with short ash-blond hair, a short grey-blond beard, blue-grey eyes and a weathered face with faint crow&#x27;s feet; cold, focused, every movement sharp and economical. No dialogue.
+
+Shot 1 — extreme close-up, 85mm, locked camera, at nightstand height in the dim bedroom. A small matte black digital desk alarm clock; its glowing lime-green digits flip from &quot;06:59&quot; to &quot;07:00&quot; and it starts beeping. His hand shoots into frame and slaps the button; instant silence.
+
+Shot 2 — the bedroom, 35mm wide at mattress height. His eyes snap open, he sits up in one move, crosses to the window and rips the sheer curtain open; hard morning sun floods the room and his face. Fast side-tracking move.
+
+Shot 3 — the bathroom of the same house, 85mm close-up in near-profile toward a frosted window. In his pyjamas, cheeks covered in shaving foam, he draws one fast, precise razor stroke down his jaw, rinses the blade with a flick, and locks eyes with his reflection.
+
+Shot 4 — the city street from @image5, 24mm low angle from the asphalt, steady tracking backward in front of him. Now in the black and lime-green racing suit from @image3, he pushes out through the glass entrance and strides down the steps toward his black and lime-green B Store race car from @image6 waiting at the kerb, pulling a black glove tight on each hand, the black helmet held at his side. Sun flares between the buildings behind him.
+
+Shot 5 — beside the car, 85mm close-up from a low angle. He lifts the black helmet and pulls it down over his head in one firm motion, snaps the chin strap shut and slides into the cockpit.
+
+Shot 6 — point of view from inside the helmet: the dark padded edges of the helmet frame the view, the visor snaps down with a click, his breathing is loud and close. Through the visor: his gloved hands grip the steering wheel and the empty sunlit street stretches ahead between the buildings. Hold for a beat, then cut to black on the first roar of the engine.
+
+Light: a natural, bright, sunny morning in Baku throughout. One dominant source in every shot, the low morning sun from camera left: warm on the near side of his face, the far side in hard shadow, dark areas left dark. In shot 1 the room is still dim, lit only by a thin line of sun and the clock&#x27;s glow. On the street, sunlight cuts between the buildings and throws long shadows of him and the car to the right.
+Sound: no music, no voice. Sharp electronic beeps of the alarm, the slap of the hand and sudden silence; sheets, the hiss of curtain rings, birds and distant traffic; the close rasp of the razor and the flick of water; the glass door swinging, his boots hitting the steps and the asphalt, the stretch of glove leather; the dull thud of the helmet going on, the click of the strap; inside the helmet, muffled outside sound, loud breathing and a slow sub-bass heartbeat; the visor click; the engine firing with a deep roar at the cut to black.
+Look: unretouched skin with visible pores, fine lines and small blemishes, shine only where the sun lands; fine 35mm film grain, natural colour, restrained highlights; Canon cinema camera, 24 fps, natural motion blur on fast movements. Real weight and contact: the hand hitting the clock, feet on the floor, boots on asphalt, tyres on asphalt, hands on the wheel, contact shadows.
+Keep: the same face, beard and hair in every shot; pyjamas inside the house, the racing suit only on the street; the B emblem identical on pyjamas and car; the car identical to @image6; no cap, no coffee, no garage; no other logos or brands, no extra people or cars, no subtitles, no spoken words, no on-screen text except the digits on the clock.</pre></div></div></section>
+<section id="t-store"><div class="wrap"><h2>SƏHNƏ 2 — T STORE: SƏHƏR HAZIRLIĞI · tək video promptu · 15 san · 16:9 · v3</h2>
+<p><b>Xarakter:</b> ciddi, sakit, özünəinamlı. <b>Gülmür:</b> təbəssüm, göz vurma, istehzalı gülüş yoxdur.<br><b>Axın:</b></p>
+<ol><li>Çox yaxın top view: saatsız oyanır, yorğanı yavaş atır, yavaş qalxır.</li><li>Yaxın planda dişlərini fırçalayır.</li><li>Bir əlində T loqolu fincanda kofe, o biri əlində yarıdan kəsilmiş kruassan. Kruassan açılmış paketdədir və loqo azca görünür. Dişləyir, kofedən qurtum alır.</li><li>Mavi kombinezonun fermuarını çəkir (close-up).</li><li>Tarixi binalı küçədə maşına doğru gedir.</li><li>Gün eynəyini çıxarır, kaskanı taxır, maşına minir.</li><li><b>Maşının içində onu çöldən görürük</b>, mühərrik işə düşür.</li></ol>
+<p><b>Danışıq yoxdur, qaraj yoxdur. Yataq otağının fotosu referansa verilmir.</b> Otaq promptda sözlə təsvir olunub.<br><b>İşıq:</b> günəş sağdan gəlir.<br><b>Video modeli:</b> MAGI-2 (<code>magi_2</code>), 16:9, <b>15 s</b>, 1080p, şəkillər <code>image_references</code> kimi (10-a qədər), <code>generate_audio</code> açıq, <code>enhance_prompt</code> bağlı. Start frame yoxdur.<br><b>Foto modeli:</b> Image 2. Hər foto promptunun öz @image nömrələri var.<br><b>T Store rəngləri:</b> parlaq mavi <code>#0A66E0</code>, ağ T, qızılı dörd guşəli ulduz <code>#F5B324</code>.</p>
+<h3>Video referansları</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tag</th><th>Fayl</th><th>Rolu</th></tr></thead><tbody><tr><td>@image1</td><td>T Store loqosu <code>logos/…160219….png</code></td><td>pijama, kruassan, maşın emblemi</td></tr><tr><td>@image2</td><td>PT1 pijamalı vərəqə</td><td>üz + evdə geyim</td></tr><tr><td>@image3</td><td><code>tamstore driver.png</code></td><td>mavi kombinezon (fermuar kadrı və küçə)</td></tr><tr><td>@image4</td><td>LT2 tarixi binalı küçə</td><td>küçə kadrlarının məkanı</td></tr><tr><td>@image5</td><td><code>t car.png</code></td><td>T Store-un öz yarış maşını (hazırdır)</td></tr><tr><td>@image6</td><td>PRT1 T kofe fincanı + açılmış paketdə yarım kruassan</td><td>fincan və paket eyni qalsın</td></tr></tbody></table></div>
+<h3>Foto promptları (Image 2)</h3>
+<h4>PT1 — T Store pijamalı vərəqə · 16:9</h4>
+<p>@image1 = <code>tamstore driver.png</code> · @image2 = T Store loqosu</p>
+<div class="pr"><button class="cp" data-t="c6">Kopyala</button><pre id="c6">Edit @image1, the three-panel character sheet of the T Store racing driver.
+
+EDIT GOAL:
+Replace only his blue racing suit with a T Store pyjama set. Everything else stays exactly as it is.
+
+PYJAMAS:
+A royal-blue (#0A66E0) satin pyjama set with a soft sheen and natural creases from sleep.
+Long-sleeved button-up shirt with a notch collar, thin white piping on the collar, placket, chest pocket and cuffs.
+The T Store logo from @image2 — a white rounded letter T with a gold (#F5B324) four-pointed star at its top right — embroidered small on the left chest pocket and large on the centre of the back. Reproduce the logo exactly.
+Long matching trousers with white piping on the side seams and a thin gold line at the hem.
+Barefoot.
+
+KEEP EXACTLY THE SAME:
+Face, black hair, eyebrows, eye colour, skin texture with visible pores, jawline, body proportions and pose.
+The same three-panel layout: chest-up close-up on the left, full-body front in the middle, full-body back on the right.
+The same plain light-grey background and neutral soft studio light.
+
+STRICT REQUIREMENTS:
+No beauty smoothing. No other logos, no text, no extra accessories.</pre></div>
+<h4>LT2 — Tarixi binalı küçə (boş məkan) · 16:9 · referans yoxdur</h4>
+<div class="pr"><button class="cp" data-t="c7">Kopyala</button><pre id="c7">An empty historic street in central Baku on a bright sunny morning.
+
+SPACE:
+Both sides of the street are lined with grand four-storey 19th-century buildings of warm honey-coloured Absheron limestone, with carved stone facades, ornate wrought-iron balconies and tall arched windows. On the left, the building&#x27;s tall arched entrance with heavy dark wooden double doors and three worn stone steps down to a pavement of light stone slabs. Mature plane trees line the pavement, their leaves throwing dappled shade. Along the kerb on the left, an empty parking lane of smooth dark asphalt.
+Far down the street, the facades frame a strip of clear blue sky.
+
+COMPOSITION:
+Camera standing in the road at the kerb, 35mm, eye level, looking along the street with the arched entrance on the left; the rows of facades and trees lead into depth.
+
+LIGHT:
+One dominant key light, the morning sun from camera right, warming the limestone facades on the left; shadows fall to the left, with dappled light through the plane tree leaves on the pavement.
+
+LOOK:
+Real photograph, fine 35mm film grain, natural colour, restrained highlights, Canon cinema camera look.
+No people, no cars, no logos, no shop signs, no text.</pre></div>
+<h4>PRT1 — T kofe fincanı və açılmış paketdə yarım kruassan (rekvizit) · Image 2 · 16:9</h4>
+<p>@image1 = T Store loqosu</p>
+<div class="pr"><button class="cp" data-t="c8">Kopyala</button><pre id="c8">A product photograph of a T Store breakfast on a light marble kitchen counter: a coffee cup and a croissant in its opened pack.
+
+CUP:
+A royal-blue (#0A66E0) glazed ceramic coffee cup with a white inside, full of fresh black coffee with a thin golden crema, a faint wisp of steam. The T Store logo from @image1 — a white rounded letter T with a gold (#F5B324) four-pointed star at its top right — printed on the side facing camera, reproduced exactly.
+
+CROISSANT IN ITS PACK:
+A golden, flaky butter croissant already cut in half lengthwise, the soft layered inside visible. One half sits in an opened flow-wrap pouch of glossy plastic film, its torn end peeled back; the croissant half sticks out of the open end. The pouch is printed royal blue with white and gold details, and the T Store logo from @image1 stays partly visible on the pouch beside the croissant, reproduced exactly. The other croissant half lies next to it on the counter with a few flakes and crumbs.
+No other words, slogans, ingredients, barcodes or text on the cup or the pack.
+
+COMPOSITION:
+The cup on the left, the croissant and pack on the right, both logos facing camera. Camera at counter height, slightly above, 50mm, sharp focus on the logos and the croissant, the kitchen behind softly blurred.
+
+LIGHT:
+One dominant key light, the low morning sun from camera right, raking across the flaky layers and catching a glossy highlight on the cup and the plastic film, with crisp contact shadows to the left.
+
+LOOK:
+Real photograph of real products, fine film grain, natural colour, restrained highlights, small natural wrinkles in the film.
+No other logos, no people.</pre></div>
+<p class="note">T maşını (<code>t car.png</code>) hazırdır, onun üçün foto lazım deyil.</p>
+<h3>VİDEO PROMPTU — T Store səhər hazırlığı · MAGI-2 · 16:9 · 15 s · v4</h3>
+<div class="pr"><button class="cp" data-t="c9">Kopyala</button><pre id="c9">Multi-shot video with different camera angles. A realistic, cinematic 15-second live-action sequence of the T Store racing driver on race morning in Baku, using @image1, @image2, @image3, @image4, @image5 and @image6 as references.
+
+References: @image1 is the T Store logo — a white rounded T with a gold four-pointed star — reproduced exactly on the pyjamas, the coffee cup, the croissant pack, the racing suit and the car. @image2 is the man&#x27;s face and his royal-blue T Store pyjamas. @image3 is the same man&#x27;s blue racing suit. @image4 is the historic limestone street and the arched building entrance. @image5 is his own T Store race car, identical in shape and blue livery, with plain tyres and no tyre lettering. @image6 is the blue T Store coffee cup and the croissant, cut in half, in its opened T Store pouch. Ignore the grey backgrounds and panel layouts of @image2, @image3 and @image5.
+
+The man from @image2 is in his early thirties, with thick black hair, dark eyebrows, dark eyes and a strong jaw. He is serious, calm and quietly sure of himself; he never smiles, never winks, never smirks. His movements are slow and unhurried. No dialogue.
+
+Shot 1 — close top view, camera locked directly above him, 35mm, framing only his head, shoulders and chest on the white pillow and the rumpled navy-blue duvet. Morning sun falls across the bed in bright stripes from the right. The man from @image2, in the royal-blue pyjamas from @image2 with the @image1 logo on the chest pocket, wakes on his own with no alarm, opens his eyes and stares up for a long breath with a neutral, serious face. He slowly pushes the duvet off and slowly sits up, rising out of frame.
+
+Shot 2 — close-up, 85mm, three-quarter profile toward a window on the right, in a bathroom of cream stone and brass. The man from @image2, in the pyjamas from @image2, brushes his teeth with slow, steady strokes, white foam at his lips, eyes fixed and serious on his reflection. Gentle handheld.
+
+Shot 3 — close-up at a marble kitchen counter, 85mm, near-profile toward the window. The man from @image2 holds the blue T Store coffee cup from @image6 full of black coffee in one hand, the @image1 logo facing camera. In the other hand he holds the croissant from @image6, already cut in half, still half inside its opened blue pouch so the @image1 logo on the pack stays partly visible between his fingers. He takes one slow bite of the croissant, chews with a straight face, then takes a sip of coffee, looking out of the window. Locked camera.
+
+Shot 4 — extreme close-up on his chest, 85mm, locked. Now in the blue racing suit from @image3, his hand pulls the zipper up in one slow, firm motion from chest to chin, the @image1 logo sliding past in sharp focus; he closes the collar strap with a soft rip of velcro.
+
+Shot 5 — the historic street from @image4, 24mm low angle from the asphalt, steady tracking backward in front of him. The man from @image2, in the racing suit from @image3 and gold-framed aviator sunglasses, pushes open the heavy wooden doors of the building from @image4, walks down the stone steps and strides toward his blue race car from @image5 at the kerb, helmet in one hand, face serious. Dappled sunlight slides over him.
+
+Shot 6 — beside the car from @image5, 85mm close-up. The man from @image2 takes off the sunglasses with a cold, focused stare, pulls the blue helmet on, snaps the strap and climbs down into the cockpit.
+
+Shot 7 — exterior, 35mm low front three-quarter angle from the asphalt, slow push-in. The blue T Store race car from @image5 at the kerb of the limestone street from @image4, the man from @image2 seated in the cockpit in his helmet, visor down, gloved hands on the wheel. The engine fires: the car shudders, heat shimmer rises from the back, sunlight glints along the blue bodywork and the @image1 logo. Hold on the car, then cut to black on the engine&#x27;s roar.
+
+Light: a natural, bright, sunny morning in Baku throughout. One dominant source in every shot, the morning sun from camera right: warm on the near side of his face, the far side in soft shadow, dark areas left dark. On the street the sun warms the limestone and throws dappled shadows to the left.
+Sound: no music, no voice. Quiet morning room tone and distant birds; the slow rustle of the duvet, bare feet on wood; the steady scrub of the toothbrush and running tap water; the crackle of the plastic pouch, the soft crunch of the croissant, a quiet sip of coffee and the cup touching marble; the sharp zip of the suit and the rip of velcro; the creak of wooden doors, shoes on stone steps, birdsong; the click of the sunglasses, the thud of the helmet, the strap clicking; the engine firing with a deep roar echoing off the stone buildings at the cut to black.
+Look: unretouched skin with visible pores, fine lines and small blemishes, shine only where the sun lands; fine 35mm film grain, natural colour, restrained highlights; Canon cinema camera, 24 fps, natural motion blur. Real weight and contact: head on the pillow, feet on the floor and steps, hands on objects, tyres on asphalt, hands on the wheel, contact shadows.
+Keep: the same serious face from @image2 in every shot, never smiling; pyjamas identical to @image2 until the zipper shot, racing suit identical to @image3 from then on; the @image1 logo identical on pyjamas, coffee cup, croissant pack, suit and car; the cup and the croissant pack identical to @image6; the car identical to @image5; the street identical to @image4; no alarm clock, no garage; no background music, no other logos or brands, no tyre lettering, no extra people or cars, no subtitles, no spoken words, no on-screen text.</pre></div>
+<h3>STORYBOARD fotosu · Image 2 · 16:9</h3>
+<p>@image1 T loqosu · @image2 pijamalı vərəqə · @image3 <code>tamstore driver.png</code> · @image4 tarixi küçə · @image5 <code>t car.png</code> · @image6 qablaşdırılmış kruassan (video ilə eyni ardıcıllıq)</p>
+<div class="pr"><button class="cp" data-t="c10">Kopyala</button><pre id="c10">Create a cinematic film storyboard sheet for a 15-second live-action video of the T Store racing driver on race morning in Baku, using @image1, @image2, @image3, @image4, @image5 and @image6 as references.
+
+SHEET LAYOUT:
+A clean dark charcoal sheet, 16:9, with seven photographic frames in a grid: four frames in the top row and three frames centred in the bottom row, all the same 16:9 size with thin white borders and even spacing.
+At the top left, a small white title in a clean bold sans-serif: &quot;T STORE — RACE MORNING&quot; (EXACT, verbatim).
+Under each frame, a short white caption in a small clean sans-serif, exactly as written below, each appearing once.
+
+FRAMES — every frame is a real photograph, not a drawing:
+1. Caption &quot;1 — TOP VIEW&quot;. Close top view directly above his head, shoulders and chest on a white pillow and a rumpled navy-blue duvet, sun stripes from the right. The man from @image2, in the royal-blue pyjamas from @image2 with the @image1 logo on the chest pocket, eyes open, serious, slowly pushing the duvet off.
+2. Caption &quot;2 — TEETH CLOSE-UP&quot;. 85mm close-up, three-quarter profile, cream stone bathroom. The man from @image2 in his pyjamas brushing his teeth, foam at his lips, serious eyes on the mirror.
+3. Caption &quot;3 — COFFEE &amp; CROISSANT&quot;. 85mm close-up at a marble kitchen counter. The man from @image2 holding the blue T Store coffee cup from @image6 in one hand and the halved croissant in its opened pouch from @image6 in the other, the @image1 logo partly visible on the pack, biting with a straight face.
+4. Caption &quot;4 — ZIP CLOSE-UP&quot;. Extreme close-up on his chest in the blue racing suit from @image3, his hand pulling the zipper up, the @image1 logo in sharp focus.
+5. Caption &quot;5 — STREET WALK&quot;. 24mm low angle from the asphalt on the historic limestone street from @image4. The man from @image2 in the racing suit from @image3 and gold aviator sunglasses walking toward his blue race car from @image5 at the kerb, helmet in hand, dappled sunlight.
+6. Caption &quot;6 — HELMET ON&quot;. 85mm close-up beside the car from @image5. He pulls the blue helmet on, sunglasses in his other hand, a cold, focused stare.
+7. Caption &quot;7 — IN THE CAR&quot;. 35mm low front three-quarter exterior of the blue race car from @image5 at the kerb of the street from @image4, the man from @image2 seated in the cockpit in his helmet, visor down, heat shimmer from the engine.
+
+CONSISTENCY:
+The same serious face from @image2 in every frame, never smiling. Pyjamas identical to @image2 in frames 1–3, racing suit identical to @image3 in frames 4–7. The @image1 logo identical everywhere. Car identical to @image5 with plain tyres and no tyre lettering. Coffee cup and croissant pack identical to @image6.
+
+LIGHT AND LOOK:
+Natural, bright, sunny Baku morning in every frame. One dominant source, the sun from camera right, warm on the near side of the face, the far side in soft shadow. Unretouched skin with visible pores, fine 35mm film grain, natural colour, restrained highlights, Canon cinema camera look.
+
+STRICT REQUIREMENTS:
+Only the title and the seven captions as text, each spelled exactly as written and appearing once. No other logos, brands, watermarks or text. No extra people or cars. Photographic frames only, not sketches or illustrations.</pre></div></div></section>
+<section id="r-market"><div class="wrap"><h2>SƏHNƏ 3 — R MARKET: SƏHƏR → START XƏTTİ · tək video promptu · 12 san · 16:9</h2>
+<p><b>Xarakter:</b> əsəbi, səbirsiz, yarışa hazır, lovğa. Hər hərəkəti kəskin və sərtdir. Gülmür, danışmır.<br><b>Axın:</b></p>
+<ol><li>Yandan çəkilir: yataqdan kəskin qalxır, ayaqlarını ev tərliyinə soxur.</li><li>Üzünü soyuq su ilə yuyur, aynaya sərt baxır.</li><li>Artıq maşınındadır. Kamera alçaqdan, maşınla birlikdə hərəkət edərək onu izləyir.</li><li>Uzaqdan: maşın start xəttinə yaxınlaşır və dayanır. Mühərrikin gurultusu bu anda tam hiss olunur.</li></ol>
+<p><b>Yemək-içmək yoxdur, danışıq yoxdur, musiqi yoxdur.</b> Yataq otağı və hamamın fotosu verilmir, promptda sözlə təsvir olunub.<br><b>Video modeli:</b> MAGI-2 (<code>magi_2</code>), 16:9, <b>12 s</b>, 1080p, şəkillər <code>image_references</code> kimi, <code>generate_audio</code> açıq, <code>enhance_prompt</code> bağlı.<br><b>Foto modeli:</b> Image 2.<br><b>R Market rəngləri (loqodan):</b> qırmızı R <code>#E31E26</code>, iki tonlu yaşıl ox <code>#8DC63F</code> / <code>#3AAA4A</code>, ağ fon.</p>
+<h3>Video referansları (bu ardıcıllıqla yükləyin)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tag</th><th>Fayl</th><th>Rolu</th></tr></thead><tbody><tr><td>@image1</td><td>R Market loqosu <code>logos/…160136….png</code></td><td>pijama, tərlik, maşın emblemi</td></tr><tr><td>@image2</td><td>PR1 pijamalı vərəqə</td><td>üz + pijama + tərlik</td></tr><tr><td>@image3</td><td><code>rahat driver.png</code></td><td>kombinezon (maşında)</td></tr><tr><td>@image4</td><td><code>r car.png</code></td><td>R Market-in öz yarış maşını (hazırdır)</td></tr><tr><td>@image5</td><td><b>Start xətti fotosu</b> (sizin göndərdiyiniz: barkod tağı, 5 qırmızı işıq, Alov qüllələri, solda dəniz, sağda tribuna)</td><td>start məkanı</td></tr></tbody></table></div>
+<h3>PR1 — R Market sürücüsü pijamada · Image 2 · 16:9</h3>
+<p>@image1 = <code>rahat driver.png</code> · @image2 = R Market loqosu</p>
+<div class="pr"><button class="cp" data-t="c11">Kopyala</button><pre id="c11">@image1 — the R Market racing driver: three-panel character sheet (face, body, white racing suit)
+@image2 — the R Market logo: a two-tone green arrow followed by a bold red letter R
+
+Edit @image1, the three-panel character sheet of the R Market racing driver.
+
+EDIT GOAL:
+Replace only his white racing suit with an R Market pyjama set and add house slippers. Everything else stays exactly as it is.
+
+PYJAMAS:
+A white cotton pyjama set with natural creases from sleep.
+Long-sleeved button-up shirt with a notch collar, bold red (#E31E26) piping on the collar, placket, chest pocket and cuffs, and a thin green (#3AAA4A) line beside the red piping on the cuffs.
+The R Market logo from @image2 — a two-tone green arrow followed by a bold red letter R — embroidered small on the left chest pocket and large across the centre of the back. Reproduce the logo exactly.
+Long matching trousers with red piping and a thin green line down the side seams.
+
+SLIPPERS:
+Simple red (#E31E26) closed house slippers in soft felt, with the small R Market logo from @image2 on the top of each slipper, worn on both feet in the full-body views.
+
+KEEP EXACTLY THE SAME:
+Face, dark curly hair, eyebrows, eye colour, skin texture with visible pores, jawline, body proportions and pose.
+The same three-panel layout: chest-up close-up on the left, full-body front in the middle, full-body back on the right.
+The same plain light-grey background and neutral soft studio light.
+
+STRICT REQUIREMENTS:
+No beauty smoothing. No other logos, no text, no extra accessories.</pre></div>
+<p class="note">R maşını (<code>r car.png</code>) və start xətti fotosu hazırdır, onlar üçün foto lazım deyil.</p>
+<h3>VİDEO PROMPTU — R Market · MAGI-2 · 16:9 · 12 s</h3>
+<div class="pr"><button class="cp" data-t="c12">Kopyala</button><pre id="c12">Multi-shot video with different camera angles. A realistic, cinematic 12-second live-action sequence of the R Market racing driver on race morning in Baku, from his bed to the starting grid, using @image1, @image2, @image3, @image4 and @image5 as references.
+
+@image1 — the R Market logo: a two-tone green arrow followed by a bold red R; reproduce it exactly on the pyjamas, the slippers and the car
+@image2 — the man: his face, his white R Market pyjamas and his red slippers
+@image3 — the same man&#x27;s white, red and green racing suit
+@image4 — his own R Market race car: identical shape and white, red and green livery, plain tyres with no tyre lettering
+@image5 — the starting grid: white barcode gantry with five red start lights, chequered start line, Flame Towers in the distance, sea on the left, packed grandstand on the right
+Ignore the grey backgrounds and panel layouts of @image2, @image3 and @image4.
+
+The man from @image2 is in his early thirties, with dark curly hair, dark eyes, heavy brows and a hard jaw. He is tense, impatient, aggressive and arrogantly ready to race; every movement is sharp and forceful. He never smiles. No dialogue.
+
+Shot 1 — side angle, 35mm, camera at mattress height, locked, then one tilt down to the floor. A dim bedroom with a dark grey bed, morning sun cutting in from a window on the left. The man from @image2, in the white pyjamas from @image2 with the @image1 logo on the chest pocket, sits up abruptly in profile with a sharp exhale, swings his legs off the bed and jams both bare feet into the red slippers from @image2 waiting on the wooden floor; the camera tilts down to catch the feet hitting the slippers.
+
+Shot 2 — close-up, 85mm, three-quarter profile, a bathroom of white tile with a window on the left. The man from @image2 bends over the sink and throws cold water hard onto his face twice, grips the edge of the sink, straightens up and glares at his reflection, water dripping from his jaw, breathing hard. Gentle handheld.
+
+Shot 3 — low tracking shot, camera fixed just above the asphalt beside the front wheel, moving with the car. His R Market race car from @image4 drives fast along the seafront circuit toward the grid, the sea flashing past behind it. The man from @image2 sits in the cockpit in the racing suit from @image3 and a helmet with the visor up, his eyes narrow and furious. The front tyre spins inches from the lens, the @image1 logo on the sidepod sharp in the sun.
+
+Shot 4 — wide, 24mm, camera low on the asphalt at the start line of @image5, looking down the straight under the barcode gantry with its five red lights. Far in the distance, the R Market car from @image4 appears out of the heat haze and charges toward camera, growing larger, then brakes hard and rolls into its grid box right in front of the lens. The driver from @image2 blips the throttle again and again; the engine screams, the car shakes, heat shimmer pours off the back, the crowd in the grandstand on the right roars. Hold on the car under the red lights.
+
+Light: a natural, bright, sunny morning in Baku throughout. One dominant source in every shot, the sun from camera left: hard and warm on the near side of his face, the far side in shadow, dark areas left dark. On the circuit the sun throws crisp shadows of the gantry and the car across the asphalt, the sea glitters on the left.
+Sound: no music, no voice. Bedsheets snapping, a sharp angry exhale, slippers slapping onto wood; the tap gushing, water splashing hard on skin and into the sink, heavy breathing; then the scream of the engine at speed, the tyre hiss on asphalt and the wind rush past the low camera; at the start line the engine roar swelling to full volume, hard throttle blips echoing off the grandstand, the crowd&#x27;s roar rising with it.
+Look: unretouched skin with visible pores, fine lines, small blemishes and water droplets, shine only where the sun lands; fine 35mm film grain, natural colour, restrained highlights; Canon cinema camera, 24 fps, natural motion blur, real speed. Real weight and contact: feet in the slippers, hands on the sink, tyres gripping asphalt, contact shadows under the car.
+Keep: the same angry face from @image2 in every shot, never smiling; pyjamas and slippers identical to @image2 at home, racing suit identical to @image3 in the car; the @image1 logo identical on pyjamas, slippers and car; the car identical to @image4; the starting grid identical to @image5; no food or drinks, no garage; no background music, no other logos or brands, no tyre lettering, no other cars, no subtitles, no spoken words, no on-screen text.</pre></div></div></section>
+<section id="a-market"><div class="wrap"><h2>VİDEO 4 — A MARKET: SƏHƏR → YARIŞ MEYDANI · 15 san · 16:9</h2>
+<p><b>Xarakter:</b> özündən razı, gümrah, enerjili. Gülümsəyə bilər (T və R-dən fərqli olaraq).<br><b>Axın:</b></p>
+<ol><li>Oyanır və yataqdan sıçrayıb qalxır.</li><li>Döşəmədə sürətli idman hərəkətləri edir (təkanlar, sıçrayış).</li><li>A loqolu sadə PET butulkadan su içir.</li><li>Yarış meydanına gəlir, kaskanı taxır.</li><li><b>Yandan:</b> maşını yerindən qopub gedir.</li></ol>
+<p><b>Yemək və danışıq yoxdur, musiqi yoxdur.</b> Otaq sözlə təsvir olunub.<br><b>Video:</b> MAGI-2 (<code>magi_2</code>), 16:9, 15 s, 1080p, <code>image_references</code>, <code>generate_audio</code> açıq, <code>enhance_prompt</code> bağlı.<br><b>A Market rəngləri (loqodan):</b> narıncı <code>#F7941D</code>, yaşıl <code>#7DBE3A</code>, ağ fon.</p>
+<h3>Video referansları (bu ardıcıllıqla)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tag</th><th>Fayl</th></tr></thead><tbody><tr><td>@image1</td><td>A Market loqosu <code>logos/…160002….png</code></td></tr><tr><td>@image2</td><td>PA1 pijamalı vərəqə</td></tr><tr><td>@image3</td><td><code>araz driver.png</code></td></tr><tr><td>@image4</td><td>PRA1 A su butulkası</td></tr><tr><td>@image5</td><td><code>a car.png</code> (hazırdır)</td></tr><tr><td>@image6</td><td>start xətti fotosu (sizdən)</td></tr></tbody></table></div>
+<h3>PA1 — A Market sürücüsü pijamada · Image 2 · 16:9</h3>
+<div class="pr"><button class="cp" data-t="c13">Kopyala</button><pre id="c13">@image1 — the A Market racing driver: three-panel character sheet (face, body, white racing suit)
+@image2 — the A Market logo: a lowercase letter &quot;a&quot; with an orange top and a green body
+
+Edit @image1, the three-panel character sheet of the A Market racing driver.
+
+EDIT GOAL:
+Replace only his white racing suit with an A Market pyjama set. Everything else stays exactly as it is.
+
+PYJAMAS:
+A white cotton pyjama set with natural creases from sleep.
+Short-sleeved button-up shirt with a camp collar, orange (#F7941D) piping on the collar, placket, chest pocket and sleeve hems, with a thin green (#7DBE3A) line beside it.
+The A Market logo from @image2 embroidered small on the left chest pocket and large in the centre of the back. Reproduce the logo exactly.
+Matching shorts with orange piping and a thin green line on the side seams.
+Barefoot.
+
+KEEP EXACTLY THE SAME:
+Face, slicked-back black hair, eyebrows, eye colour, skin texture with visible pores, jawline, body proportions and pose.
+The same three-panel layout: chest-up close-up on the left, full-body front in the middle, full-body back on the right.
+The same plain light-grey background and neutral soft studio light.
+
+STRICT REQUIREMENTS:
+No beauty smoothing. No other logos, no text, no extra accessories.</pre></div>
+<h3>PRA1 — A Market su butulkası · Image 2 · 16:9</h3>
+<div class="pr"><button class="cp" data-t="c14">Kopyala</button><pre id="c14">@image1 — the A Market logo: a lowercase letter &quot;a&quot; with an orange top and a green body
+
+A product photograph of a plain 0.5-litre clear PET water bottle, full of still water, with a white screw cap, standing on a light wooden table.
+
+LABEL:
+A simple white wrap-around label in the middle of the bottle with a thin orange (#F7941D) band at the top edge and a thin green (#7DBE3A) band at the bottom edge.
+The A Market logo from @image1 printed in the centre of the label, reproduced exactly.
+No other words, no nutrition text, no barcode, no other logos.
+
+COMPOSITION:
+The bottle centred, label facing camera, 50mm, eye level with the label, a softly blurred bright apartment behind it.
+
+LIGHT:
+One dominant key light, bright morning sun from camera left, glowing through the water and throwing a crisp caustic highlight and contact shadow to the right.
+
+LOOK:
+Real photograph of a real retail product, small condensation drops on the plastic, fine film grain, natural colour, restrained highlights. No people.</pre></div>
+<h3>VİDEO PROMPTU — A Market · MAGI-2 · 16:9 · 15 s</h3>
+<div class="pr"><button class="cp" data-t="c15">Kopyala</button><pre id="c15">Multi-shot video with different camera angles. A realistic, cinematic 15-second live-action sequence of the A Market racing driver on race morning in Baku, from his apartment to the race track, using @image1, @image2, @image3, @image4, @image5 and @image6 as references.
+
+@image1 — the A Market logo: a lowercase &quot;a&quot; with an orange top and a green body; reproduce it exactly on the pyjamas, the bottle and the car
+@image2 — the man: his face and his white A Market pyjamas
+@image3 — the same man&#x27;s white, orange and green racing suit
+@image4 — the clear PET water bottle with the white A Market label
+@image5 — his own A Market race car: identical shape and white, orange and green livery, plain tyres with no tyre lettering
+@image6 — the race circuit: the white barcode start gantry, the seafront straight, the Flame Towers in the distance, the sea on the left and the grandstand on the right
+Ignore the grey backgrounds and panel layouts of @image2, @image3 and @image5.
+
+The man from @image2 is in his early thirties, with slicked-back black hair, dark eyes and a clean-shaven, confident face. He is pleased with himself, energetic and full of swagger; he moves fast and grins easily. No dialogue.
+
+Shot 1 — wide, 35mm, eye level, a bright modern apartment bedroom with white walls, light oak floor and orange accents, the sun pouring in from a big window on the left. The man from @image2, in the white pyjamas from @image2 with the @image1 logo on the chest pocket, opens his eyes, throws the sheet aside and springs out of bed onto his feet in one energetic move, rolling his shoulders. Quick push-in.
+
+Shot 2 — low angle, 24mm, camera on the floor. The man from @image2 drops down and pumps out fast push-ups, then jumps back up and throws a few sharp shadow-boxing punches toward the lens, breathing hard, a cocky grin. Gentle handheld.
+
+Shot 3 — close-up, 85mm, three-quarter profile toward the window. The man from @image2 twists the white cap off the A Market water bottle from @image4, the @image1 logo facing camera, tips it back and gulps the water, then wipes his mouth with the back of his hand and grins. Locked camera.
+
+Shot 4 — medium, 35mm, behind the grid on the circuit from @image6, the crowd buzzing in the grandstand. Now in the racing suit from @image3, the man from @image2 strides up to his A Market car from @image5, pulls his white helmet on, snaps the strap and drops into the cockpit.
+
+Shot 5 — side angle, 35mm, camera locked at car height on the asphalt beside the car. The A Market car from @image5 sits in profile, the engine revs, the rear tyres bite with a puff of rubber smoke, and the car launches out of frame to the right with a blast of noise, leaving heat haze behind.
+
+Light: a natural, bright, sunny morning in Baku throughout. One dominant source in every shot, the sun from camera left: warm on the near side of his face, the far side in soft shadow, dark areas left dark. On the circuit the sun throws crisp shadows across the asphalt and the sea glitters on the left.
+Sound: no music, no voice. Birds and morning city sound, the sheet whipping, bare feet thumping onto wood; fast breathing, palms slapping the floor during push-ups, punches cutting the air; the crack of the bottle cap, deep gulps, a satisfied exhale; on the circuit the crowd&#x27;s buzz and distant engines, the helmet strap clicking; the engine revving hard and the car tearing away with a roar.
+Look: unretouched skin with visible pores, a light sheen of sweat, fine lines and small blemishes, shine only where the sun lands; fine 35mm film grain, natural colour, restrained highlights; Canon cinema camera, 24 fps, natural motion blur. Real weight and contact: feet on the floor, palms on the floor, hand on the bottle, tyres gripping asphalt, contact shadows.
+Keep: the same face from @image2 in every shot; pyjamas identical to @image2 at home, racing suit identical to @image3 on the circuit; the @image1 logo identical on pyjamas, bottle and car; the bottle identical to @image4; the car identical to @image5; the circuit identical to @image6; no food, no garage; no background music, no other logos or brands, no tyre lettering, no other cars, no subtitles, no spoken words, no on-screen text.</pre></div></div></section>
+<section id="fotolar"><div class="wrap"><h2>FOTO PROMPTLARI — yarış, Bravo komandası, məkanlar · Image 2</h2>
+<p>Bu fotolar 5–12-ci videolar üçündür. Hər promptun öz @image nömrələri var.</p>
+<h3>BC — Bravo şöbə maşını (şablon) · 16:9</h3>
+<p>Hər şöbə üçün bir dəfə işlədilir. Yalnız <code>[DEPARTMENT]</code> sözünü dəyişin: <b>HR · MARKETING · COMMERCIAL · FINANCE · PROPERTY · CEO · IT · LOGISTICS</b>.<br>Operations maşını hazırdır: <code>bravo car main (operation).png</code>.</p>
+<div class="pr"><button class="cp" data-t="c16">Kopyala</button><pre id="c16">@image1 — the Bravo Operations race car: six-view reference sheet with &quot;OPERATIONS&quot; written on the car
+
+Edit @image1. Keep the car, its white, silver, graphite and lime-green livery, the Bravo logo, the six views, the grey studio background and the lighting exactly as they are.
+
+ONLY CHANGE:
+Replace every &quot;OPERATIONS&quot; text on the car with &quot;[DEPARTMENT]&quot; (EXACT, verbatim) — on the rear wing, on the sidepods under the Bravo logo and anywhere else it appears — in the same bold white motorsport sans-serif, the same size, position and alignment.
+
+STRICT REQUIREMENTS:
+Do not change the car shape, colours, Bravo logo or &quot;DOĞRU SEÇİM&quot; text. Do not add any other text, numbers or sponsors. &quot;[DEPARTMENT]&quot; appears only where &quot;OPERATIONS&quot; was, spelled exactly once in each place.</pre></div>
+<h3>BS — Bravo rəhbəri yarış kombinezonunda + kaska (şablon) · 16:9</h3>
+<p>Hər rəhbər üçün bir dəfə işlədilir: <b>CEO, Commercial, Finance, HR, IT, Logistics, Marketing, Property</b>. Ewan üçün də işlədin (onun vərəqəsində kombinezon artıq var, yalnız kaskalı panel əlavə olunur).</p>
+<div class="pr"><button class="cp" data-t="c17">Kopyala</button><pre id="c17">@image1 — the department head: three-panel character sheet in a black business suit (face, body)
+@image2 — the Bravo racing suit: the white suit with green and graphite side panels, the green hexagon and &quot;Bravo DOĞRU SEÇİM&quot; on the chest and back
+
+Edit @image1 into a four-panel character sheet of the same person as a Bravo racing driver.
+
+OUTFIT:
+Replace the business suit with the Bravo racing suit from @image2, identical in design and colours. On the right chest, a small white name patch with the department name &quot;[DEPARTMENT]&quot; (EXACT, verbatim) in black bold sans-serif.
+White racing boots with green accents, as in @image2.
+
+HELMET — the same for every Bravo driver:
+A glossy white full-face racing helmet with a lime-green stripe over the top and the green Bravo hexagon on both sides. The visor is completely clear and untinted, raised fully open, so the whole face is visible with no reflections on the visor.
+
+LAYOUT — FOUR PANELS on a plain light-grey background:
+1. chest-up close-up in the racing suit, no helmet;
+2. full body front;
+3. full body back;
+4. chest-up close-up wearing the helmet with the visor raised, the whole face clearly visible.
+
+KEEP EXACTLY THE SAME:
+Face, hair, glasses if any, skin texture with visible pores, age, body proportions. No beauty smoothing.
+
+STRICT REQUIREMENTS:
+No other logos or text except the Bravo branding from @image2 and the &quot;[DEPARTMENT]&quot; patch. Neutral soft studio light.</pre></div>
+<p class="note"><b>Qeyd:</b> Denis Smirnov və Lucian Spataru üçün ayrıca maşın yoxdur. Onlar yalnız finalda, qeyd etmə səhnəsində görünə bilərlər.</p>
+<h3>LB1 — Hündür binalı prospekt (Bravo konvoyu) · 16:9</h3>
+<div class="pr"><button class="cp" data-t="c18">Kopyala</button><pre id="c18">An empty wide city avenue in central Baku on a bright sunny day, in the style of Nəriman Nərimanov Avenue.
+
+SPACE:
+Six clean lanes of smooth dark asphalt with crisp white markings run straight into depth. Both sides are lined with tall modern towers of glass and pale stone, residential and business high-rises of twenty to thirty floors, with wide pavements and young trees. The road is closed for the race: low concrete barriers line the kerbs.
+
+COMPOSITION:
+Camera low in the middle of the avenue, 24mm, looking straight down the road; the towers frame a strip of blue sky and draw strong perspective lines to the vanishing point.
+
+LIGHT:
+One dominant key light, the sun from camera left, slicing between the towers and laying long sharp shadows across the lanes; bright reflections on the glass facades.
+
+LOOK:
+Real photograph, fine 35mm film grain, natural colour, restrained highlights, Canon cinema camera look.
+No people, no cars, no logos, no signs, no readable text.</pre></div>
+<h3>LB2 — Qala divarları yanında trek · 16:9</h3>
+<div class="pr"><button class="cp" data-t="c19">Kopyala</button><pre id="c19">An empty section of the Baku street race circuit running along the ancient stone walls of the Old City (İçərişəhər) on a bright sunny day.
+
+SPACE:
+A narrow, gently curving strip of dark asphalt with red-and-white kerbs. On one side, the tall honey-coloured medieval fortress wall with crenellations and a round defensive tower. On the other side, white concrete race barriers with catch fencing, and beyond them old sandstone buildings and a few trees.
+
+COMPOSITION:
+Camera fixed very low at the edge of the track, just above the kerb, 24mm, looking along the curve so the cars will pass close to the lens.
+
+LIGHT:
+One dominant key light, the sun from camera left, warming the old stone walls and throwing the crenellation shadows across the asphalt.
+
+LOOK:
+Real photograph, fine 35mm film grain, natural colour, restrained highlights, Canon cinema camera look.
+No people, no cars, no logos, no signs, no readable text.</pre></div>
+<h3>LF1 — 2027 FİNİŞ xətti · 16:9</h3>
+<div class="pr"><button class="cp" data-t="c20">Kopyala</button><pre id="c20">@image1 — the starting grid of the Baku seafront circuit: white barcode gantry, chequered line, Flame Towers, sea on the left, grandstand on the right
+
+Edit @image1 into the finish line of the same circuit, seen from the same position.
+
+CHANGES:
+The gantry banner now carries a large black-and-white chequered flag pattern with the number &quot;2027&quot; (EXACT, verbatim) in bold white numerals on a black panel in the centre.
+The five red start lights are removed.
+On the asphalt, a wide bold chequered finish line across the full width of the track.
+Two confetti cannons stand on each side of the gantry, ready to fire.
+The grandstand on the right is packed and buzzing, many spectators waving small lime-green flags.
+
+KEEP EXACTLY THE SAME:
+The seafront location, the Flame Towers, the sea on the left, the grandstand, the barriers, the camera angle, the sunny light from camera left.
+
+STRICT REQUIREMENTS:
+The track is empty: no cars, no people on the asphalt. No sponsor logos, no other text except &quot;2027&quot;.</pre></div>
+<h3>Bravo market fotosu</h3>
+<p><b>Sizdən (marketinq).</b> Video 7A bu fotodakı məkanın qarşısında çəkilir: yolun kənarında 3 Bravo yarış maşını dayanıb, Ewan və 2 rəhbər marketdən çıxıb maşınlarına minirlər. Video 7B də buradan başlayır.</p></div></section>
+<section id="yaris"><div class="wrap"><h2>VİDEOLAR 5–12 — START, BRAVO GİRİŞİ, YARIŞ, FİNAL · MAGI-2 · 16:9</h2>
+<p>Bütün kliplər: MAGI-2 (<code>magi_2</code>), 1080p, şəkillər <code>image_references</code> kimi (10-a qədər), <code>generate_audio</code> açıq, <code>enhance_prompt</code> bağlı. Musiqi yoxdur. Tribuna və izdiham səsləri var.<br>Foto referansları: <code>F_Foto_promptlari_yaris_ve_Bravo.md</code>.<br>Ekrandakı yazılar ("280 KM/H", şöbə adları, "THE WINNER IS BRAVO!") bəzən pozula bilər. Belə olsa, yenidən generasiya edin və ya yazını montajda üstə qoyun.</p>
+<h3>VİDEO 5 — Start xəttində söhbət · 16 s</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tag</th><th>Fayl</th></tr></thead><tbody><tr><td>@image1</td><td>start xətti fotosu</td></tr><tr><td>@image2</td><td><code>araz driver.png</code></td></tr><tr><td>@image3</td><td><code>tamstore driver.png</code></td></tr><tr><td>@image4</td><td><code>bazarstore bravo driver.png</code></td></tr><tr><td>@image5</td><td><code>rahat driver.png</code></td></tr><tr><td>@image6</td><td><code>a car.png</code></td></tr><tr><td>@image7</td><td><code>t car.png</code></td></tr><tr><td>@image8</td><td>B maşın vərəqəsi (C1)</td></tr><tr><td>@image9</td><td><code>r car.png</code></td></tr></tbody></table></div>
+<div class="pr"><button class="cp" data-t="c21">Kopyala</button><pre id="c21">Multi-shot video with different camera angles. A realistic, cinematic 16-second live-action sequence on the starting grid of the Baku seafront circuit minutes before the race, using @image1 to @image9 as references.
+
+@image1 — the starting grid: white barcode gantry with five red lights, chequered start line, Flame Towers, sea on the left, packed grandstand on the right
+@image2 — the A Market driver: face and white, orange and green racing suit
+@image3 — the T Store driver: face and blue racing suit
+@image4 — the B Store driver: face and black and lime-green racing suit
+@image5 — the R Market driver: face and white, red and green racing suit
+@image6 — the A Market race car, white, orange and green
+@image7 — the T Store race car, blue
+@image8 — the B Store race car, glossy black with lime green
+@image9 — the R Market race car, white, red and green
+Ignore the grey backgrounds and panel layouts of all sheets. All cars have plain tyres with no lettering.
+
+Shot 1 — wide establishing, 24mm, high angle from the grandstand side. The grid of @image1 is full: in the front row the B Store car from @image8, the T Store car from @image7, the R Market car from @image9 and the A Market car from @image6; behind them four more A Market cars from @image6, then two more B Store cars, two more T Store cars and one more R Market car. Mechanics, tyre blankets, umbrellas, the crowd roaring.
+
+Shot 2 — side angle, 50mm, near the start line. The A Market driver from @image2 stands beside his car from @image6, helmet under his arm, four A Market teammates in identical suits and helmets with visors down behind him. He raises his fist and shouts in Azerbaijani with a smug grin: &quot;Biz çoxuq! Biz qazanacağıq!&quot; His teammates pump their fists.
+
+Shot 3 — close-up, 85mm. The T Store driver from @image3, helmet under his arm, serious, never smiling, glances at the empty space at the back of the grid and asks in Azerbaijani: &quot;Bravo niyə gəlmədi?&quot;
+
+Shot 4 — close-up, 85mm. The B Store driver from @image4, cold and dry, answers in Azerbaijani with a flat sarcastic tone: &quot;Yəqin yatıb qalıblar.&quot;
+
+Shot 5 — close-up, 85mm, side angle. The A Market driver from @image2 smirks and says in Azerbaijani: &quot;Qazanamayacaqlarını onsuz da bilirlər.&quot; Behind him, out of focus, the R Market driver from @image5 shakes his head impatiently.
+
+Light: bright natural Baku sun from camera left in every shot, warm on the near side of the faces, the far side in shadow; crisp shadows of the gantry on the asphalt.
+Sound: no music. Crowd buzz from the grandstand, distant engine warm-ups, mechanics&#x27; tools, a stadium PA echo with no words; each line spoken clearly by the driver in his own close-up.
+Look: unretouched skin with visible pores, fine 35mm film grain, natural colour, restrained highlights; Canon cinema camera, 24 fps.
+Keep: every face, suit and car identical to its reference; only the speaking driver in each close-up; no other logos, no sponsor text, no subtitles, no on-screen text.</pre></div>
+<p><b>Danışıq (sonradan AZ səslə):</b></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Kim</th><th>Söz</th><th>İfadə və intonasiya</th></tr></thead><tbody><tr><td>A sürücüsü</td><td>"Biz çoxuq! Biz qazanacağıq!"</td><td>Ucadan, yumruğunu qaldıraraq, lovğa</td></tr><tr><td>T sürücüsü</td><td>"Bravo niyə gəlmədi?"</td><td>Sakit, ciddi, bir az istehzalı sual</td></tr><tr><td>B sürücüsü</td><td>"Yəqin yatıb qalıblar."</td><td>Quru, soyuq, istehzalı</td></tr><tr><td>A sürücüsü</td><td>"Qazanamayacaqlarını onsuz da bilirlər."</td><td>Özündən razı, yarımgülüşlə</td></tr></tbody></table></div>
+<h3>VİDEO 6 — START · 15 s</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tag</th><th>Fayl</th></tr></thead><tbody><tr><td>@image1</td><td>start xətti fotosu</td></tr><tr><td>@image2</td><td><code>a car.png</code></td></tr><tr><td>@image3</td><td>B maşın vərəqəsi (C1)</td></tr><tr><td>@image4</td><td><code>t car.png</code></td></tr><tr><td>@image5</td><td><code>r car.png</code></td></tr><tr><td>@image6</td><td><code>araz driver.png</code></td></tr></tbody></table></div>
+<div class="pr"><button class="cp" data-t="c22">Kopyala</button><pre id="c22">Multi-shot video with different camera angles. A realistic, cinematic 15-second live-action race start on the Baku seafront circuit, using @image1 to @image6 as references.
+
+@image1 — the starting grid: white barcode gantry with five red lights, chequered start line, Flame Towers, sea on the left, grandstand on the right
+@image2 — the A Market race car, white, orange and green
+@image3 — the B Store race car, glossy black with lime green
+@image4 — the T Store race car, blue
+@image5 — the R Market race car, white, red and green
+@image6 — the A Market driver in his racing suit
+Ignore the grey backgrounds and sheet layouts. All cars have plain tyres with no lettering.
+
+Shot 1 — close-up, 85mm, locked, on the five red lights of the gantry from @image1 against the blue sky. They glow, then all go out at once.
+
+Shot 2 — wide, 24mm, camera low on the asphalt in front of the grid. Thirteen cars launch toward the lens in a wall of noise and tyre smoke: in the front row the B Store car from @image3, the T Store car from @image4, the R Market car from @image5 and the A Market car from @image2; behind them four more A Market cars from @image2, then two more B Store cars from @image3, two more T Store cars from @image4 and one more R Market car from @image5.
+
+Shot 3 — side tracking shot at car height along the seafront, the sea flashing behind. The A Market car from @image2 pulls ahead of the pack, the other cars in a tight line behind.
+
+Shot 4 — close-up inside the A Market cockpit, 50mm. The steering wheel display of the car from @image2 counts up fast and stops on &quot;280 KM/H&quot; (EXACT, verbatim). The A Market driver from @image6, visor down, grips the wheel.
+
+Shot 5 — low fixed camera at the kerb, 24mm. The A Market cars from @image2 blast past the lens one after another, followed by the rest of the pack.
+
+Light: bright natural Baku sun from camera left, crisp shadows of the cars on the asphalt, glittering sea.
+Sound: no music, no voice. Thirteen engines screaming at full revs, the launch roar, tyres squealing, gearshifts cracking, wind rush past the camera, the crowd&#x27;s roar rising.
+Look: fine 35mm film grain, natural colour, restrained highlights, Canon cinema camera, 24 fps, natural motion blur, real speed and weight.
+Keep: every car identical to its reference; only the text &quot;280 KM/H&quot; on the display; no other logos, no sponsor text, no subtitles.</pre></div>
+<h3>VİDEO 7A — BRAVO MARKET QARŞISINDA: 3 maşın, Ewan və 2 rəhbər minir · 30 s</h3>
+<p><b>Model:</b> MAGI-2, 16:9, <b>30 s</b> (modelin maksimumu), 1080p, 8 referans. Danışıq yoxdur.<br><b>2 rəhbəri seçin</b> və promptda <code>[DEPARTMENT 1]</code>, <code>[DEPARTMENT 2]</code> yerinə onların şöbəsini yazın (məs. <b>CEO</b> və <b>COMMERCIAL</b>). Maşın adları BC fotolarındakı ilə eyni olmalıdır.</p>
+<p><b>Axın:</b></p>
+<ol><li>Ewan gözlərini açır (yaxın plan);</li><li>Bravo market, qarşısında yolun kənarında 3 yarış maşını yan-yana dayanıb: ortada Operations, sağında və solunda 2 rəhbərin maşını (burunları yola, arxa qanadları marketə baxır);</li><li>Operations maşınının arxasından, bir az yuxarıdan, "OPERATIONS" yazısına fokuslanmış kadr; kamera yavaşca yana doğru orbit edir;</li><li>yanından, çox azca yuxarıdan yavaş orbit, arxa qanaddan buruna qədər;</li><li>ön hissə: Bravo loqosuna fokus, yavaş yaxınlaşma;</li><li>digər 2 maşının qısa detalları (şöbə adı, ön loqo);</li><li>Ewan marketdən birinci çıxır, 2 rəhbər yarım addım arxada, fokus Ewan-da;</li><li>əvvəl Ewan maşına minir, sonra rəhbərlər (qısa kadrlar);</li><li>üçü də maşında, Ewan başı ilə işarə edir, mühərriklər işə düşür.</li></ol>
+<div class="scroll"><table class="stack"><thead><tr><th>Tag</th><th>Fayl</th></tr></thead><tbody><tr><td>@image1</td><td>Ewan — BS şablonu ilə kaskalı vərəqə (<code>bravo driver.png</code> əsasında)</td></tr><tr><td>@image2</td><td>Rəhbər 1 — BS vərəqəsi (məs. CEO)</td></tr><tr><td>@image3</td><td>Rəhbər 2 — BS vərəqəsi (məs. Commercial)</td></tr><tr><td>@image4</td><td>Bravo market fotosu (marketinqdən)</td></tr><tr><td>@image5</td><td><code>bravo car main (operation).png</code></td></tr><tr><td>@image6</td><td>BC — Rəhbər 1-in maşını</td></tr><tr><td>@image7</td><td>BC — Rəhbər 2-nin maşını</td></tr><tr><td>@image8</td><td>Bravo loqosu <code>logos/bravo.jpg</code></td></tr></tbody></table></div>
+<div class="pr"><button class="cp" data-t="c23">Kopyala</button><pre id="c23">Multi-shot video with different camera angles. A realistic, cinematic 30-second live-action sequence: three Bravo race cars wait in front of the Bravo supermarket, then three Bravo drivers walk out and get in, led by Ewan, using @image1 to @image8 as references.
+
+@image1 — Ewan, the Bravo Operations driver and the main character: face, white Bravo racing suit, white helmet with a clear raised visor
+@image2 — the [DEPARTMENT 1] director in the same white Bravo racing suit and white helmet
+@image3 — the [DEPARTMENT 2] director in the same white Bravo racing suit and white helmet
+@image4 — the Bravo supermarket and the road in front of it
+@image5 — Ewan&#x27;s Bravo Operations race car, white, silver, graphite and lime green, &quot;OPERATIONS&quot; on the rear wing
+@image6 — the [DEPARTMENT 1] race car, same design, &quot;[DEPARTMENT 1]&quot; on the rear wing
+@image7 — the [DEPARTMENT 2] race car, same design, &quot;[DEPARTMENT 2]&quot; on the rear wing
+@image8 — the Bravo logo: a green hexagon with &quot;Bravo DOĞRU SEÇİM&quot;
+Ignore the grey backgrounds and sheet layouts. All cars have plain tyres with no lettering.
+
+The place in every shot: the roadside in front of the Bravo supermarket from @image4. The three race cars stand parked side by side at the edge of the road, about a car&#x27;s width apart, noses pointing to the road and rear wings toward the store entrance: the Operations car from @image5 in the middle, half a length ahead of the others, the [DEPARTMENT 1] car from @image6 on its left and the [DEPARTMENT 2] car from @image7 on its right. The street is quiet, no other cars.
+
+Shot 1 — extreme close-up, 85mm, locked. The face of Ewan from @image1, calm and focused, eyes opening slowly toward the lens; distant race engines can be heard from the seafront.
+
+Shot 2 — wide establishing, 24mm, camera slightly raised, about three metres above the road, slowly descending. The Bravo supermarket from @image4 in the morning sun, the three parked race cars in front of it, the Operations car from @image5 in the centre.
+
+Shot 3 — close-up, 85mm, shallow depth of field, camera just behind the Operations car from @image5 and a little above it. The rear wing with &quot;OPERATIONS&quot; in pin-sharp focus, the supermarket softly blurred behind. The camera orbits very slowly around the rear wing toward the side of the car, keeping &quot;OPERATIONS&quot; in focus.
+
+Shot 4 — medium, 35mm, very slow orbit from a slightly high angle, just above head height and looking down a little. The camera glides along the side of the Operations car from @image5, from the rear wing to the nose; sunlight slides over the white, silver and lime-green bodywork; the two other cars soft in the background.
+
+Shot 5 — close-up, 50mm, low at the front of the Operations car from @image5. The nose and front bodywork with the Bravo logo from @image8 in sharp focus; a slow push-in, the sun glinting gently off the paint.
+
+Shot 6 — two short detail shots of the other cars. First a slow slide past the rear wing of the [DEPARTMENT 1] car from @image6, &quot;[DEPARTMENT 1]&quot; in focus. Then a slow, slightly high orbit over the [DEPARTMENT 2] car from @image7, ending on the Bravo logo from @image8 on its front.
+
+Shot 7 — wide, 35mm, from the road toward the store. The supermarket doors from @image4 slide open. Ewan from @image1 walks out first with his helmet in hand; the [DEPARTMENT 1] director from @image2 and the [DEPARTMENT 2] director from @image3 walk half a step behind him, one on each side. Focus stays on Ewan; the two directors are slightly softer.
+
+Shot 8 — medium tracking shot, 50mm, the camera moving backward in front of them as they walk toward the cars. Ewan from @image1 in the centre, sharp, calm and confident; the two directors beside him slightly out of focus.
+
+Shot 9 — medium, 35mm, beside the Operations car from @image5. Ewan from @image1 gets in first: he pulls on the white helmet with the clear visor raised, his whole face visible, steps over the side and drops into the cockpit.
+
+Shot 10 — short medium shot, 50mm. The [DEPARTMENT 1] director from @image2 pulls on the white helmet, visor raised, face visible, and drops into the cockpit of the car from @image6.
+
+Shot 11 — short medium shot, 50mm, from the other side. The [DEPARTMENT 2] director from @image3, helmet on and visor raised, swings into the cockpit of the car from @image7.
+
+Shot 12 — wide, 24mm, slightly high angle from the front. All three drivers sit in their cars in front of the supermarket. In the centre, Ewan from @image1 grips the wheel, turns his head to the two others and gives a short nod. The engines fire one after another.
+
+Light: bright natural Baku sun from camera left, crisp shadows of the cars on the asphalt, sunlight sliding over the white and green bodywork, reflections of the store front on the glossy paint.
+Sound: no music, no voice. Quiet street ambience, distant race engines from the seafront, the automatic doors sliding open, footsteps, helmet straps clicking, the drivers settling into the cockpits, then the starters and three engines firing one after another.
+Look: unretouched skin with visible pores, fine 35mm film grain, natural colour, restrained highlights, Canon cinema camera, 24 fps, slow and smooth camera moves.
+Keep: Ewan always the main focus; every face identical to its reference, visors clear with no reflections; all three cars identical in design to @image5, @image6 and @image7; the Bravo logo exactly as @image8; no other logos, no subtitles, no on-screen text except &quot;OPERATIONS&quot;, &quot;[DEPARTMENT 1]&quot; and &quot;[DEPARTMENT 2]&quot; on the rear wings.</pre></div>
+<h3>VİDEO 7B — BRAVO KONVOYU YOLA DÜŞÜR: marketdən çıxış, prospekt · 15 s</h3>
+<p>Sürüş hissəsi ayrıca klipdir, 7A-dan sonra gəlir. Danışıq yoxdur.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Tag</th><th>Fayl</th></tr></thead><tbody><tr><td>@image1</td><td>Bravo market fotosu (marketinqdən)</td></tr><tr><td>@image2</td><td><code>bravo car main (operation).png</code></td></tr><tr><td>@image3</td><td>BC — bir şöbə maşını (məs. HR)</td></tr><tr><td>@image4</td><td>Bravo loqosu <code>logos/bravo.jpg</code></td></tr><tr><td>@image5</td><td>LB1 hündür binalı prospekt</td></tr></tbody></table></div>
+<div class="pr"><button class="cp" data-t="c23b">Kopyala</button><pre id="c23b">Multi-shot video with different camera angles. A realistic, cinematic 15-second live-action sequence: the Bravo convoy leaves the Bravo supermarket and races through Baku toward the circuit, using @image1 to @image5 as references.
+
+@image1 — the Bravo supermarket and the road in front of it
+@image2 — Ewan&#x27;s Bravo Operations race car, white, silver, graphite and lime green, &quot;OPERATIONS&quot; on the rear wing
+@image3 — a Bravo department race car of the same design, with its department name on the rear wing
+@image4 — the Bravo logo: a green hexagon with &quot;Bravo DOĞRU SEÇİM&quot;
+@image5 — a wide Baku avenue lined with tall towers
+Ignore the grey backgrounds and sheet layouts. All cars have plain tyres with no lettering.
+
+Shot 1 — wide, 35mm, low. In front of the supermarket from @image1, the Operations car from @image2 pulls out onto the road first; the two other Bravo cars from @image3 follow right behind it.
+
+Shot 2 — medium, 50mm, at a junction. More identical Bravo cars from @image3, each with a different department name on the rear wing, roll in from a side street one by one and line up behind the Operations car.
+
+Shot 3 — low tracking shot beside the front wheel of the Operations car from @image2. The convoy accelerates; the Bravo logo from @image4 on the bodywork flashes in the sun.
+
+Shot 4 — wide aerial, 24mm, then lower and closer: the avenue from @image5 between tall glass towers. The Operations car from @image2 drives in the centre of the road; the other Bravo cars from @image3 fan out around it in an arrowhead formation, like a guard of honour. First seen from far above, then from close at road level as they roar past.
+
+Light: bright natural Baku sun from camera left, sharp shadows of the towers across the road, sunlight sliding over the white and green bodywork.
+Sound: no music, no voice. Engines revving up, a growing roar as more cars join, tyres on asphalt, the sound echoing between the towers.
+Look: fine 35mm film grain, natural colour, restrained highlights, Canon cinema camera, 24 fps, natural motion blur, real speed and weight.
+Keep: all Bravo cars identical in design to @image2 and @image3; no other logos, no subtitles, no on-screen text except the department names on the rear wings.</pre></div>
+<h3>VİDEO 8A — Rəhbərlər sükanda (1) · 12 s</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tag</th><th>Fayl</th></tr></thead><tbody><tr><td>@image1</td><td>BC — bir Bravo şöbə maşını</td></tr><tr><td>@image2</td><td>Bravo loqosu</td></tr><tr><td>@image3</td><td>CEO — BS vərəqəsi</td></tr><tr><td>@image4</td><td>Commercial — BS vərəqəsi</td></tr><tr><td>@image5</td><td>Finance — BS vərəqəsi</td></tr><tr><td>@image6</td><td>HR — BS vərəqəsi</td></tr></tbody></table></div>
+<div class="pr"><button class="cp" data-t="c24">Kopyala</button><pre id="c24">Multi-shot video with different camera angles. A realistic, cinematic 12-second live-action sequence of four Bravo department heads driving their race cars through Baku, using @image1 to @image6 as references.
+
+@image1 — the Bravo department race car, white, silver, graphite and lime green
+@image2 — the Bravo logo
+@image3 — the CEO in the white Bravo racing suit and white helmet
+@image4 — the Commercial director in the same suit and helmet
+@image5 — the Finance director in the same suit and helmet
+@image6 — the HR director in the same suit and helmet
+Ignore the grey backgrounds and sheet layouts.
+
+Four onboard close-ups, each about 3 seconds, with a camera fixed inside the cockpit of the car from @image1 facing the driver, 35mm, the city rushing past behind them:
+Shot 1 — the CEO from @image3, glasses on, visor fully raised and clear, face completely visible, calm and in command, gives a small nod.
+Shot 2 — the Commercial director from @image4, visor raised and clear, sharp focus, eyes narrowing as he pushes harder.
+Shot 3 — the Finance director from @image5, visor raised and clear, steady and determined, tightens his grip on the wheel.
+Shot 4 — the HR director from @image6, visor raised and clear, confident and cool, a small sure smile.
+
+Light: bright natural Baku sun from camera left, sunlight and tower shadows flickering across their faces as they drive.
+Sound: no music, no voice. Engine roar from inside the cockpit, wind rush, gearshifts.
+Look: unretouched skin with visible pores, fine 35mm film grain, natural colour, Canon cinema camera, 24 fps.
+Keep: every face identical to its reference and fully readable; clear visors with no reflections; the @image2 logo on suits and helmets; no subtitles, no on-screen text.</pre></div>
+<h3>VİDEO 8B — Rəhbərlər sükanda (2) · 12 s</h3>
+<p>Eyni prompt, yalnız referanslar və adlar dəyişir:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Tag</th><th>Fayl</th></tr></thead><tbody><tr><td>@image1</td><td>BC — bir Bravo şöbə maşını</td></tr><tr><td>@image2</td><td>Bravo loqosu</td></tr><tr><td>@image3</td><td>IT — BS vərəqəsi</td></tr><tr><td>@image4</td><td>Logistics — BS vərəqəsi</td></tr><tr><td>@image5</td><td>Marketing — BS vərəqəsi</td></tr><tr><td>@image6</td><td>Property — BS vərəqəsi</td></tr></tbody></table></div>
+<div class="pr"><button class="cp" data-t="c25">Kopyala</button><pre id="c25">Multi-shot video with different camera angles. A realistic, cinematic 12-second live-action sequence of four more Bravo department heads driving their race cars through Baku, using @image1 to @image6 as references.
+
+@image1 — the Bravo department race car, white, silver, graphite and lime green
+@image2 — the Bravo logo
+@image3 — the IT director in the white Bravo racing suit and white helmet
+@image4 — the Logistics director in the same suit and helmet
+@image5 — the Marketing director in the same suit and helmet
+@image6 — the Property director in the same suit and helmet
+Ignore the grey backgrounds and sheet layouts.
+
+Four onboard close-ups, each about 3 seconds, with a camera fixed inside the cockpit of the car from @image1 facing the driver, 35mm, the city rushing past behind them:
+Shot 1 — the IT director from @image3, visor fully raised and clear, face completely visible, focused, a quick glance at the mirror.
+Shot 2 — the Logistics director from @image4, visor raised and clear, calm and heavy, shifts gear with authority.
+Shot 3 — the Marketing director from @image5, visor raised and clear, confident, a bright determined look straight ahead.
+Shot 4 — the Property director from @image6, visor raised and clear, cool and composed, a short nod.
+
+Light: bright natural Baku sun from camera left, sunlight and tower shadows flickering across their faces.
+Sound: no music, no voice. Engine roar from inside the cockpit, wind rush, gearshifts.
+Look: unretouched skin with visible pores, fine 35mm film grain, natural colour, Canon cinema camera, 24 fps.
+Keep: every face identical to its reference and fully readable; clear visors with no reflections; the @image2 logo on suits and helmets; no subtitles, no on-screen text.</pre></div>
+<h3>VİDEO 9 — Bravo start xəttində: "Are you ready…?" · 10 s</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tag</th><th>Fayl</th></tr></thead><tbody><tr><td>@image1</td><td>start xətti fotosu</td></tr><tr><td>@image2</td><td>Ewan — BS kaskalı vərəqə</td></tr><tr><td>@image3</td><td><code>bravo car main (operation).png</code></td></tr><tr><td>@image4</td><td>BC — bir şöbə maşını</td></tr></tbody></table></div>
+<div class="pr"><button class="cp" data-t="c26">Kopyala</button><pre id="c26">Multi-shot video with different camera angles. A realistic, cinematic 10-second live-action sequence: the Bravo team arrives at the empty start line after the race has begun, using @image1 to @image4 as references.
+
+@image1 — the starting grid of the Baku seafront circuit, now empty, tyre smoke still hanging in the air
+@image2 — Ewan, the Bravo Operations driver: face, white Bravo racing suit, white helmet with a clear raised visor
+@image3 — Ewan&#x27;s Bravo Operations race car, &quot;OPERATIONS&quot; on the rear wing
+@image4 — a Bravo department race car of the same design
+Ignore the grey backgrounds and sheet layouts.
+
+Shot 1 — wide, 24mm, low on the asphalt at the start line of @image1. Through the leftover smoke, the Bravo convoy rolls onto the empty grid and stops: the Operations car from @image3 in front, the department cars from @image4 behind it.
+
+Shot 2 — close-up, 85mm, slow push-in. Ewan from @image2 in the cockpit, helmet on, visor fully raised and completely clear, his whole face visible with no reflection. He turns his head slowly, gives the lens a cool, confident look and says in English: &quot;Are you ready to leave them in the dust?&quot;
+
+Shot 3 — low rear angle, 35mm, behind the Operations car from @image3, &quot;OPERATIONS&quot; sharp on the rear wing. The rear tyres spin, smoke bursts and the car launches away, the convoy following.
+
+Light: bright natural Baku sun from camera left, crisp gantry shadows on the asphalt.
+Sound: no music. Distant engines of the race far ahead, the crowd murmuring, the Bravo engines idling; his line spoken clearly; then all engines exploding into a launch roar.
+Look: unretouched skin with visible pores, fine 35mm film grain, natural colour, Canon cinema camera, 24 fps.
+Keep: Ewan identical to @image2, visor clear; cars identical to @image3 and @image4; no other logos, no subtitles, no on-screen text except &quot;OPERATIONS&quot; on the rear wing.</pre></div>
+<h3>VİDEO 10 — Yuxarıdan trek xəritəsi + qala divarları · 15 s</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tag</th><th>Fayl</th></tr></thead><tbody><tr><td>@image1</td><td><code>bravo car main (operation).png</code></td></tr><tr><td>@image2</td><td>BC — bir şöbə maşını</td></tr><tr><td>@image3</td><td><code>a car.png</code></td></tr><tr><td>@image4</td><td>B maşın vərəqəsi (C1)</td></tr><tr><td>@image5</td><td><code>t car.png</code></td></tr><tr><td>@image6</td><td><code>r car.png</code></td></tr><tr><td>@image7</td><td>LB2 qala divarları yanında trek</td></tr></tbody></table></div>
+<div class="pr"><button class="cp" data-t="c27">Kopyala</button><pre id="c27">Multi-shot video with different camera angles. A realistic, cinematic 15-second live-action sequence of the race through Baku, using @image1 to @image7 as references.
+
+@image1 — the Bravo Operations race car
+@image2 — a Bravo department race car of the same design
+@image3 — the A Market race car, white, orange and green
+@image4 — the B Store race car, glossy black with lime green
+@image5 — the T Store race car, blue
+@image6 — the R Market race car, white, red and green
+@image7 — the circuit along the Old City walls
+Ignore the grey backgrounds and sheet layouts. All cars have plain tyres with no lettering.
+
+Shot 1 — extreme top-down aerial, straight down from high above Baku in bright sun: the whole street circuit traced through the city like a map, along the seafront and around the Old City walls. One slow continuous move: the camera descends straight down, closer and closer, until it locks onto the Operations car from @image1 leading the Bravo convoy of cars from @image2 along the road, following it from directly above.
+
+Shot 2 — the Old City section from @image7, camera fixed very low at the kerb, 24mm, locked. The rivals blast through the frame inches from the lens: the A Market cars from @image3, then the B Store cars from @image4, the T Store cars from @image5 and the R Market car from @image6. A beat of silence and dust. Then the Bravo convoy, the Operations car from @image1 in front and the cars from @image2 behind, tears through even faster.
+
+Light: bright natural Baku sun from camera left, the old honey-coloured walls glowing, crenellation shadows across the asphalt.
+Sound: no music, no voice. Wind high above the city, then rising engine noise as the camera descends; in the Old City, each car&#x27;s scream doppler-shifting past the lens, the echo off the stone walls, then the heavier, louder roar of the Bravo cars.
+Look: fine 35mm film grain, natural colour, restrained highlights, Canon cinema camera, 24 fps, natural motion blur, real speed.
+Keep: every car identical to its reference; no other logos, no sponsor text, no subtitles, no on-screen text.</pre></div>
+<h3>VİDEO 11 — Bulvarda ötmələr: B → R → T · 14 s</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tag</th><th>Fayl</th></tr></thead><tbody><tr><td>@image1</td><td>start xətti fotosu (bulvar trasası)</td></tr><tr><td>@image2</td><td><code>bravo car main (operation).png</code></td></tr><tr><td>@image3</td><td>BC — bir şöbə maşını</td></tr><tr><td>@image4</td><td>B maşın vərəqəsi (C1)</td></tr><tr><td>@image5</td><td><code>r car.png</code></td></tr><tr><td>@image6</td><td><code>t car.png</code></td></tr></tbody></table></div>
+<div class="pr"><button class="cp" data-t="c28">Kopyala</button><pre id="c28">Multi-shot video with different camera angles. A realistic, cinematic 14-second live-action sequence on the Baku seafront boulevard straight, where the Bravo cars overtake the rivals one by one, using @image1 to @image6 as references.
+
+@image1 — the Baku seafront circuit: sea on the left, barriers, grandstand, Flame Towers
+@image2 — the Bravo Operations race car
+@image3 — a Bravo department race car of the same design
+@image4 — the B Store race car, glossy black with lime green
+@image5 — the R Market race car, white, red and green
+@image6 — the T Store race car, blue
+Ignore the grey backgrounds and sheet layouts. All cars have plain tyres with no lettering.
+
+Shot 1 — side tracking shot at car height along the boulevard of @image1, the sea flashing behind. The Operations car from @image2 pulls alongside the B Store car from @image4 and sweeps past it; the Bravo cars from @image3 follow through.
+
+Shot 2 — low front angle, 24mm, the camera racing backward ahead of the cars. The Bravo cars from @image2 and @image3 close in on the R Market car from @image5 and pass it on both sides.
+
+Shot 3 — high side angle, 35mm. The Operations car from @image2 dives past the T Store car from @image6 into the next straight, the Bravo cars from @image3 streaming after it.
+
+Light: bright natural Baku sun from camera left, glittering sea, crisp shadows on the asphalt.
+Sound: no music, no voice. Engines at full revs, the whoosh of each overtake, the crowd on the boulevard roaring louder with every pass.
+Look: fine 35mm film grain, natural colour, Canon cinema camera, 24 fps, natural motion blur, real speed.
+Keep: overtakes strictly in this order: B Store, then R Market, then T Store; every car identical to its reference; no other logos, no subtitles, no on-screen text.</pre></div>
+<h3>VİDEO 12A — Finişə qaçış · 15 s</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tag</th><th>Fayl</th></tr></thead><tbody><tr><td>@image1</td><td>LF1 2027 finiş xətti</td></tr><tr><td>@image2</td><td><code>a car.png</code></td></tr><tr><td>@image3</td><td><code>bravo car main (operation).png</code></td></tr><tr><td>@image4</td><td>Ewan — BS kaskalı vərəqə</td></tr><tr><td>@image5</td><td>BC — bir şöbə maşını</td></tr></tbody></table></div>
+<div class="pr"><button class="cp" data-t="c29">Kopyala</button><pre id="c29">Multi-shot video with different camera angles. A realistic, cinematic 15-second live-action race finale on the Baku seafront circuit, using @image1 to @image5 as references.
+
+@image1 — the 2027 finish line: chequered gantry with &quot;2027&quot;, chequered line on the asphalt, Flame Towers, sea on the left, packed grandstand
+@image2 — the A Market race car, white, orange and green
+@image3 — the Bravo Operations race car, &quot;OPERATIONS&quot; on the rear wing
+@image4 — Ewan, the Bravo Operations driver, white helmet with a clear raised visor
+@image5 — a Bravo department race car of the same design
+Ignore the grey backgrounds and sheet layouts. All cars have plain tyres with no lettering.
+
+Shot 1 — wide, 24mm, from just beyond the finish of @image1 looking back down the straight. Five A Market cars from @image2 lead, closing in on the &quot;2027&quot; gantry, sure of victory.
+
+Shot 2 — close-up, 85mm, onboard. Ewan from @image4, visor raised and completely clear, face fully visible, narrows his eyes and floors the throttle.
+
+Shot 3 — low rear angle, 35mm, tracking. The Operations car from @image3 surges forward, &quot;OPERATIONS&quot; sharp on the rear wing, exhaust heat shimmering; the Bravo cars from @image5 accelerate with it.
+
+Shot 4 — side tracking shot at car height. The whole Bravo convoy blasts past the five A Market cars from @image2 in a single move.
+
+Shot 5 — low wide, 24mm, at the chequered line of @image1. The Operations car from @image3 crosses the finish first, the Bravo cars from @image5 right behind, throwing a huge cloud of dust and smoke over the A Market cars from @image2; the confetti cannons fire lime-green confetti.
+
+Light: bright natural Baku sun from camera left, glittering sea, dust glowing in the sunlight.
+Sound: no music, no voice. A Market engines at full revs, then the deeper, louder Bravo engines rising, a huge whoosh as they pass, the crowd erupting, confetti cannons booming.
+Look: unretouched skin with visible pores, fine 35mm film grain, natural colour, Canon cinema camera, 24 fps, natural motion blur, real speed.
+Keep: Ewan identical to @image4; cars identical to their references; only &quot;2027&quot; on the gantry and &quot;OPERATIONS&quot; on the rear wing; no subtitles.</pre></div>
+<h3>VİDEO 12B — Rəqiblərin şoku + diktor · 12 s</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tag</th><th>Fayl</th></tr></thead><tbody><tr><td>@image1</td><td>LF1 2027 finiş xətti</td></tr><tr><td>@image2</td><td><code>araz driver.png</code></td></tr><tr><td>@image3</td><td><code>tamstore driver.png</code></td></tr><tr><td>@image4</td><td><code>bazarstore bravo driver.png</code></td></tr><tr><td>@image5</td><td><code>rahat driver.png</code></td></tr></tbody></table></div>
+<div class="pr"><button class="cp" data-t="c30">Kopyala</button><pre id="c30">Multi-shot video with different camera angles. A realistic, cinematic 12-second live-action sequence of the rivals&#x27; reactions at the 2027 finish, using @image1 to @image5 as references.
+
+@image1 — the 2027 finish line, confetti still falling
+@image2 — the A Market driver in his racing suit
+@image3 — the T Store driver in his blue racing suit
+@image4 — the B Store driver in his black and lime-green racing suit
+@image5 — the R Market driver in his white, red and green racing suit
+Ignore the grey backgrounds and panel layouts.
+
+Shot 1 — close-up, 85mm. The A Market driver from @image2 in his stopped car, visor up, staring in total shock, mouth open, as the Bravo cars celebrate ahead.
+
+Shot 2 — medium, 50mm. The T Store driver from @image3, helmet in hand, frozen and stunned, watching the track.
+
+Shot 3 — medium, 50mm. The B Store driver from @image4 and the R Market driver from @image5 at the pit wall, staring in disbelief, the B driver slowly lowering his helmet.
+
+Shot 4 — wide, 24mm, the finish of @image1 from the grandstand: lime-green confetti in the air, the crowd on its feet.
+
+Light: bright natural Baku sun from camera left.
+Sound: no music. The crowd roaring, engines idling, and an excited off-screen race announcer shouting over the PA: &quot;Bu nə inkişafdır?! Bu nə sürətdir?! Bu nə strategiyadır?!&quot; then &quot;Oh my God! Incredible! What a performance! What a team!&quot;
+Look: unretouched skin with visible pores, fine 35mm film grain, natural colour, Canon cinema camera, 24 fps.
+Keep: every face and suit identical to its reference; the drivers do not speak; no subtitles, no on-screen text.</pre></div>
+<h3>VİDEO 12C — Bravo qeyd edir + "THE WINNER IS BRAVO!" · 15 s</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tag</th><th>Fayl</th></tr></thead><tbody><tr><td>@image1</td><td>LF1 2027 finiş xətti</td></tr><tr><td>@image2</td><td>Ewan — BS vərəqəsi</td></tr><tr><td>@image3</td><td>CEO — BS</td></tr><tr><td>@image4</td><td>Commercial — BS</td></tr><tr><td>@image5</td><td>Finance — BS</td></tr><tr><td>@image6</td><td>HR — BS</td></tr><tr><td>@image7</td><td>IT — BS</td></tr><tr><td>@image8</td><td>Logistics — BS</td></tr><tr><td>@image9</td><td>Marketing — BS</td></tr><tr><td>@image10</td><td>Property — BS</td></tr></tbody></table></div>
+<div class="pr"><button class="cp" data-t="c31">Kopyala</button><pre id="c31">Multi-shot video with different camera angles. A realistic, cinematic 15-second live-action celebration of the Bravo team after winning the 2027 race, using @image1 to @image10 as references.
+
+@image1 — the 2027 finish line of the Baku seafront circuit
+@image2 — Ewan, the Bravo Operations driver, in the white Bravo racing suit
+@image3 to @image10 — the Bravo department heads in the same white Bravo racing suit: @image3 CEO, @image4 Commercial, @image5 Finance, @image6 HR, @image7 IT, @image8 Logistics, @image9 Marketing, @image10 Property
+Ignore the grey backgrounds and panel layouts.
+
+Shot 1 — medium, 35mm, just past the finish of @image1. The white and lime-green Bravo race cars stop in a line. Ewan from @image2 climbs out of the Operations car first, pulls off his helmet and raises his fist to the sky, beaming.
+
+Shot 2 — a series of quick close-ups, 85mm: the department heads from @image3 to @image10 climb out of their cars, pull off their helmets and celebrate joyfully, each face clearly visible: hugging, laughing, high-fives.
+
+Shot 3 — wide, 24mm, low angle. The whole Bravo team, Ewan from @image2 in the centre at the front with the CEO from @image3 beside him, arms raised together in front of the &quot;2027&quot; gantry. Lime-green confetti cannons and sparkler fountains erupt behind them; the crowd goes wild.
+
+Shot 4 — the camera rises slowly over the team and the celebration as large glowing green letters appear across the sky above them: &quot;THE WINNER IS BRAVO!&quot; (EXACT, verbatim), bright lime green with a soft neon glow.
+
+Light: bright natural Baku sun from camera left, confetti sparkling in the sunlight.
+Sound: no music, no voice. Cheering team, the crowd roaring, confetti cannons booming, sparkler fountains crackling, engines ticking as they cool.
+Look: unretouched skin with visible pores, fine 35mm film grain, natural colour, Canon cinema camera, 24 fps.
+Keep: every face identical to its reference and clearly visible; all suits identical to the Bravo racing suit; only the text &quot;THE WINNER IS BRAVO!&quot; and &quot;2027&quot; on screen, spelled exactly; no other logos, no subtitles.</pre></div></div></section>
+<footer><div class="wrap">Generasiya edilməyib. Bütün promptları siz özünüz Higgsfield-də işlədirsiniz. Ekrandakı yazılar ("280 KM/H", şöbə adları, "THE WINNER IS BRAVO!") pozulsa, yenidən generasiya edin və ya montajda üstə qoyun.</div></footer>
+<script>{document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const t=document.getElementById(b.dataset.t).textContent;try{await navigator.clipboard.writeText(t);b.textContent='Kopyalandı';}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.t));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seçildi';}setTimeout(()=>b.textContent='Kopyala',1600);});}</script>
+</body></html>
